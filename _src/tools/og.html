@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share card (local tool, not published)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* The picture that shows when a page of the site is shared (1200 x 630).
+     Rendered to assets/images/og-card.jpg by _src/tools/make_og.py. */
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0b1012; }
+  .card {
+    position: relative; width: 1200px; height: 630px; box-sizing: border-box; padding: 60px 72px;
+    color: #eef2f3; font-family: Inter, system-ui, sans-serif; overflow: hidden;
+    background:
+      radial-gradient(760px 520px at 88% 30%, rgba(96, 153, 129, 0.30), transparent 62%),
+      linear-gradient(180deg, rgba(11, 16, 18, 0.55), rgba(11, 16, 18, 0.9)),
+      #0b1012 url(/assets/images/contours.svg) center / 900px auto;
+  }
+  .map { position: absolute; right: -96px; top: -12px; height: 654px; mix-blend-mode: lighten; }
+  .brand { position: relative; display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 30px; letter-spacing: -0.01em; }
+  .brand img { width: 58px; height: 55px; }
+  h1 { position: relative; font: 400 80px/1.03 "Instrument Serif", Georgia, serif; margin: 56px 0 0; letter-spacing: -0.012em; max-width: 640px; }
+  h1 em { color: #f4dea5; }
+  .tag { position: absolute; left: 72px; bottom: 54px; font-size: 21px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #7cc4a3; }
+  .tag::before { content: ""; display: inline-block; width: 34px; height: 2px; background: #7cc4a3; vertical-align: middle; margin-right: 14px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="map" src="/assets/images/prospectivity-preview.webp" alt="">
+  <div class="brand"><img src="/assets/Logo.svg" alt="">GeoMind AI</div>
+  <h1>Exploration data you can trust. <em>AI your team will actually use.</em></h1>
+  <div class="tag">Geoscience data &amp; AI, led by a P.Geo.</div>
+</div>
+</body>
+</html>

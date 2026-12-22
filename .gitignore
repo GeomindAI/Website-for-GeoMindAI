@@ -27,3 +27,5 @@
 .DS_Store
 .env
 node_modules/ 
+# Python build cache
+__pycache__/

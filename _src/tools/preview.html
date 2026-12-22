@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Preview strips (local tool, not published)</title>
+<meta name="robots" content="noindex">
+<style>
+  body { margin: 0; background: #2b2f33; font: 12px/1.3 system-ui, sans-serif; color: #cbd5e1; }
+  #strip { display: flex; gap: 14px; padding: 10px; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { padding: 0 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  iframe { border: 0; background: #fff; display: block; }
+</style>
+</head>
+<body>
+<div id="strip"></div>
+<script>
+// Local review tool. Shows one page several times at a fixed viewport size, each copy
+// scrolled further down, so a whole page can be checked in one look.
+//   preview.html?u=/services/&w=390&h=800&n=6&start=0
+//   preview.html?u=/services/&w=1240&h=2480&n=4&z=0.5     (whole desktop page, half size)
+// or several pages at once (top of each):  preview.html?u=/,/about/,/contact/&w=390&h=800
+(function () {
+  var q = new URLSearchParams(location.search);
+  var urls = (q.get('u') || '/').split(',');
+  var w = Number(q.get('w') || 390), h = Number(q.get('h') || 800);
+  // each=2 with several pages: two strips per page, the second scrolled one screen down
+  var each = Number(q.get('each') || 0);
+  var n = each ? urls.length * each : Number(q.get('n') || (urls.length > 1 ? urls.length : 6));
+  var start = Number(q.get('start') || 0);
+  // z=0.5 shrinks everything on screen, so tall strips of a desktop-width page fit side by side
+  document.body.style.zoom = q.get('z') || 1;
+  var strip = document.getElementById('strip');
+  for (var i = 0; i < n; i++) {
+    (function (i) {
+      var url = each ? urls[Math.floor(i / each)] : (urls.length > 1 ? urls[i % urls.length] : urls[0]);
+      var offset = each ? start + (i % each) * Math.round(h * 0.94)
+        : (urls.length > 1 ? start : start + i * Math.round(h * 0.94));
+      var fig = document.createElement('figure');
+      var cap = document.createElement('figcaption');
+      cap.textContent = url + '  @' + offset + 'px  (' + w + 'x' + h + ')';
+      var frame = document.createElement('iframe');
+      frame.width = w; frame.height = h;
+      frame.addEventListener('load', function () {
+        var d = frame.contentDocument;
+        // show everything that normally fades in on scroll, without animation
+        var style = d.createElement('style');
+        style.textContent = 'html{scroll-behavior:auto!important}.reveal{opacity:1!important;transform:none!important;transition:none!important}';
+        d.head.appendChild(style);
+        setTimeout(function () { frame.contentWindow.scrollTo(0, offset); }, 400);
+      });
+      frame.src = url;
+      fig.appendChild(cap); fig.appendChild(frame);
+      strip.appendChild(fig);
+    })(i);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Requests log
+
+One commit per request. Each commit subject starts with the request ID, and the commit
+message says how to undo it. To find a commit: `git log --grep REQ-002`.
+
+| ID | Date | Request | Commit | How to undo |
+|---|---|---|---|---|
+| REQ-001 | 2026-12-22 | Remove claims that could not be verified, switch off the "Predict Region" tool that no longer worked, fix dead menu links | `0c3eecd` | `git revert 0c3eecd`, then push |
+| REQ-002 | 2026-12-22 | Bring the site up to date: new look, five services with the drill database health check first, founder bio with the P.Geo., AI setup for teams, Quebec map that runs without a database | subject starts with `REQ-002` | `git revert <that commit>`, then push |

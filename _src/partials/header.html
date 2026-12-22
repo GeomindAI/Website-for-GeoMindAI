@@ -1,0 +1,59 @@
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="/" aria-label="GeoMind AI, home">
+      <img src="/assets/Logo.svg" alt="" width="36" height="34">
+      <span>GeoMind AI</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <span class="icon--menu">{{icon:menu}}</span>
+      <span class="icon--x">{{icon:x}}</span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav__list">
+        <li class="nav__item has-menu">
+          <a class="nav__link{{active:services}}" href="/services/">Services {{icon:chevron}}</a>
+          <div class="menu">
+            <a href="/services/drill-database-health-check/">
+              <span class="menu__icon">{{icon:shield}}</span>
+              <span><b>Drill Database Health Check</b><small>Fixed-price review of your drill data</small></span>
+            </a>
+            <a href="/services/database-qaqc-management/">
+              <span class="menu__icon">{{icon:database}}</span>
+              <span><b>Database &amp; QA/QC Management</b><small>A geologist-run database desk, by the month</small></span>
+            </a>
+            <a href="/services/historic-data-recovery/">
+              <span class="menu__icon">{{icon:layers}}</span>
+              <span><b>Historic Data Recovery</b><small>Old logs, reports and maps into clean tables</small></span>
+            </a>
+            <a href="/services/ai-for-exploration-teams/">
+              <span class="menu__icon">{{icon:sparkles}}</span>
+              <span><b>AI Setup &amp; Training</b><small>Claude set up for your team, with guardrails</small></span>
+            </a>
+            <a href="/services/custom-software/">
+              <span class="menu__icon">{{icon:code}}</span>
+              <span><b>Custom Tools &amp; Automation</b><small>Small software built around your workflow</small></span>
+            </a>
+            <div class="menu__all"><a href="/services/">All services {{icon:arrow}}</a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <a class="nav__link{{active:products}}" href="/products/">Products {{icon:chevron}}</a>
+          <div class="menu">
+            <a href="/products/mineral-prospectivity/">
+              <span class="menu__icon">{{icon:target}}</span>
+              <span><b>Mineral Prospectivity Mapping</b><small>Try the Quebec map: five metals, 1 km grid</small></span>
+            </a>
+            <a href="https://hadoona.com" rel="noopener">
+              <span class="menu__icon">{{icon:mobile}}</span>
+              <span><b>Hadoona</b><small>Offline field data collection app</small></span>
+            </a>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link{{active:about}}" href="/about/">About</a></li>
+        <li class="nav__item"><a class="nav__link{{active:blog}}" href="/blog/">Insights</a></li>
+        <li class="nav__item nav__cta"><a class="btn btn--primary btn--sm" href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

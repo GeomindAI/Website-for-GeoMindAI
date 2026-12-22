@@ -1,0 +1,75 @@
+---
+url: /contact/
+title: Contact GeoMind AI | Ask for a Quote
+description: Tell us about your exploration project and what you need: a drill database health check, monthly QA/QC management, historic data recovery, AI setup or a custom tool.
+crumb: Contact
+nav: contact
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Contact</p>
+    <h1>Tell us what you are <em>working with</em></h1>
+    <p class="lead">A few lines are enough: the project, the commodity, roughly how many holes, and what you need. We reply by email and set up a short call.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap split split--wide-left split--top">
+    <div class="panel reveal">
+      <form class="form" action="https://formspree.io/f/xpwqqved" method="POST">
+        <div class="form__two">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="form__two">
+          <div class="field">
+            <label for="company">Company <span>(optional)</span></label>
+            <input type="text" id="company" name="company" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="service">What do you need?</label>
+            <select id="service" name="service">
+              <option value="Not sure yet">Not sure yet</option>
+              <option value="Drill Database Health Check" data-key="health-check">Drill Database Health Check</option>
+              <option value="Database and QA/QC Management" data-key="management">Database &amp; QA/QC Management</option>
+              <option value="Historic Data Recovery" data-key="historic">Historic Data Recovery</option>
+              <option value="AI Setup and Training" data-key="ai">AI Setup &amp; Training</option>
+              <option value="Custom Tools and Automation" data-key="custom">Custom Tools &amp; Automation</option>
+              <option value="Mineral Prospectivity Mapping" data-key="prospectivity">Mineral Prospectivity Mapping</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Project, commodity, number of holes, which database you use, and what you would like done." required></textarea>
+        </div>
+        <input type="hidden" name="_subject" value="New enquiry from geomindai.com">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+        <div><button class="btn btn--primary" type="submit">Send message {{icon:arrow}}</button></div>
+        <p class="caption" style="margin-top:0">Please do not paste drill results or other confidential data here. We sign an NDA first. See how this form handles your details in the <a href="/privacy/">privacy note</a>.</p>
+      </form>
+    </div>
+    <div class="reveal">
+      <h2 style="font-size:clamp(1.7rem,3vw,2.2rem)">What happens next</h2>
+      <ol class="steps" style="grid-template-columns:1fr; margin-top:1.5rem">
+        <li><h3>We reply by email</h3><p>We aim to answer within two business days.</p></li>
+        <li><h3>A twenty-minute call</h3><p>Your project, your data and what you want from it. An NDA before anything is shared.</p></li>
+        <li><h3>Scope and price in writing</h3><p>What will be done, what you receive, when, and one fixed price.</p></li>
+      </ol>
+      <div class="panel" style="margin-top:1.5rem">
+        <h3 style="margin-bottom:.8rem">Other ways to reach us</h3>
+        <ul class="ticks">
+          <li>{{icon:linkedin}}<span><a href="https://www.linkedin.com/in/ramihaider/" rel="noopener">Rami Haider on LinkedIn</a></span></li>
+          <li>{{icon:globe}}<span><a href="https://ramihaider.me" rel="noopener">ramihaider.me</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

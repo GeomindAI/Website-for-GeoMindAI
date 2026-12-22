@@ -1,0 +1,247 @@
+---
+url: /products/mineral-prospectivity/
+title: Mineral Prospectivity Mapping with Machine Learning | GeoMind AI
+description: Machine-learning mineral prospectivity maps. Try the free Quebec demo: 1.1 million grid cells scored for gold, silver, copper, cobalt and nickel from public data.
+crumb: Mineral Prospectivity Mapping
+nav: products
+schema: service
+service_name: Mineral Prospectivity Mapping
+service_type: Machine-learning mineral prospectivity mapping
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Product</p>
+    <h1>Mineral Prospectivity <em>Mapping</em></h1>
+    <p class="lead">Machine-learning maps that rank ground by its chance of hosting mineralization, built from public geoscience data and your own. The Quebec model below is free to explore.</p>
+    <ul class="keyfacts">
+      <li>{{icon:flask}} 434,850 rock samples</li>
+      <li>{{icon:target}} 1,106,972 grid cells scored</li>
+      <li>{{icon:layers}} Gold, silver, copper, cobalt, nickel</li>
+      <li>{{icon:ruler}} 1 km grid</li>
+    </ul>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#demo">Open the map {{icon:arrow}}</a>
+      <a class="btn btn--ghost" href="#method">How the model works</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="demo">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Interactive demo</p>
+      <h2>Click anywhere <em>in Quebec</em></h2>
+      <p class="lead">Pick a metal, then click the map. The model reports on the 10 km by 10 km square around your click: how many of its one hundred cells it flags, and how sure it is.</p>
+    </div>
+    <div class="demo">
+      <div class="demo__map">
+        <div id="prospectivity-map" role="application" aria-label="Map of Quebec showing the model's probability for the selected metal"></div>
+        <div class="demo__hint" id="demo-hint">Click the map to analyse a 10 &times; 10 km area</div>
+        <div class="demo__busy" id="demo-busy" hidden>Loading layer</div>
+      </div>
+      <div class="demo__panel">
+        <div class="demo__box">
+          <h3>Metal</h3>
+          <div class="seg" id="metal-buttons" role="group" aria-label="Metal">
+            <button type="button" data-metal="AU" aria-pressed="true">Au<small>Gold</small></button>
+            <button type="button" data-metal="AG" aria-pressed="false">Ag<small>Silver</small></button>
+            <button type="button" data-metal="CU" aria-pressed="false">Cu<small>Copper</small></button>
+            <button type="button" data-metal="CO" aria-pressed="false">Co<small>Cobalt</small></button>
+            <button type="button" data-metal="NI" aria-pressed="false">Ni<small>Nickel</small></button>
+          </div>
+          <div class="legend">
+            <div class="legend__bar" id="legend-bar"></div>
+            <div class="legend__ticks" id="legend-ticks"></div>
+          </div>
+          <p class="result__note" style="margin-top:.7rem">Colour shows the model's probability that a rock sample at that spot would be anomalous. Zoomed out, each pixel shows the highest value inside it.</p>
+        </div>
+        <div class="demo__box">
+          <h3>Layers</h3>
+          <div class="seg seg--2" id="base-buttons" role="group" aria-label="Base map" hidden>
+            <button type="button" data-base="map" aria-pressed="true">Map</button>
+            <button type="button" data-base="satellite" aria-pressed="false">Satellite</button>
+          </div>
+          <div class="toggles">
+            <label><input type="checkbox" id="layer-geology"> Bedrock geology</label>
+            <label><input type="checkbox" id="layer-faults"> Faults</label>
+          </div>
+          <div class="range"><label for="layer-opacity">Prediction opacity</label><input type="range" id="layer-opacity" min="20" max="100" value="85"></div>
+        </div>
+        <div class="demo__box result" id="result" aria-live="polite">
+          <h3>This area</h3>
+          <p class="result__empty">Nothing selected yet. Click a coloured part of the map.</p>
+        </div>
+      </div>
+    </div>
+    <div class="demo__places" id="demo-places" hidden><span>Jump to a known camp</span></div>
+    <noscript><p class="note" style="margin-top:1rem">The interactive map needs JavaScript. The method and the numbers below do not.</p></noscript>
+    <p class="caption">Predictions: GeoMind AI. Rock geochemistry, bedrock geology, faults and aeromagnetic data: SIG&Eacute;OM, &copy; Gouvernement du Qu&eacute;bec, minist&egrave;re des Ressources naturelles et des For&ecirc;ts. The geochemistry and geology sets are published as open data under the CC BY 4.0 licence. Base map: &copy; OpenStreetMap contributors. For exploration planning only; not a resource estimate and not investment advice.</p>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <p class="eyebrow">How to read it</p>
+      <h2>Three numbers, <em>in plain words</em></h2>
+    </div>
+    <div class="grid grid--3">
+      <div class="card reveal">
+        <span class="card__icon">{{icon:target}}</span>
+        <h3>Flagged cells</h3>
+        <p>How many of the hundred 1 km cells in the square are predicted anomalous by at least one of the two models. More flagged cells means a broader signal.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card__icon">{{icon:shield}}</span>
+        <h3>Both models agree</h3>
+        <p>Cells where the image model and the geology model both say anomalous. The two see different evidence, so agreement is the stronger signal.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card__icon">{{icon:chart}}</span>
+        <h3>Probability</h3>
+        <p>The combined score of the two models, from 0 to 100%. A cell can be flagged while its score stays low, because one model can say yes while the other says no. It is not a grade, a tonnage or a promise.</p>
+      </div>
+    </div>
+    <div class="table-wrap reveal" style="margin-top:1.6rem">
+      <table class="table table--fit">
+        <thead><tr><th>Metal</th><th>A rock sample counts as anomalous above</th><th>Share of training samples above it</th></tr></thead>
+        <tbody>
+          <tr><th>Gold (Au)</th><td class="num">100 ppb</td><td class="num">2.7%</td></tr>
+          <tr><th>Silver (Ag)</th><td class="num">1 ppm</td><td class="num">3.5%</td></tr>
+          <tr><th>Copper (Cu)</th><td class="num">500 ppm</td><td class="num">2.5%</td></tr>
+          <tr><th>Cobalt (Co)</th><td class="num">100 ppm</td><td class="num">2.0%</td></tr>
+          <tr><th>Nickel (Ni)</th><td class="num">300 ppm</td><td class="num">4.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <p class="eyebrow">Method</p>
+      <h2>How the Quebec model <em>works</em></h2>
+      <p class="lead">Built entirely from public data, so anyone can check it. The full write-up is in <a href="https://ramihaider.me/blog/quebecai.html" rel="noopener">this article</a>.</p>
+    </div>
+    <ol class="steps reveal">
+      <li><h3>Start from real samples</h3><p>434,850 rock samples with lab geochemistry from SIG&Eacute;OM, Quebec's public geoscience database. Each is labelled anomalous or not, metal by metal.</p></li>
+      <li><h3>Describe each location</h3><p>Rock type, stratigraphic unit, distance to the nearest fault and to the nearest geological contact, plus a 5 km window of the aeromagnetic map around the point.</p></li>
+      <li><h3>Train two models</h3><p>A convolutional neural network reads the magnetic image together with the geology. Gradient-boosted trees use the geology alone, one model per metal.</p></li>
+      <li><h3>Score the province</h3><p>Both models score 1,106,972 cells of a 1 km grid across the areas the data covers. Their probabilities are combined into the map you see.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap split split--top">
+    <div class="reveal">
+      <p class="eyebrow">How good is it</p>
+      <h2>The honest <em>numbers</em></h2>
+      <p class="lead" style="margin-top:1.1rem">On a random one-fifth of the samples held back from training, the geology model scored an AUC of roughly 0.85 to 0.92 depending on the metal, and the image model roughly 0.69 to 0.81. An AUC of 0.5 is a coin toss and 1.0 is perfect.</p>
+      <p class="muted" style="margin-top:1rem">Those numbers are useful, and they are also flattering. Read the limits before you rely on them.</p>
+    </div>
+    <div class="reveal">
+      <div class="note">
+        <h3>Limits you should know</h3>
+        <p><strong>The test was a random split.</strong> Neighbouring samples look alike, so a random hold-out is easier than predicting a whole new area. Expect lower scores on ground far from any sample.</p>
+        <p><strong>Sampling follows people.</strong> Public samples cluster where geologists already went, so the model knows explored belts best.</p>
+        <p><strong>The image model is lightly trained.</strong> It saw the data once, and it scores lower than the geology model.</p>
+        <p><strong>A 1 km cell is a place to look.</strong> It ranks areas for follow-up. It does not place a drill hole.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <p class="eyebrow">For your ground</p>
+      <h2>What a commissioned map <em>adds</em></h2>
+      <p class="lead">The demo shows the method on public data. A map built for your project is a different piece of work.</p>
+    </div>
+    <div class="grid grid--3">
+      <div class="card reveal">
+        <span class="card__icon">{{icon:database}}</span>
+        <h3>Your data in the model</h3>
+        <p>Drilling, soil and till geochemistry, ground and airborne geophysics, and mapping, added to the public layers after a data check.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card__icon">{{icon:shield}}</span>
+        <h3>Validation by area</h3>
+        <p>The model is tested on whole blocks of ground it never saw, which gives a number you can defend to a technical reviewer.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card__icon">{{icon:ruler}}</span>
+        <h3>A grid that fits the question</h3>
+        <p>Regional screening, property-scale ranking or target-scale detail, with the resolution the data can honestly support.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card__icon">{{icon:eye}}</span>
+        <h3>Reasons, not just colours</h3>
+        <p>For each target: which inputs drove the score, what data sits nearby, and what would confirm or kill it in the field.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card__icon">{{icon:map}}</span>
+        <h3>GIS-ready delivery</h3>
+        <p>Probability grids and ranked target polygons for your GIS, plus a short report on data, method and limits.</p>
+      </div>
+      <div class="card card--feature reveal">
+        <span class="card__icon">{{icon:target}}</span>
+        <h3>Typical uses</h3>
+        <p>Ranking claims before renewal or staking. Choosing where to send a field crew. Screening ground before a deal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <p class="eyebrow">Questions</p>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faqs reveal">
+      <details class="faq">
+        <summary>Is this a resource estimate? {{icon:plus}}</summary>
+        <div class="faq__a"><p>No. A prospectivity map ranks ground for exploration. It says nothing about tonnes or grade, and it is not disclosure under NI 43-101.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Why are parts of Quebec blank? {{icon:plus}}</summary>
+        <div class="faq__a"><p>The model scores only the areas covered by the data it was built from. Blank areas have no model coverage; they are not areas of low potential.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Can I get the data for my claims? {{icon:plus}}</summary>
+        <div class="faq__a"><p>Yes. Send us the claim numbers or an outline and we can extract the demo model's scores for that area, or quote a map built for it.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Can you build one for another region or commodity? {{icon:plus}}</summary>
+        <div class="faq__a"><p>Where enough public or company data exists, yes. We look at the data first and tell you whether it can support a model before you commit to anything.</p></div>
+      </details>
+      <details class="faq">
+        <summary>How current is the demo model? {{icon:plus}}</summary>
+        <div class="faq__a"><p>It was trained in January 2025 on the public data available at the time. It is a demonstration of the method, not a live feed.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Want a map for your ground?</h2>
+      <p>Tell us where, which commodities and what data you hold. We will tell you what a model could and could not do there.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact/?service=prospectivity">Ask about a map {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/services/">See the services</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@head-->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<!--@scripts-->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<script src="{{asset:/js/prospectivity-data.js}}" defer></script>
+<script src="{{asset:/js/prospectivity-map.js}}" defer></script>
