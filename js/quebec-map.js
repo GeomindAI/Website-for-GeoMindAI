@@ -233,8 +233,8 @@ class QuebecMap {
             imperial: false  // This removes the miles
         }).addTo(this.map);
 
-        // Add selection control
-        this.addSelectionControl();
+        // "Predict Region" is switched off: the points database it reads is offline.
+        // this.addSelectionControl();
 
         // Add this at the end of constructor
         this.bindEvents();
