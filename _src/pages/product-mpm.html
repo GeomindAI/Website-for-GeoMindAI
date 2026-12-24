@@ -31,13 +31,13 @@ service_type: Machine-learning mineral prospectivity mapping
   <div class="wrap">
     <div class="section__head">
       <p class="eyebrow">Interactive demo</p>
-      <h2>Click anywhere <em>in Quebec</em></h2>
-      <p class="lead">Pick a metal, then click the map. The model reports on the 10 km by 10 km square around your click: how many of its one hundred cells it flags, and how sure it is.</p>
+      <h2 data-tap>Click anywhere <em>in Quebec</em></h2>
+      <p class="lead" data-tap>Pick a metal, then click the map. The model reports on the 10 km by 10 km square around your click: how many of its one hundred cells it flags, and how sure it is.</p>
     </div>
     <div class="demo">
       <div class="demo__map">
         <div id="prospectivity-map" role="application" aria-label="Map of Quebec showing the model's probability for the selected metal"></div>
-        <div class="demo__hint" id="demo-hint">Click the map to analyse a 10 &times; 10 km area</div>
+        <div class="demo__hint" id="demo-hint" data-tap>Click the map to analyse a 10 &times; 10 km area</div>
         <div class="demo__busy" id="demo-busy" hidden>Loading layer</div>
       </div>
       <div class="demo__panel">
@@ -70,7 +70,7 @@ service_type: Machine-learning mineral prospectivity mapping
         </div>
         <div class="demo__box result" id="result" aria-live="polite">
           <h3>This area</h3>
-          <p class="result__empty">Nothing selected yet. Click a coloured part of the map.</p>
+          <p class="result__empty" data-tap>Nothing selected yet. Click a coloured part of the map.</p>
         </div>
       </div>
     </div>

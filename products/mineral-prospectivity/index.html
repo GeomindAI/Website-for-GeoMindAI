@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/styles/site.css?v=94abfbcb">
+<link rel="stylesheet" href="/styles/site.css?v=7e25faff">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://geomindai.com/#organization","name":"GeoMind AI","legalName":"GEOMINDAI","url":"https://geomindai.com/","logo":"https://geomindai.com/assets/images/logo-512.png","foundingDate":"2025-01-29","description":"Geoscience data and AI practice: drill database health checks, QA/QC management, historic data recovery, mineral prospectivity mapping and AI setup for exploration teams.","founder":{"@id":"https://geomindai.com/about/#rami-haider"}},{"@type":"WebPage","@id":"https://geomindai.com/products/mineral-prospectivity/#webpage","url":"https://geomindai.com/products/mineral-prospectivity/","name":"Mineral Prospectivity Mapping with Machine Learning | GeoMind AI","description":"Machine-learning mineral prospectivity maps. Try the free Quebec demo: 1.1 million grid cells scored for gold, silver, copper, cobalt and nickel from public data.","isPartOf":{"@id":"https://geomindai.com/#website"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://geomindai.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://geomindai.com/products/"},{"@type":"ListItem","position":3,"name":"Mineral Prospectivity Mapping","item":"https://geomindai.com/products/mineral-prospectivity/"}]},{"@type":"Service","name":"Mineral Prospectivity Mapping","serviceType":"Machine-learning mineral prospectivity mapping","description":"Machine-learning mineral prospectivity maps. Try the free Quebec demo: 1.1 million grid cells scored for gold, silver, copper, cobalt and nickel from public data.","url":"https://geomindai.com/products/mineral-prospectivity/","provider":{"@id":"https://geomindai.com/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a resource estimate?","acceptedAnswer":{"@type":"Answer","text":"No. A prospectivity map ranks ground for exploration. It says nothing about tonnes or grade, and it is not disclosure under NI 43-101."}},{"@type":"Question","name":"Why are parts of Quebec blank?","acceptedAnswer":{"@type":"Answer","text":"The model scores only the areas covered by the data it was built from. Blank areas have no model coverage; they are not areas of low potential."}},{"@type":"Question","name":"Can I get the data for my claims?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send us the claim numbers or an outline and we can extract the demo model's scores for that area, or quote a map built for it."}},{"@type":"Question","name":"Can you build one for another region or commodity?","acceptedAnswer":{"@type":"Answer","text":"Where enough public or company data exists, yes. We look at the data first and tell you whether it can support a model before you commit to anything."}},{"@type":"Question","name":"How current is the demo model?","acceptedAnswer":{"@type":"Answer","text":"It was trained in January 2025 on the public data available at the time. It is a demonstration of the method, not a live feed."}}]}]}</script>
@@ -116,13 +116,13 @@
   <div class="wrap">
     <div class="section__head">
       <p class="eyebrow">Interactive demo</p>
-      <h2>Click anywhere <em>in Quebec</em></h2>
-      <p class="lead">Pick a metal, then click the map. The model reports on the 10 km by 10 km square around your click: how many of its one hundred cells it flags, and how sure it is.</p>
+      <h2 data-tap>Click anywhere <em>in Quebec</em></h2>
+      <p class="lead" data-tap>Pick a metal, then click the map. The model reports on the 10 km by 10 km square around your click: how many of its one hundred cells it flags, and how sure it is.</p>
     </div>
     <div class="demo">
       <div class="demo__map">
         <div id="prospectivity-map" role="application" aria-label="Map of Quebec showing the model's probability for the selected metal"></div>
-        <div class="demo__hint" id="demo-hint">Click the map to analyse a 10 &times; 10 km area</div>
+        <div class="demo__hint" id="demo-hint" data-tap>Click the map to analyse a 10 &times; 10 km area</div>
         <div class="demo__busy" id="demo-busy" hidden>Loading layer</div>
       </div>
       <div class="demo__panel">
@@ -155,7 +155,7 @@
         </div>
         <div class="demo__box result" id="result" aria-live="polite">
           <h3>This area</h3>
-          <p class="result__empty">Nothing selected yet. Click a coloured part of the map.</p>
+          <p class="result__empty" data-tap>Nothing selected yet. Click a coloured part of the map.</p>
         </div>
       </div>
     </div>
@@ -376,9 +376,9 @@
   </div>
 </footer>
 
-<script src="/js/site.js?v=62a41c09" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/js/site.js?v=97da82e9" defer onerror="document.documentElement.classList.remove('js')"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 <script src="/js/prospectivity-data.js?v=31af67a5" defer></script>
-<script src="/js/prospectivity-map.js?v=53cd352f" defer></script>
+<script src="/js/prospectivity-map.js?v=183bc10a" defer></script>
 </body>
 </html>

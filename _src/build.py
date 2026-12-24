@@ -39,8 +39,8 @@ SITE_NAME = "GeoMind AI"
 TODAY = datetime.date.today()
 DEFAULT_OG = "/assets/images/og-card.jpg"
 
-# Words that must never reach the public site (client and employer confidentiality).
-FORBIDDEN = ["lorem ipsum", "todo:"]
+# Words that must never reach the site. The list is private and stays outside this repo.
+WORD_LIST = pathlib.Path.home() / ".config" / "geomind-site" / "never-on-the-site.txt"
 
 TOKEN = re.compile(r"\{\{\s*(>?)\s*([a-zA-Z_][\w-]*)(?::([^}]*?))?\s*\}\}")
 
@@ -284,6 +284,11 @@ def published_files() -> set[str] | None:
 
 def check(pages: list[dict]) -> int:
     problems: list[str] = []
+    never = []
+    if WORD_LIST.is_file():
+        never = [w.strip().lower() for w in WORD_LIST.read_text(encoding="utf-8").splitlines() if w.strip() and not w.startswith("#")]
+    if not never:
+        problems.append(f"the private word list is missing or empty: {WORD_LIST}")
     warnings: list[str] = []
     ids_by_file: dict[pathlib.Path, set[str]] = {}
     soups: dict[pathlib.Path, BeautifulSoup] = {}
@@ -327,7 +332,7 @@ def check(pages: list[dict]) -> int:
                 warnings.append(f"{name}: <img src={img.get('src')}> has no width/height")
         visible = soup.get_text(" ").lower() + " " + " ".join(
             str(v) for t in soup.find_all(True) for v in t.attrs.values())
-        for word in FORBIDDEN:
+        for word in never:
             if re.search(r"(?<![a-z])" + re.escape(word) + r"(?![a-z])", visible):
                 problems.append(f"{name}: forbidden word '{word}'")
         if "{{" in raw.replace('{{"', ""):

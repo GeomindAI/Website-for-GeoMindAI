@@ -220,9 +220,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 /* ---------- hero (home) ---------- */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
-  min-height: min(88vh, 820px);
   display: grid; align-items: end;
-  padding: clamp(4.5rem, 12vw, 8rem) 0 clamp(2.2rem, 5vw, 3.6rem);
+  padding: clamp(2.6rem, 5.6vw, 4.6rem) 0 clamp(1.8rem, 3.4vw, 2.6rem);
 }
 .hero__media { position: absolute; inset: 0; z-index: -3; background: #070b0c url("/assets/images/contours.svg") center / 68rem auto; }
 .hero__media video { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
@@ -233,10 +232,12 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
     linear-gradient(90deg, rgba(11, 16, 18, 0.96) 0%, rgba(11, 16, 18, 0.8) 38%, rgba(11, 16, 18, 0.28) 78%, rgba(11, 16, 18, 0.4) 100%),
     linear-gradient(0deg, var(--bg) 0%, rgba(11, 16, 18, 0) 42%);
 }
-.hero__copy { max-width: 46rem; }
-.hero h1 { font-size: clamp(2.8rem, 6.6vw, 5rem); line-height: 1; }
-.hero .lead { margin-top: 1.5rem; color: #c3ced3; max-width: 40rem; }
-.facts { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); gap: 0; margin-top: clamp(2.8rem, 6vw, 4.5rem); border-top: 1px solid var(--line-2); }
+.hero__copy { max-width: 50rem; }
+.hero h1 { font-size: clamp(2.5rem, 5.5vw, 4.4rem); line-height: 1.02; }
+.hero h1 em { display: block; }
+.hero .lead { margin-top: 1.1rem; color: #c3ced3; max-width: 37rem; }
+.hero .btn-row { margin-top: 1.6rem; }
+.facts { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); gap: 0; margin-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line-2); }
 .facts li { padding: 1.15rem 1.2rem 0 0; }
 .facts b { display: block; font: 400 1.5rem/1.15 var(--serif); color: var(--gold); letter-spacing: -0.01em; }
 .facts span { display: block; margin-top: 0.3rem; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
@@ -512,6 +513,83 @@ a.card:hover .link-arrow .icon { transform: translateX(3px); }
 /* ---------- 404 ---------- */
 .lost { min-height: 62vh; display: grid; place-items: center; text-align: center; padding: 5rem 0; }
 .lost b { display: block; font: 400 clamp(5rem, 16vw, 9rem)/1 var(--serif); color: var(--gold); }
+
+/* ---------- phones ---------- */
+@media (max-width: 759px) {
+  /* The film stays off to save data, so the hero shows its first frame. */
+  .hero__media { background: #070b0c url("/assets/images/terrain-still.webp") 70% top / cover no-repeat; }
+  .hero::before { background: linear-gradient(180deg, rgba(11, 16, 18, 0.5) 0%, rgba(11, 16, 18, 0.62) 55%, var(--bg) 88%); }
+}
+@media (max-width: 640px) {
+  .section { padding-block: 3.2rem; }
+  .section--tight { padding-block: 2.6rem; }
+  .section__head { margin-bottom: 1.7rem; }
+  .btn-row { gap: 0.65rem; }
+  .btn-row .btn, form .btn { width: 100%; justify-content: center; min-height: 3rem; }
+
+  .hero { padding: 2.4rem 0 1.6rem; }
+  .facts { grid-template-columns: 1fr 1fr; column-gap: 1.1rem; margin-top: 1.8rem; }
+  .facts li { padding: 1rem 0 0; }
+  .facts b { font-size: 1.3rem; }
+  .facts span { font-size: 0.86rem; }
+
+  .page-hero { padding: 1.6rem 0 2.2rem; }
+  .crumbs ol { margin-bottom: 1.2rem; }
+  .keyfacts { gap: 0.45rem; margin-top: 1.4rem; }
+  .keyfacts li { padding: 0.4rem 0.75rem; font-size: 0.86rem; }
+
+  /* Cards: the icon sits beside the title. */
+  .grid { gap: 0.85rem; }
+  .card { padding: 1.2rem 1.15rem; }
+  .card:has(> .card__icon) { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 0.85rem; align-items: center; }
+  .card:has(> .card__icon) > * { grid-column: 1 / -1; }
+  .card:has(> .card__icon) > .card__icon { grid-column: 1; width: 2.4rem; height: 2.4rem; margin: 0; border-radius: 11px; }
+  .card:has(> .card__icon) > .card__icon + h3 { grid-column: 2; margin: 0; }
+  .card:has(> .card__icon) > h3 + * { margin-top: 0.8rem; }
+  .card__foot { padding-top: 0.75rem; }
+  .card .pill { top: -0.75rem; right: 1rem; background: #2b2a20; }
+
+  .chain li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; padding: 1rem 1.1rem; }
+  .chain span { margin: 0; }
+  .chain b { font-size: 1.3rem; }
+  .chain p { grid-column: 2; margin-top: 0.3rem; }
+  .steps { gap: 0; }
+  .steps li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); padding: 1.15rem 0; }
+  .steps li::before { grid-row: 1 / span 9; font-size: 1.7rem; margin: 0; }
+  .steps li > * { grid-column: 2; }
+
+  .founder__photo { aspect-ratio: 1 / 0.92; max-width: none; }
+  .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin-top: 1.5rem; }
+  .stat-row b { font-size: 1.55rem; }
+  .stat-row span { font-size: 0.82rem; }
+  .cta { padding: 1.7rem 1.35rem; border-radius: 20px; }
+
+  .site-footer { margin-top: 2rem; padding: 2.4rem 0 1.6rem; }
+  .site-footer__top { grid-template-columns: 1fr 1fr; gap: 1.8rem 1.2rem; }
+  .site-footer__brand { grid-column: 1 / -1; max-width: none; }
+  .site-footer nav:nth-of-type(1) { grid-row: 2 / span 2; }
+  .site-footer h2 { margin-bottom: 0.5rem; }
+  .site-footer ul { gap: 0; }
+  .site-footer nav a { display: block; padding: 0.55rem 0; line-height: 1.35; }
+  .site-footer__bottom { margin-top: 1.8rem; }
+
+  /* The map: the answer comes straight after it. */
+  .demo__map { height: clamp(21rem, 56vh, 29rem); }
+  .demo__hint { bottom: 2.7rem; }
+  .demo__panel .result { order: -1; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .brand { min-height: 2.75rem; }
+  .social a { width: 2.75rem; height: 2.75rem; }
+  .link-arrow { padding-block: 0.4rem; }
+  .leaflet-touch .leaflet-bar a { width: 40px !important; height: 40px !important; line-height: 40px !important; }   /* Leaflet's own styles load later */
+  .seg button { min-height: 2.75rem; }
+  .toggles { gap: 0; }
+  .toggles label { min-height: 2.75rem; }
+  .toggles input { width: 1.3rem; height: 1.3rem; }
+  .range input { height: 2.5rem; }
+  .demo__places button { min-height: 2.6rem; padding-inline: 1rem; }
+}
 
 /* ---------- motion ---------- */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }

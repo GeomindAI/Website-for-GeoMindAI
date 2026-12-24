@@ -79,8 +79,12 @@
   }
   function setBusy(on) { if (busyEl) { busyEl.hidden = !on; } }
 
+  // On a phone or tablet, one finger scrolls the page and two fingers move the map.
+  var touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
   // ---------- the map ----------
   var map = L.map(mapEl, {
+    dragging: !touch,
     zoomSnap: 0.5,
     minZoom: 4,
     maxZoom: 11,
@@ -210,6 +214,7 @@
   function showMessage(text) {
     clear(resultEl);
     resultEl.appendChild(el('h3', '', 'This area'));
+    if (touch) { text = text.replace('Click', 'Tap').replace('click', 'tap'); }
     resultEl.appendChild(el('p', 'result__empty', text));
   }
 

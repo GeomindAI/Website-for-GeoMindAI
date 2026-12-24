@@ -22,6 +22,13 @@
     });
   }
 
+  // On a touch screen, say "tap" where the page says "click".
+  if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    document.querySelectorAll('[data-tap]').forEach(function (el) {
+      el.innerHTML = el.innerHTML.replace(/\bClick\b/g, 'Tap').replace(/\bclick\b/g, 'tap');
+    });
+  }
+
   // Hero video: only on wide screens, when motion is welcome and data saving is off.
   var video = document.querySelector('video[data-src]');
   if (video) {
