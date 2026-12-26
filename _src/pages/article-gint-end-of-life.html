@@ -1,0 +1,173 @@
+---
+url: /blog/gint-end-of-life/
+title: gINT End of Life: Dates, Exports, Alternatives | GeoMind AI
+description: The Bentley gINT end of life dates from the maker's own page, what still works after 2028, what to export now, and gINT alternatives compared on published facts.
+crumb: gINT end of life
+nav: blog
+schema: article
+published: 2026-12-26
+updated: 2026-12-26
+topic: software
+order: 2
+short: The dates, how to get your data out, and what to move to.
+next: ags-data-format,geological-database-software,core-logging-template
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Borehole software</p>
+    <h1>gINT end of life: <em>dates, exports and alternatives</em></h1>
+    <p class="lead">What the maker has announced, what keeps working, what to save now, and how to test a replacement before you trust it.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 26, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose">
+      <h2>When is gINT end of life?</h2>
+      <p>The gINT end of life date is December 31, 2028: support stops then, and until then it needs an active contract. New perpetual licenses are sold until December 31, 2027, and only to existing gINT accounts. A perpetual license stays valid from 2029, but without a support contract it is limited to one user and one device.</p>
+      <p>These dates come from the <a href="https://www.seequent.com/help-support/gint-migration-openground/" rel="noopener">gINT page of Seequent</a>, the Bentley company that makes gINT, read on December 26, 2026. If you find "January 2026" elsewhere, that was the <a href="https://geoprac.net/2023/02/seequent-to-begin-phasing-out-gint-support/" rel="noopener">2023 plan</a>. It was <a href="https://geoengineer.org/news/seequent-announced-extended-gint-support-until-dec-31-2028" rel="noopener">extended in May 2025</a>.</p>
+
+      <h2>What stops, year by year?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:56rem">
+      <table class="table table--article table--wide">
+        <thead><tr><th></th><th>2026</th><th>2027</th><th>2028</th><th>2029</th></tr></thead>
+        <tbody>
+          <tr><th>New perpetual license</th><td>Existing accounts</td><td>Existing accounts, last year</td><td>No</td><td>No</td></tr>
+          <tr><th>Virtuoso yearly subscription</th><td>Existing accounts</td><td>Existing accounts, last year</td><td>No</td><td>No</td></tr>
+          <tr><th>gINT inside an E365 or EPS contract</th><td>Yes</td><td>Yes</td><td>Yes, last year</td><td>No</td></tr>
+          <tr><th>Phone, email and online support</th><td>Yes</td><td>Yes</td><td>Yes, last year</td><td>No</td></tr>
+          <tr><th>Critical and security fixes</th><td>Yes</td><td>Reasonable endeavour</td><td>Reasonable endeavour</td><td>No</td></tr>
+          <tr><th>New features</th><td>Not planned</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><th>Online learning material</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p class="caption">Our summary of the maker's timeline. "Reasonable endeavour" is its wording: it will try, without a promise. The maker says the amount of support it can give before the end of 2028 is on that basis too. Your contract decides your own case, so ask your account manager.</p>
+      <p>Two dates deserve a calendar entry. By the end of <b>2027</b>, decide whether you need a perpetual license to open old projects. If you use gINT through a Bentley E365 or EPS contract, plan for access to end with <b>2028</b>. The maker says it can give back perpetual licenses that were surrendered when a firm moved to E365, without support.</p>
+
+      <h2>What is inside a gINT project?</h2>
+      <p>A gINT project is a database, not a drawing. That is good news, because the data can leave without the software. The Kentucky Transportation Cabinet's <a href="https://transportation.ky.gov/StructuralDesign/Pages/Geotechnical%20Branch%20gINT%20Items/KYTC%20gINT%20Guidance%20Manual.pdf" rel="noopener">gINT manual</a> describes three files:</p>
+      <ul>
+        <li><b>.gpj, the project:</b> holes, layers, samples and tests, in related tables. Another maker says that in version 8 it has the <a href="https://gaeatech.com/public/Manuals/WinLoG_RT/projects_exporting_gint_data.htm" rel="noopener">same format as a Microsoft Access file</a>.</li>
+        <li><b>.glb, the library:</b> report forms, symbols, pick lists and user functions.</li>
+        <li><b>.gdt, the data template:</b> the empty structure used to start a new project.</li>
+      </ul>
+      <p>Save all three. With only the .gpj, the readings survive, but the log layout is gone, and so is the meaning of any code explained only in the library.</p>
+
+      <h2>What should you export now?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Keep</th><th>Format</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><th>The original project, library and template</th><td>.gpj, .glb, .gdt, read-only</td><td>Other programs import these directly</td></tr>
+          <tr><th>Every table, not only those on the log</th><td>CSV, one file per table</td><td>Opens anywhere, in any year</td></tr>
+          <tr><th>Pick lists and codes</th><td>CSV or Excel</td><td>Explains what each code means</td></tr>
+          <tr><th>Projects built on the AGS structure</th><td><a href="/blog/ags-data-format/">AGS file</a></td><td>A published standard that keeps units and links</td></tr>
+          <tr><th>Final logs as issued</th><td>PDF, named by hole</td><td>The record your client received</td></tr>
+          <tr><th>Each log layout</th><td>One blank and one filled PDF</td><td>The pattern for rebuilding it elsewhere</td></tr>
+          <tr><th>Files the project only points to</th><td>Original format</td><td>CPT files and photos may sit in other folders</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <p>Inside gINT, the Kentucky manual uses File, Import/Export, Export to Excel to send out one table. For an archive, a script is safer because it takes every table.</p>
+
+      <h2>How do you export every table without gINT?</h2>
+      <p>This PowerShell script opens a <b>copy</b> of the project as read-only and writes one CSV per table. It needs Windows and the 64-bit Access driver, which comes with the free <a href="https://support.microsoft.com/en-us/access/download-and-install-microsoft-365-access-runtime" rel="noopener">Microsoft 365 Access Runtime</a>. Read Microsoft's compatibility notes there first if Office is already installed.</p>
+<pre class="code"><code>$ErrorActionPreference = "Stop"
+$file = "$PWD\copy-of-project.gpj"
+$out  = "$PWD\export"
+New-Item -ItemType Directory -Force $out | Out-Null
+
+$db = New-Object System.Data.Odbc.OdbcConnection(
+  "Driver={Microsoft Access Driver (*.mdb, *.accdb)};Dbq=$file;ReadOnly=1")
+$db.Open()
+$tables = $db.GetSchema("Tables") | Where-Object TABLE_TYPE -eq "TABLE"
+
+foreach ($t in $tables.TABLE_NAME) {
+  $data = New-Object System.Data.DataTable
+  $sql  = "SELECT * FROM [$t]"
+  $read = New-Object System.Data.Odbc.OdbcDataAdapter($sql, $db)
+  [void]$read.Fill($data)
+  $csv = Join-Path $out (($t -replace '[\\/:*?"&lt;&gt;|]', '_') + ".csv")
+  $data | Export-Csv $csv -NoTypeInformation -Encoding UTF8
+  $kept = @(Import-Csv $csv).Count
+  "{0,-10} {1,3} rows, {2,3} in the CSV" -f $t, $data.Rows.Count, $kept
+}
+$db.Close()</code></pre>
+      <p>The output from our test file:</p>
+<pre class="code"><code>LAB NOTES    0 rows,   0 in the CSV
+LITHOLOGY    3 rows,   3 in the CSV
+POINT        2 rows,   2 in the CSV
+PROJECT      1 rows,   1 in the CSV</code></pre>
+      <p>We tested it on a small made-up Access file renamed to .gpj, not on a real gINT project. Compare the row counts with your own project before relying on it. Pictures and other binary fields are not exported. An empty table gives an empty CSV, without column names.</p>
+
+      <h2>What are the gINT alternatives?</h2>
+      <p>These makers publish a route for gINT data. The order is alphabetical, and we have not tested or ranked them. OpenGround belongs to the same group as gINT and is the successor it recommends. The maker also says that some gINT functions may not be available in OpenGround yet.</p>
+    </div>
+    <div class="table-wrap" style="max-width:62rem">
+      <table class="table table--article table--wide">
+        <thead><tr><th>Product</th><th>Runs on</th><th>gINT data</th><th>AGS files</th><th>Price on its site</th></tr></thead>
+        <tbody>
+          <tr><th><a href="https://boredm.com/compare/migrating-from-gint.html" rel="noopener">BoreDM</a></th><td>Web</td><td>Imports gINT files; an optional migration service is paid</td><td>Import, export</td><td><a href="https://boredm.com/plans/" rel="noopener">By quote</a>, yearly, per named user</td></tr>
+          <tr><th><a href="https://earthsoft.com/products-equis-geotech/" rel="noopener">EQuIS Geotech</a></th><td>Desktop program and browser forms</td><td><a href="https://help.earthsoft.com/import-data-from-gint.htm" rel="noopener">Imports gINT databases</a>. In EQuIS Professional the standard format leaves out many lab tables unless you customize it</td><td>Import, export</td><td><a href="https://earthsoft.com/wp-content/uploads/2025/06/EarthSoft__Price_List_web_2025.pdf" rel="noopener">US$2,000 a month</a> for each environment, plus other required licenses (February 2025 list)</td></tr>
+          <tr><th><a href="https://geodin.com/pages/geodin-alternative-for-gint" rel="noopener">GeoDin</a></th><td>Windows</td><td>Converter for .gpj, .mdb and .accdb</td><td>Import, export</td><td><a href="https://www.geodin.com/pricing" rel="noopener">&euro;2,394.70 or &euro;3,395 a year</a>, before tax</td></tr>
+          <tr><th><a href="https://www.rockware.com/product/logplot/" rel="noopener">LogPlot</a></th><td>Windows</td><td>Offers help with migration</td><td>Import only*</td><td>US$1,500, or US$645 a year</td></tr>
+          <tr><th><a href="https://www.bentley.com/software/openground/" rel="noopener">OpenGround</a></th><td>Cloud, with Windows and mobile apps</td><td>Imports .gpj with mapping files</td><td>Import, export</td><td>Cloud from US$2,420 for up to 5,000 locations, plus from US$245 per user</td></tr>
+          <tr><th><a href="https://rocscience.com/help/rslog/documentation/import/gint-import" rel="noopener">RSLog</a></th><td>Web, with a mobile app</td><td>Imports .gpj or .mdb, with an optional .glb</td><td><a href="https://www.rocscience.com/help/rslog/documentation/ags-data/overview" rel="noopener">Import, export</a></td><td><a href="https://www.rocscience.com/plans-pricing/price-list" rel="noopener">US$999 or US$2,299 a year</a></td></tr>
+          <tr><th><a href="https://tablogs.com/switch-now" rel="noopener">TabLogs</a></th><td>Web and mobile</td><td>The maker imports it for you</td><td>Import, export*</td><td><a href="https://tablogs.com/pricing" rel="noopener">US$300 a month billed yearly</a>, US$375 billed monthly, for 100 logs a month</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p class="caption">Read on December 26, 2026. OpenGround's page did not show the billing period. OpenGround and TabLogs both list their full API only in a higher plan. * From the <a href="https://www.ags.org.uk/data-format/software/" rel="noopener">AGS software list</a>, which the AGS does not check.</p>
+
+      <h2>Will your log templates move too?</h2>
+      <p>Get this answer in writing. For OpenGround, the May 2025 announcement says gINT configuration and report templates are not compatible. Bentley's current product page says there are tools to migrate both projects and libraries. Send any vendor your real .glb and ask for one finished log back. Compare it line by line with your PDF.</p>
+
+      <h2>gINT migration checklist</h2>
+      <ol>
+        <li><b>List what you have.</b> Every .gpj, its library, its owner, and whether the work is live or archived.</li>
+        <li><b>Read your contracts.</b> A client may name the file type it must receive.</li>
+        <li><b>Copy, then export.</b> Work only on copies, using the table above.</li>
+        <li><b>Choose three test projects:</b> a simple one, the messiest one, and one with lab and CPT data.</li>
+        <li><b>Run the same three through each product.</b> A demo project tells you little.</li>
+        <li><b>Compare the numbers.</b> Holes, total depth, layers, samples and tests must match before and after. Check blanks, "less than" values and units by eye.</li>
+        <li><b>Test the way out.</b> Export everything from the new product, and open it without that product.</li>
+        <li><b>Run one live project in both systems.</b> Then stop new work in gINT.</li>
+        <li><b>Keep the archive.</b> Not every old project needs to move. Read-only files, CSVs and PDFs may be enough.</li>
+      </ol>
+      <p>If you log mineral exploration core rather than site investigations, compare <a href="/blog/geological-database-software/">geological database software</a> as well.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+      <details class="faq"><summary>Is HoleBASE ending too? {{icon:plus}}</summary><div class="faq__a"><p>Yes, and sooner. The May 2025 notice says HoleBASE moves to discontinued support on January 1, 2027. It says KeyLAB remains supported.</p></div></details>
+      <details class="faq"><summary>Can we simply keep one old computer with gINT? {{icon:plus}}</summary><div class="faq__a"><p>With a perpetual license, that can work for opening old projects. It is a weak plan for new work: one user, one device, no fixes, and no promise that it will run on a later version of Windows. Keep the exports as well.</p></div></details>
+      <details class="faq"><summary>Which gINT products are affected? {{icon:plus}}</summary><div class="faq__a"><p>The maker lists gINT Logs, Professional, Professional Plus, Civil Tools Professional, Civil Tools Professional Plus, Administrator and Collector.</p></div></details>
+      <details class="faq"><summary>What if only the PDF logs are left? {{icon:plus}}</summary><div class="faq__a"><p>The data can be typed or read back into tables, then checked against each page. Start with the holes that matter for a current project. We do this as <a href="/services/historic-data-recovery/">historic data recovery</a>.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>A folder full of old gINT projects?</h2>
+      <p>We turn old project files, logs and PDFs into one checked set of tables that does not depend on one program.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/historic-data-recovery/">See historic data recovery {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/ags-data-format/">Next: the AGS data format</a>
+      </div>
+    </div>
+  </div>
+</section>

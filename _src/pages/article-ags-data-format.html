@@ -1,0 +1,231 @@
+---
+url: /blog/ags-data-format/
+title: AGS Data Format: Layout, Validator, Python | GeoMind AI
+description: What the AGS data format is, the current version (4.2), how a file is laid out, how to open and validate it for free, and a short Python reader that we ran.
+crumb: AGS data format
+nav: blog
+schema: article
+published: 2026-12-26
+updated: 2026-12-26
+topic: software
+order: 3
+short: The file format explained, with a small reader in Python.
+next: gint-end-of-life,python-for-geologists,geological-database-software
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Borehole data</p>
+    <h1>AGS data format: <em>what it is and how to read it</em></h1>
+    <p class="lead">The layout of an AGS file line by line, free ways to open and check one, and a short Python reader.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 26, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose">
+      <h2>What is the AGS data format?</h2>
+      <p>The AGS data format is a plain text file for passing ground investigation data from one organization to another: boreholes, layers, samples, field tests, lab results and monitoring. The file ends in .ags and works with any software. The current version is AGS 4.2, dated December 31, 2025.</p>
+      <p>It is published by the UK <a href="https://www.ags.org.uk/data-format/" rel="noopener">Association of Geotechnical and Geoenvironmental Specialists</a>, which gave the format its name. The method dates from 1991.</p>
+
+      <h2>Which AGS version should you use?</h2>
+      <p>Use the version your contract names. If it names none, ask, and suggest 4.2. The British Geological Survey tool falls back to 4.1.1 when a file names no version, but the AGS now lists that version as deprecated.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Version</th><th>Issued</th><th>Status on the AGS site</th></tr></thead>
+        <tbody>
+          <tr><th>4.2</th><td>December 2025</td><td>Current</td></tr>
+          <tr><th>4.1.1</th><td>March 2022</td><td>Deprecated</td></tr>
+          <tr><th>4.1</th><td>December 2020</td><td>Deprecated</td></tr>
+          <tr><th>4.0, addendum 4</th><td>February 2017</td><td>Deprecated</td></tr>
+          <tr><th>4.0, addendum 3</th><td>October 2011</td><td>Deprecated</td></tr>
+          <tr><th>3, addendum 1</th><td>December 2004</td><td>Unsupported</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <p>In 4.2 the <a href="https://www.ags.org.uk/data-format/ags4-data-format/ags-4-2/ags-4-2-0/" rel="noopener">file rules did not change</a>, but the dictionary did. Cone test data moved to new groups, whose names start with CPD and CPT, and ERES, the old group for environmental lab results, was replaced by ELRG. So a 4.1.1 import may open a 4.2 file and still miss those tables.</p>
+
+      <h2>How is an AGS file laid out?</h2>
+      <p>One file holds many tables. Each table is called a group and has a name of up to four letters or numbers. Every line starts with a word that says what the line is:</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Line</th><th>What it holds</th><th>In the example</th></tr></thead>
+        <tbody>
+          <tr><th>GROUP</th><td>Name of the table</td><td>GEOL, the layers</td></tr>
+          <tr><th>HEADING</th><td>Column names</td><td>GEOL_TOP, top of the layer</td></tr>
+          <tr><th>UNIT</th><td>Unit of each column</td><td>m</td></tr>
+          <tr><th>TYPE</th><td>Kind of value</td><td>2DP: a number with 2 decimals. X: text. ID: identifier</td></tr>
+          <tr><th>DATA</th><td>One record per line</td><td>One layer in one hole</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <p>This example is <b>made up</b>: two holes and five layers. It is also shortened. A complete file must include the groups TRAN (who sent it, when, which version), UNIT and TYPE, plus ABBR if it uses abbreviations. A validator should reject this one.</p>
+<pre class="code"><code>"GROUP","PROJ"
+"HEADING","PROJ_ID","PROJ_NAME","PROJ_LOC"
+"UNIT","","",""
+"TYPE","ID","X","X"
+"DATA","EX-01","Example Tailings Road","Made-up Township"
+
+"GROUP","LOCA"
+"HEADING","LOCA_ID","LOCA_NATE","LOCA_NATN","LOCA_GL","LOCA_FDEP"
+"UNIT","","m","m","m","m"
+"TYPE","ID","2DP","2DP","2DP","2DP"
+"DATA","BH-01","500120.00","5400310.00","312.40","12.50"
+"DATA","BH-02","500185.50","5400298.00","311.85","9.00"
+
+"GROUP","GEOL"
+"HEADING","LOCA_ID","GEOL_TOP","GEOL_BASE","GEOL_DESC"
+"UNIT","","m","m",""
+"TYPE","ID","2DP","2DP","X"
+"DATA","BH-01","0.00","1.20","Brown silty SAND, some gravel"
+"DATA","BH-01","1.20","6.80","Stiff grey CLAY (""blue clay"" in driller's log)"
+"DATA","BH-01","6.80","12.50","Fresh grey GRANITE"
+"DATA","BH-02","0.00","2.10","Brown silty SAND"
+"DATA","BH-02","2.60","9.00","Fresh grey GRANITE"</code></pre>
+      <p>Four rules explain most of what you see. They are in the <a href="https://www.ags.org.uk/content/uploads/2026/01/AGS-v-4-2-December-2025.pdf" rel="noopener">AGS 4.2 document</a>, which is free.</p>
+      <ul>
+        <li><b>Everything is in double quotes.</b> A quote inside the text is written twice, as in the "blue clay" line.</li>
+        <li><b>Key columns link the tables.</b> LOCA_ID in GEOL must exist in LOCA, the list of holes. Two rows with the same key are not allowed.</li>
+        <li><b>Empty is "".</b> Do not write 0 or -999 for "not measured".</li>
+        <li><b>Only plain ASCII characters.</b> A degree sign or an accented name breaks the rule.</li>
+      </ul>
+
+      <h2>How do you open an AGS file?</h2>
+      <p>To look inside, use any text editor. To work with the data, convert it. These tools are free:</p>
+      <ul>
+        <li><b><a href="https://www.ags.org.uk/data-format/ags-validator/" rel="noopener">AGS Validator</a></b>, the AGS's own Windows program. Version 3.2 (June 2026) checks 4.0.3 to 4.2 and converts to spreadsheet, CSV, JSON, SQLite and GeoPackage. Its GeoPackage export works only with British grid coordinates.</li>
+        <li><b><a href="https://agsapi.bgs.ac.uk/" rel="noopener">British Geological Survey web tool</a></b>. Checks and converts to and from Excel in the browser, up to 50 MB. It says files are not stored.</li>
+        <li><b><a href="https://pypi.org/project/python-ags4/" rel="noopener">python-ags4</a></b>, the official Python library. It reads, checks and writes AGS4 files.</li>
+      </ul>
+      <p>Be careful when you open the text directly in Excel. It can <a href="https://support.microsoft.com/en-gb/excel/set-automatic-data-conversions" rel="noopener">drop leading zeros and turn some codes into dates</a>. Convert first, and keep hole and sample numbers as text.</p>
+
+      <h2>How do you validate an AGS file?</h2>
+      <ol>
+        <li><b>Find the version.</b> Look for TRAN_AGS in the TRAN group.</li>
+        <li><b>Choose a checker that knows it.</b> On December 26, 2026 the British Geological Survey tool offered 4.0.3 to 4.1.1 in its menu, not 4.2. For 4.2, use the desktop validator.</li>
+        <li><b>Fix errors in the source system</b> and export again. A hand edit is lost at the next export.</li>
+        <li><b>Check the geology yourself.</b> The AGS says its validator tests the format, not whether the data is accurate. A hole in the wrong place can pass.</li>
+      </ol>
+      <p>If the data belongs to a client, check that you may upload it before using any web tool.</p>
+
+      <h2>How do you read an AGS file in Python?</h2>
+      <p>This script uses only what comes with Python. It loads every group, looks for gaps, overlaps, unknown holes and holes logged to the wrong depth, and writes one table to CSV. We ran it with Python 3.12 on the example above.</p>
+<pre class="code"><code>import csv
+
+def read_ags(path):
+    """Return {group: {"units": {...}, "types": {...}, "rows": [...]}}"""
+    groups, name = {}, None
+    with open(path, encoding="utf-8-sig", errors="replace",
+              newline="") as f:
+        for row in csv.reader(f):
+            if not row:
+                continue
+            kind, values = row[0], row[1:]
+            if kind == "GROUP":
+                name = values[0]
+                groups[name] = {"units": {}, "types": {}, "rows": []}
+            elif kind == "HEADING":
+                heads = values
+            elif kind in ("UNIT", "TYPE"):
+                groups[name][kind.lower() + "s"] = dict(zip(heads, values))
+            elif kind == "DATA":
+                groups[name]["rows"].append(dict(zip(heads, values)))
+    return groups
+
+def number(text):
+    return float(text) if text else None      # empty stays empty
+
+def rows(name):
+    return ags.get(name, {"rows": []})["rows"]
+
+ags = read_ags("example.ags")
+for name, g in ags.items():
+    print(name, len(g["rows"]), "rows")
+
+holes = {r["LOCA_ID"]: number(r.get("LOCA_FDEP")) for r in rows("LOCA")}
+layers = {}
+for r in rows("GEOL"):
+    top, base = number(r["GEOL_TOP"]), number(r["GEOL_BASE"])
+    if top is None or base is None:
+        print(r["LOCA_ID"], "has a layer without a top or a base")
+    else:
+        layers.setdefault(r["LOCA_ID"], []).append((top, base))
+
+for hole, parts in layers.items():
+    reached = 0.0
+    for top, base in sorted(parts):
+        if top != reached:
+            print(f"{hole}: gap or overlap, {reached} to {top} m")
+        reached = base
+    if hole not in holes:
+        print(hole, "is logged but is not in LOCA")
+    elif holes[hole] is not None and reached != holes[hole]:
+        print(f"{hole}: logged to {reached} m, hole ends at {holes[hole]} m")
+
+if "GEOL" in ags:
+    with open("geol.csv", "w", newline="", encoding="utf-8") as f:
+        out = csv.DictWriter(f, fieldnames=ags["GEOL"]["units"])
+        out.writeheader()
+        out.writerows(rows("GEOL"))
+    print("Wrote geol.csv")</code></pre>
+      <p>The output:</p>
+<pre class="code"><code>PROJ 1 rows
+LOCA 2 rows
+GEOL 5 rows
+BH-02: gap or overlap, 2.1 to 2.6 m
+Wrote geol.csv</code></pre>
+      <p>It found the 0.5 m gap we left in BH-02. The csv module also handles the comma and the quotes in the descriptions, which a simple split at every comma would not. Every value arrives as text, so convert numbers only when you need them. The script reads AGS4. Version 3 marks its lines differently, with ** before group names.</p>
+
+      <h2>AGS, DIGGS or a lab EDD: what is the difference?</h2>
+      <p>An EDD, or electronic data deliverable, is a results table in a layout that the receiver or the lab sets. <a href="https://geoinstitute.org/special-projects/diggs" rel="noopener">DIGGS</a> is the format of the Geo-Institute of the American Society of Civil Engineers.</p>
+    </div>
+    <div class="table-wrap" style="max-width:56rem">
+      <table class="table table--article table--wide">
+        <thead><tr><th></th><th>AGS</th><th>DIGGS</th><th>Lab EDD</th></tr></thead>
+        <tbody>
+          <tr><th>Who sets it</th><td>AGS, United Kingdom</td><td>Geo-Institute, United States</td><td>The receiver, for example <a href="https://www.epa.gov/superfund/region-2-superfund-electronic-data-submission" rel="noopener">US EPA Region 2</a></td></tr>
+          <tr><th>File</th><td>Text tables in one file</td><td>XML</td><td>Often a spreadsheet or text table</td></tr>
+          <tr><th>Current version</th><td>4.2, December 2025</td><td><a href="https://geoinstitute.org/news/diggs3release" rel="noopener">3.0, announced March 2026</a></td><td>Differs by receiver</td></tr>
+          <tr><th>Covers</th><td>Whole ground investigation</td><td>Whole investigation, plus piles, grouting and geophysics</td><td>Mainly samples and lab results</td></tr>
+          <tr><th>Easy for a person to read? (our view)</th><td>Yes, with practice</td><td>Hard</td><td>Easy</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p>DIGGS 3.0 is not fully backward compatible with 2.6, although its makers say most common 2.6 objects still pass, so state the version there too. If you are leaving gINT, an AGS export is one of the <a href="/blog/gint-end-of-life/">files worth saving first</a>.</p>
+
+      <h2>Can you use AGS for mineral exploration drilling?</h2>
+      <p>For the geotechnical part, yes. It has groups for core runs with RQD (a measure of how broken the core is), fractures, weathering and hole direction. It is not built around fire assays, certified standards and blanks. You can add your own groups, but the receiver must know them. For assay data, use a <a href="/blog/geological-database-software/">geological database</a> and export AGS when an engineer asks for it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+      <details class="faq"><summary>Is the AGS format free to use? {{icon:plus}}</summary><div class="faq__a"><p>The document is a free download. The document also says that organizations which send or receive AGS data shall register with the AGS. Current charges are on its website.</p></div></details>
+      <details class="faq"><summary>Can I convert Excel to AGS? {{icon:plus}}</summary><div class="faq__a"><p>Yes. The British Geological Survey tool, the AGS Validator and python-ags4 all do it. The sheet must already follow the AGS layout, with UNIT and TYPE rows. An ordinary log sheet has to be mapped to AGS columns first.</p></div></details>
+      <details class="faq"><summary>What is AGSi? {{icon:plus}}</summary><div class="faq__a"><p>A separate AGS format for ground models, which are the interpretation. The .ags file carries the factual data, such as holes, samples and tests.</p></div></details>
+      <details class="faq"><summary>How are photos and PDFs sent with an AGS file? {{icon:plus}}</summary><div class="faq__a"><p>As separate files in a folder called FILE, listed in the FILE group. If you receive only the .ags file, ask for that folder.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>AGS files that do not fit your system?</h2>
+      <p>We build small tools that read, check and convert drill and borehole data, and hand you the code.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/custom-software/">See custom tools {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/gint-end-of-life/">Next: gINT end of life</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,159 @@
+---
+url: /blog/chatgpt-claude-for-geologists/
+title: ChatGPT for Geologists (and Claude): 12 Prompts | GeoMind AI
+description: ChatGPT for geologists, and Claude, Gemini and Copilot too: 12 prompts to paste, the check for each, what never goes in, and how each plan treats your data.
+crumb: ChatGPT and Claude for geologists
+nav: blog
+schema: article
+published: 2026-12-26
+updated: 2026-12-26
+topic: ai
+order: 3
+short: Twelve prompts to paste, and the check that goes with each one.
+next: ai-training-for-geologists,ai-in-geology,python-for-geologists
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">AI assistants</p>
+    <h1>ChatGPT for geologists, and Claude too: <em>12 prompts and how to check them</em></h1>
+    <p class="lead">Prompts you can paste today, the check that goes with each one, and what the four big vendors say they do with your data.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 26, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose">
+      <h2>What can ChatGPT and Claude do for a geologist?</h2>
+      <p>ChatGPT for geologists works best on words, tables and code: summarizing reports, typing up scanned tables, writing small scripts and drafting text from your notes. Claude, Gemini and Copilot do the same kinds of work. None of them should supply a grade, a depth or a coordinate from memory. Use them on files you give them, and check every number.</p>
+      <p>We are independent of OpenAI, Anthropic, Google and Microsoft. We use Claude ourselves. The prompts are plain text, so you can paste them into any of the four. We have not tested all 12 in each one.</p>
+
+      <h2>Three lines that improve any prompt</h2>
+      <pre class="code" style="white-space:pre-wrap"><code>Use only the file I attached.
+Give the page number for every fact and number.
+If something is not in the file, write "not found". Do not guess.</code></pre>
+
+      <h2>12 tasks, each with a prompt and a check</h2>
+      <p>Change the words in [brackets].</p>
+
+      <h3>1. Summarize an old report</h3>
+      <pre class="code" style="white-space:pre-wrap"><code>Summarize this assessment report in one page: location, dates, work done, number of holes and metres, best results, what was not tested. Page number after each fact.</code></pre>
+      <p><b>Check:</b> open the page for every number you will use. Then flip through the appendices for anything it skipped.</p>
+
+      <h3>2. Compare two reports</h3>
+      <pre class="code" style="white-space:pre-wrap"><code>Compare these two reports on [property]. Make a table: topic, report A with page, report B with page, do they agree? List every hole that appears in only one of them.</code></pre>
+      <p><b>Check:</b> count the holes in each report yourself and compare the totals.</p>
+
+      <h3>3. Turn a scanned table into a spreadsheet</h3>
+      <pre class="code" style="white-space:pre-wrap"><code>Copy the assay table on pages [x to y] to CSV. Keep values exactly as printed, including "&lt;" signs, blanks and units. Mark any character you cannot read with [?]. Tell me the number of rows on each page.</code></pre>
+      <p><b>Check:</b> the row count, the first and last row of each page, all high grades, and a random sample of the rest against the scan.</p>
+
+      <h3>4. Find errors in drill intervals</h3>
+      <pre class="code" style="white-space:pre-wrap"><code>Write a Python script that reads intervals.csv with columns hole_id, from_m, to_m. List overlaps, gaps, zero or negative lengths and duplicates. Change nothing in the file. Add a small test with one example of each error.</code></pre>
+      <p><b>Check:</b> run it on a copy where you have planted known errors. It must find all of them.</p>
+
+      <h3>5. Write a formula or a database query</h3>
+      <pre class="code" style="white-space:pre-wrap"><code>My table assays has hole_id, from_m, to_m, au_gpt. Write SQL for the length-weighted gold grade of hole [X] from [a] to [b]. Explain how it treats empty values and samples that cross the limits.</code></pre>
+      <p><b>Check:</b> work out one interval by hand.</p>
+
+      <h3>6. Clean up rock codes</h3>
+      <pre class="code" style="white-space:pre-wrap"><code>Here are the old rock codes with their counts, and our current code list. Suggest a match for each. Columns: old code, suggested code, reason, confidence. Leave it blank if you are not sure.</code></pre>
+      <p><b>Check:</b> a geologist who knows the project approves each line. Keep the old code in its own column.</p>
+
+      <h3>7. Draft a methods section</h3>
+      <pre class="code" style="white-space:pre-wrap"><code>Write the sampling and QA/QC section from the attached procedure and notes. Do not add any step that is not in them. End with a list of what is missing.</code></pre>
+      <p><b>Check:</b> the person who did the work reads every line. Watch for normal-sounding steps that nobody did.</p>
+
+      <h3>8. Plot your standards</h3>
+      <pre class="code" style="white-space:pre-wrap"><code>Write a Python script that plots each certified standard in order of analysis date, with lines at the certified value and at 2 and 3 standard deviations. List every result outside 3. Take the certified values from certs.csv. Do not type them in yourself.</code></pre>
+      <p><b>Check:</b> compare certs.csv with the certificates. See <a href="/blog/qaqc-mineral-exploration/">QA/QC in exploration</a> for what to do with a failure.</p>
+
+      <h3>9. Convert coordinates</h3>
+      <pre class="code" style="white-space:pre-wrap"><code>Write a Python script with pyproj that converts collars.csv from [EPSG code] to [EPSG code] and keeps the original columns. Do not convert any point yourself in this chat.</code></pre>
+      <p><b>Check:</b> run a point with known coordinates in both systems, then plot all the collars on a map.</p>
+
+      <h3>10. Translate a report</h3>
+      <pre class="code" style="white-space:pre-wrap"><code>Translate pages [x to y] from French to English. Keep numbers, units, hole names and rock names exactly. List every geological term you were unsure about, with the original word.</code></pre>
+      <p><b>Check:</b> compare all numbers, and have a speaker of the language read the parts you will rely on.</p>
+
+      <h3>11. Turn field notes into a daily report</h3>
+      <pre class="code" style="white-space:pre-wrap"><code>Turn these notes into a daily report: work done, metres drilled, problems, safety, plan for tomorrow. Do not smooth over anything unclear. List your questions for me at the end.</code></pre>
+      <p><b>Check:</b> metres and hole names against the driller's sheet. Mind the results rule below.</p>
+
+      <h3>12. Argue against your interpretation</h3>
+      <pre class="code" style="white-space:pre-wrap"><code>Here is my interpretation and the evidence for it. Give the three strongest other explanations. For each, name the observation or test that would separate it from mine.</code></pre>
+      <p><b>Check:</b> treat the answer as questions, not evidence. Look up any paper it names before you cite it.</p>
+
+      <h2>What do AI assistants get wrong?</h2>
+      <ul>
+        <li><b>Invented details.</b> A reference, hole number or grade that looks right and does not exist.</li>
+        <li><b>Table reading.</b> In a <a href="https://arxiv.org/abs/2606.32029" rel="noopener">June 2026 study</a>, one small model misquoted or left out table values in 14% of its answers on a standard test. Other models will differ, but the type of mistake is real.</li>
+        <li><b>Maps and sections.</b> In a <a href="https://arxiv.org/abs/2501.06184" rel="noopener">2025 test on geological maps</a>, GPT-4o alone scored 0.369. The same model scored 0.811 inside a tool that the test's authors built around it, with map-reading steps and geological data added. Newer models may do better. Test yours on a map you know.</li>
+        <li><b>Averages.</b> A plain average of samples with different lengths is wrong. Ask for code, then check it.</li>
+      </ul>
+      <p>Here is that last check, with invented numbers:</p>
+      <pre class="code" style="white-space:pre-wrap"><code>rows = [  # from, to, gold g/t (invented numbers)
+    (100.0, 101.5, 0.40),
+    (101.5, 102.0, 12.00),
+    (102.0, 104.0, 0.90),
+]
+length = sum(b - a for a, b, g in rows)
+simple = sum(g for a, b, g in rows) / len(rows)
+weighted = sum((b - a) * g for a, b, g in rows) / length
+print(f"length {length:.1f} m")
+print(f"simple average   {simple:.2f} g/t  (wrong)")
+print(f"length-weighted  {weighted:.2f} g/t  (right)")</code></pre>
+      <p>It prints:</p>
+      <pre class="code" style="white-space:pre-wrap"><code>length 4.0 m
+simple average   4.43 g/t  (wrong)
+length-weighted  2.10 g/t  (right)</code></pre>
+
+      <h2>What must never go in?</h2>
+      <p><b>Results that are not public yet</b>, unless your company has approved that exact tool for them in writing. In Canada, <a href="https://www.osc.ca/en/securities-law/instruments-rules-policies/5/51-201" rel="noopener">National Policy 51-201</a> explains that a public company may not share undisclosed material information outside the necessary course of business. It adds that a confidentiality agreement alone does not create an exception. Whether an AI vendor fits is a question for your company's lawyers.</p>
+      <p>Also keep out: passwords, personal and medical details, and files a client or partner gave you under a contract that does not allow it.</p>
+
+      <h2>How do personal and business plans treat your data?</h2>
+      <p>This is what the vendors' own pages said on December 26, 2026. Settings and terms change, so open the link before you decide.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Vendor</th><th>Personal plan</th><th>Business plan</th></tr></thead>
+        <tbody>
+          <tr><th>OpenAI (ChatGPT)</th><td>Free, Plus and Pro: chats can train models <a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt" rel="noopener">by default</a>. You can turn it off. The page does not name the Go plan in that sentence, so check your setting</td><td>Business, Enterprise, Edu: <a href="https://openai.com/enterprise-privacy/" rel="noopener">not used for training by default</a></td></tr>
+          <tr><th>Anthropic (Claude)</th><td>Free, Pro and Max: used <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training" rel="noopener">if you allow it</a>, or if a chat is flagged for safety review. If you allow it, kept without your name <a href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data" rel="noopener">up to 5 years</a></td><td>Claude for Work and API: <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" rel="noopener">not used for training by default</a></td></tr>
+          <tr><th>Google (Gemini)</th><td>Can train models, depending on your settings. People review some chats, kept <a href="https://support.google.com/gemini/answer/13594961" rel="noopener">up to 3 years</a>. Even with history off, chats are kept for about 2 months and people may review some. Google says not to enter confidential information that you would not want a reviewer to see</td><td>Workspace: no human review or training outside your organization <a href="https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub" rel="noopener">without permission</a></td></tr>
+          <tr><th>Microsoft (Copilot)</th><td>New app (since August 2026): <a href="https://support.microsoft.com/en-us/privacy/microsoft-copilot/activity-history" rel="noopener">not used to train foundation models</a>. Older app: <a href="https://support.microsoft.com/en-us/microsoft-copilot/privacy-faq-for-microsoft-copilot" rel="noopener">may be used</a>, with an opt-out. People may review some chats, with no opt-out</td><td>Work account: <a href="https://learn.microsoft.com/en-us/copilot/plan/enterprise-data-protection" rel="noopener">not used to train foundation models</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p>Two traps. First, a thumbs up or down can count as feedback, and some vendors may then use that whole chat. Second, your name on a work laptop does not make it a business plan: look at which account is signed in.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+      <details class="faq"><summary>Which is better for geologists, ChatGPT or Claude? {{icon:plus}}</summary><div class="faq__a"><p>In a short search we did not find an independent test that settles it for geology, and the models change often. Take one report you know well, run prompts 1 and 3 in both, and count the mistakes. Then compare the data terms and what your company already pays for.</p></div></details>
+      <details class="faq"><summary>If I turn training off, can I paste confidential results? {{icon:plus}}</summary><div class="faq__a"><p>Turning it off answers only one question. The vendor still receives and stores the text for some time, and may review it for safety or legal reasons. Your duty to keep results private does not depend on that setting. Follow your company's rule.</p></div></details>
+      <details class="faq"><summary>Can an AI assistant sign as a Qualified Person? {{icon:plus}}</summary><div class="faq__a"><p>No. A Qualified Person is an individual who takes responsibility for the work. See <a href="/blog/ni-43-101-qualified-person/">who can be a Qualified Person</a>.</p></div></details>
+      <details class="faq"><summary>How do I start with a whole team? {{icon:plus}}</summary><div class="faq__a"><p>Write a one-page rule first, then practise on public reports. Our plan is in <a href="/blog/ai-training-for-geologists/">AI training for geologists</a>.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Want this set up for your team?</h2>
+      <p>We help you choose the plan, write the rules and build prompts around your own reports and tables.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/ai-for-exploration-teams/">See AI setup and training {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/ai-in-geology/">Next: AI in geology</a>
+      </div>
+    </div>
+  </div>
+</section>

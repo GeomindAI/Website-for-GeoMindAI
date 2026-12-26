@@ -1,7 +1,7 @@
 ---
 url: /blog/geojson-shapefile-geopackage/
-title: GeoJSON vs Shapefile vs GeoPackage | GeoMind AI
-description: Which map file format to use for claims, collars and geology: a side-by-side table of GeoJSON, shapefile and GeoPackage, and the shapefile limits that damage data.
+title: GeoJSON vs Shapefile vs GeoPackage: Which to Use | GeoMind AI
+description: GeoJSON vs shapefile vs GeoPackage: a side-by-side table, a test that shows what a shapefile does to sample data, and the commands to convert between them.
 crumb: GeoJSON, shapefile or GeoPackage
 nav: blog
 schema: article
@@ -9,15 +9,15 @@ topic: maps
 order: 40
 short: A side-by-side table, and the shapefile limits that quietly change sample data.
 published: 2025-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 <section class="page-hero">
   <div class="wrap">
     {{breadcrumb}}
     <p class="eyebrow">Map data</p>
-    <h1>GeoJSON, shapefile <em>or GeoPackage?</em></h1>
+    <h1>GeoJSON vs shapefile vs GeoPackage: <em>which one, and when</em></h1>
     <p class="lead">Keep your working data in a GeoPackage. Send a shapefile when someone asks for one. Use GeoJSON for the web. The rest of this page is why.</p>
-    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; First published December 25, 2025 &middot; Updated December 25, 2026</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; First published December 25, 2025 &middot; Updated December 26, 2026</p>
   </div>
 </section>
 
@@ -32,6 +32,8 @@ updated: 2026-12-25
           <tr><th>Size limit</th><td>None set, but slow when large</td><td>2 GB for each file</td><td>None you are likely to reach</td></tr>
           <tr><th>Coordinate system</th><td>WGS 84 longitude and latitude</td><td>Any, in a separate .prj file that can go missing</td><td>Any, stored inside</td></tr>
           <tr><th>Field names</th><td>Any length</td><td>10 characters</td><td>Any practical length</td></tr>
+          <tr><th>Number of fields</th><td>No set limit</td><td>255</td><td>More than you need</td></tr>
+          <tr><th>Text in one field</th><td>Any length</td><td>254 characters</td><td>Any practical length</td></tr>
           <tr><th>Date with time</th><td>As text</td><td>No, date only</td><td>Yes</td></tr>
           <tr><th>Empty values</th><td>Yes</td><td>No real empty value</td><td>Yes</td></tr>
           <tr><th>Several layers in one file</th><td>No</td><td>No</td><td>Yes</td></tr>
@@ -44,16 +46,53 @@ updated: 2026-12-25
       <h2>The shapefile trap for sample data</h2>
       <p>Two of those limits can change your data without telling you.</p>
       <ul>
-        <li><b>Empty becomes zero.</b> A shapefile has no proper empty number. In <a href="https://desktop.arcgis.com/en/arcmap/latest/manage-data/shapefiles/geoprocessing-considerations-for-shapefile-output.htm" rel="noopener">Esri's own notes</a>, most tools write 0 instead. "Not assayed" turns into "assayed, nothing found", and those are very different things.</li>
+        <li><b>Empty becomes zero.</b> A shapefile has no proper empty number. In <a href="https://desktop.arcgis.com/en/arcmap/latest/manage-data/shapefiles/geoprocessing-considerations-for-shapefile-output.htm" rel="noopener">Esri's own notes</a>, most of its tools write 0 instead. "Not assayed" turns into "assayed, nothing found", and those are very different things.</li>
         <li><b>Names get cut.</b> Only 10 characters survive. Fire_assay_Au and Fire_assay_Ag both become Fire_assay, and the export has to invent a new name for one of them. Later, nobody knows which was gold.</li>
       </ul>
       <p>If you must send a shapefile, send the table as a separate CSV too, and say what stands for "no value".</p>
+
+      <h2>A test: one sample table, three formats</h2>
+      <p>We made a table of three invented samples, with gold, silver, a date with a time, and two missing results. Then we converted it with GDAL 3.13, the free converter inside QGIS.</p>
+    </div>
+    <div class="table-wrap" style="max-width:56rem">
+      <table class="table table--article table--wide">
+        <thead><tr><th>In the original</th><th>GeoPackage</th><th>Shapefile</th><th>GeoJSON</th></tr></thead>
+        <tbody>
+          <tr><th>fire_assay_au_ppm</th><td>Same name</td><td>fire_assay</td><td>Same name</td></tr>
+          <tr><th>fire_assay_ag_ppm</th><td>Same name</td><td>fire_ass_1</td><td>Same name</td></tr>
+          <tr><th>Gold not assayed</th><td>Empty</td><td>Empty here, but see below</td><td>null</td></tr>
+          <tr><th>2026-05-04 14:30</th><td>Date and time</td><td>Turned into text</td><td>Text</td></tr>
+          <tr><th>500100 E, 5400200 N</th><td>Same</td><td>Same</td><td>-80.9986395, 48.7548122</td></tr>
+          <tr><th>Files made</th><td>1</td><td>4</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.6rem">
+      <p>Neither <code>fire_assay</code> nor <code>fire_ass_1</code> says which metal it holds. The converter printed a warning once, and nobody who receives the file will see it.</p>
+      <p>The missing gold result stayed empty, because GDAL leaves the space blank. That is kinder than writing 0, but it is not a rule of the format. Another program may read the blank as 0, or write 0 when it saves the file again.</p>
+
+      <h2>How to convert between them</h2>
+      <p>In QGIS, right-click the layer, choose <b>Export &gt; Save Features As</b>, and pick the format and the coordinate system. For many files, use the command line that comes with QGIS (OSGeo4W Shell on Windows). These are the commands from the test:</p>
+    </div>
+    <pre class="code"><code># shapefile to GeoPackage
+ogr2ogr -f GPKG claims.gpkg claims.shp
+
+# GeoPackage to GeoJSON, in longitude and latitude
+ogr2ogr -f GeoJSON -lco RFC7946=YES samples.geojson samples.gpkg
+
+# GeoPackage to shapefile: read the warnings
+ogr2ogr -f "ESRI Shapefile" samples.shp samples.gpkg
+
+# what is inside a file?
+ogrinfo -al -so samples.gpkg</code></pre>
+    <div class="prose">
+      <p>After every conversion check three things: the number of rows, the list of field names, and one point whose position you know.</p>
 
       <h2>Which one to use</h2>
       <ul>
         <li><b>Claims, collars and geology you work on every day:</b> GeoPackage. One file, all layers, nothing to lose on the way.</li>
         <li><b>A government filing or an older system:</b> whatever they ask for, often a shapefile. Export it at the end and keep the GeoPackage as the original.</li>
-        <li><b>A web map or an app:</b> GeoJSON, for small layers. The <a href="https://datatracker.ietf.org/doc/html/rfc7946" rel="noopener">standard</a> expects WGS 84 longitude and latitude, so convert UTM coordinates first.</li>
+        <li><b>A web map or an app:</b> GeoJSON, for small layers. The <a href="https://datatracker.ietf.org/doc/html/rfc7946" rel="noopener">standard</a> expects WGS 84 longitude and latitude, so convert UTM coordinates first. Longitude comes first, then latitude. If your points land in the wrong ocean, the two are probably swapped.</li>
       </ul>
     </div>
   </div>

@@ -1,0 +1,131 @@
+---
+url: /blog/ai-in-mineral-exploration/
+title: AI in Mineral Exploration: What Is Proven? | GeoMind AI
+description: How AI in mineral exploration is used, what geological surveys have published, how to read a discovery claim, why models fail, and ten questions to ask first.
+crumb: AI in mineral exploration
+nav: blog
+schema: article
+published: 2026-12-26
+updated: 2026-12-26
+topic: ai
+order: 2
+short: What is proven, what is a claim, and ten questions to ask before you pay.
+next: quebec-prospectivity-model,ai-in-geology,historic-drill-holes
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Exploration targeting</p>
+    <h1>AI in mineral exploration: <em>what is proven, and what is a claim</em></h1>
+    <p class="lead">What the models do, what geological surveys have published, how to read a discovery claim, and ten questions to ask before you pay.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 26, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose">
+      <h2>How is AI used in mineral exploration?</h2>
+      <p>AI in mineral exploration is used mostly to rank ground: a model compares maps, geophysics and samples with known deposits and scores where else looks similar. It also reads old reports and sorts core images. It can shrink the area you check first. Some companies publish their own success rates. In our search on December 26, 2026 we did not find one that had been checked independently.</p>
+      <p>We build prospectivity maps ourselves, so read this with that in mind. Nothing here is investment advice or an opinion on any company's shares.</p>
+
+      <h2>What is mineral prospectivity mapping?</h2>
+      <p>Mineral prospectivity mapping means dividing an area into cells and giving each one a score for how much it resembles places with known deposits. There are two ways to do it:</p>
+      <ul>
+        <li><b>Knowledge-driven:</b> geologists choose the clues, such as a fault or a host rock, and set the weights.</li>
+        <li><b>Data-driven:</b> an algorithm learns the weights from known deposits. This is the part people call AI.</li>
+      </ul>
+      <p>Geoscience Australia used both in its <a href="https://ecat.ga.gov.au/geonetwork/srv/api/records/60cdef63-745b-4f74-9b72-161839cee3bb" rel="noopener">2026 maps for clay-hosted rare earths</a>. Where the two agree, you have a stronger reason to look. Where they differ, ask why.</p>
+
+      <h2>What have geological surveys published?</h2>
+      <p>These are the best places to learn, because the methods are described and the survey is not selling you a target.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Who</th><th>What</th><th>Reported result</th></tr></thead>
+        <tbody>
+          <tr><td>Lawley and others (<a href="https://www.usgs.gov/publications/data-driven-prospectivity-modelling-sediment-hosted-zn-pb-mineral-systems-and-their" rel="noopener">2022</a>)</td><td>Zinc and lead in sedimentary rocks, three countries</td><td>Best models cut the search area by more than 94%</td></tr>
+          <tr><td>Geological Survey of Canada (<a href="https://www.publications.gc.ca/site/eng/9.956576/publication.html" rel="noopener">2025</a>)</td><td>National maps for magmatic nickel and two zinc and lead deposit types</td><td>Many models combined, with the uncertainty measured</td></tr>
+          <tr><td>Mineral Resources Tasmania (<a href="https://www.mrt.tas.gov.au/mrtdoc/dominfo/download/TR49/00%20-%20Prospectivity%20Mapping%20for%20Turbidite%20hosted%20Gold%20Antimony.pdf" rel="noopener">report 49</a>)</td><td>Gold and antimony in the northeast, trained on 40 deposits</td><td>Better of two models: 95% of known deposits inside the top 12% of the area</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p>Read the last column with care. These figures say how well a map finds deposits we <em>already know</em>. They are not success rates for new drilling.</p>
+
+      <h2>How do I read a company's AI discovery claim?</h2>
+      <p>Announcements of finds made with AI are common now, and some of them are real drill results. These questions tell you how much of the credit belongs to the method:</p>
+      <ul>
+        <li><b>Was the ground new?</b> Look for older drilling, showings or a resource reported by an earlier owner. Government report archives usually hold them.</li>
+        <li><b>What did the model decide?</b> The region, the claim block or the exact hole? Often surface samples or geophysics chose the hole in the end.</li>
+        <li><b>What was hit?</b> A metre of good grade, an intercept in several holes and a resource estimate are three very different things.</li>
+        <li><b>Out of how many?</b> A success rate needs every target tested, and a definition of success that was written before drilling.</li>
+      </ul>
+
+      <h2>What has drilling shown so far?</h2>
+      <p>That targets picked with AI can hit and can miss, like any others. One hit does not prove a method, and three dry holes do not disprove it. To judge a method you need every target it made, drilled or not, with the result. In a short search on December 26, 2026 we did not find a company that publishes such a list. If you know of one, tell us.</p>
+      <p>Credit is also hard to assign. A <a href="https://geoscience.nt.gov.au/gemis/ntgsjspui/bitstream/1/92572/2/KeysAGES2023_paper.pdf" rel="noopener">2023 conference paper</a> calls the Gonneville discovery in Western Australia partly a success of prospectivity mapping. The <a href="https://zenodo.org/records/7687608" rel="noopener">account of its geophysics</a> describes familiar steps: a public magnetic map, a ground electromagnetic survey, then a drill hole into the strongest conductor.</p>
+
+      <h2>Why do prospectivity models fail?</h2>
+      <ul>
+        <li><b>Few deposits.</b> Forty examples is a small class to learn from, and many belts have fewer.</li>
+        <li><b>Bias to known camps.</b> Deposits are found where people looked. The model may learn roads, old claims and thin cover instead of geology.</li>
+        <li><b>False "no" answers.</b> A cell with no known deposit is often only a cell nobody has tested. A <a href="https://doi.org/10.3390/min16090886" rel="noopener">2026 Nevada study</a> treats such cells as unknown, not as barren.</li>
+        <li><b>Random test splits.</b> If test points sit beside training points, the score is too kind. The Tasmanian report says so about its own scores. In a <a href="https://pdac.ca/convention-2026/programming-2026/exhibits-2026/pdac-seg-student-minerals-colloquium-2026/neeraj-nainwal-ph-d-2026" rel="noopener">student study of rock mapping</a>, shown at a 2026 conference, the balanced accuracy fell from 0.981 to 0.529 when whole blocks were held back.</li>
+        <li><b>Bad inputs.</b> Wrong coordinates, mixed units and "not assayed" stored as zero all become patterns.</li>
+      </ul>
+
+      <h2>A worked example: what a good map really gives you</h2>
+      <p>Take a map as good as the Tasmanian one: 95% of deposits in the top 12% of the ground. The rest of this example is invented. Say your area has 10,000 cells, and 10 of them hide a deposit nobody has found.</p>
+      <ul>
+        <li>Without the map, 1 cell in 1,000 holds a deposit.</li>
+        <li>The top 12% is 1,200 cells. If the map works as well on new deposits, about 9 or 10 of the 10 are in there.</li>
+        <li>That is about 1 cell in 126. The map made your odds about 8 times better.</li>
+      </ul>
+      <p>That is worth paying for. It also means more than 99% of the "high potential" cells hold nothing. You still need mapping, sampling and geophysics between the map and the drill.</p>
+
+      <h2>Ten questions to ask before paying for an AI targeting job</h2>
+      <ol>
+        <li>What decision will this change: staking, sampling, or a drill hole?</li>
+        <li>Which deposit type is the model for, and how many known examples did it learn from?</li>
+        <li>How was it tested? Were whole areas held back, or random points?</li>
+        <li>What did you use as "no deposit" examples, and how do you know they are barren?</li>
+        <li>How does it compare with a simple map, such as distance to a known fault or host rock?</li>
+        <li>Which input layers matter most, and does that make geological sense?</li>
+        <li>Where is the model unsure, or outside the ground it learned from?</li>
+        <li>How many of your past targets were drilled, and what happened to all of them, misses included?</li>
+        <li>What do we receive? Ask for the scores as a map layer, the inputs, the method and enough detail to repeat it.</li>
+        <li>Who owns the result, who else can buy targets on the same ground, and what happens to our data afterwards?</li>
+      </ol>
+      <p>If question 3 or question 8 has no clear answer, start with a small paid test on ground you already know.</p>
+
+      <h2>What to do before any model</h2>
+      <p>Put your collars, assays and maps in one checked database. It helps every method, with or without AI. Old holes and filed reports are often the cheapest new data you can get: see <a href="/blog/historic-drill-holes/">using historic drill holes</a>. To see a model with its weak points described, read <a href="/blog/quebec-prospectivity-model/">how we built our Quebec map</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+      <details class="faq"><summary>Can AI find gold? {{icon:plus}}</summary><div class="faq__a"><p>It can point to ground that looks like places where gold was found. Only sampling and drilling can show that gold is there, and only more work can show whether it is worth mining.</p></div></details>
+      <details class="faq"><summary>Can a small company do this with free data? {{icon:plus}}</summary><div class="faq__a"><p>A first version, yes. Many governments publish geology, geophysics and samples at no cost, and the common algorithms are free software. The work is in cleaning the data and testing honestly. For a small claim block, a geologist with good maps may be the better first expense.</p></div></details>
+      <details class="faq"><summary>Is a high prospectivity score the same as a resource? {{icon:plus}}</summary><div class="faq__a"><p>No. A score compares one piece of ground with another. It says nothing about tonnes or grade. If you want to mention scores in public, your Qualified Person and your lawyers decide what can be said and how.</p></div></details>
+      <details class="faq"><summary>Is ChatGPT enough to pick targets? {{icon:plus}}</summary><div class="faq__a"><p>No. An assistant can help you read reports, write code and question an idea. A target score needs a model trained and tested on map data. The difference is explained in <a href="/blog/ai-in-geology/">AI in geology</a>.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>See what a model says about ground you know</h2>
+      <p>Our Quebec map is open to try, with its scores and its limits on the same page.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/products/mineral-prospectivity/">See prospectivity maps {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/services/drill-database-health-check/">Check your data first</a>
+      </div>
+    </div>
+  </div>
+</section>

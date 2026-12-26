@@ -1,0 +1,159 @@
+---
+url: /blog/qgis-for-geologists/
+title: QGIS for Geologists: Drill Holes, Symbols, Sections | GeoMind AI
+description: QGIS geology setup: which version to install, collars from a CSV, strike and dip symbols that point the right way, drill hole plugins and cross sections.
+crumb: QGIS for geologists
+nav: blog
+schema: article
+published: 2026-12-26
+updated: 2026-12-26
+topic: maps
+order: 1
+short: The free mapping program, set up for geology work.
+next: python-for-geologists,geojson-shapefile-geopackage,nad27-to-nad83
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Map data</p>
+    <h1>QGIS for geologists: <em>drill holes, symbols and sections</em></h1>
+    <p class="lead">From an empty project to a map with collars, strike and dip symbols and a drill section, with the settings that go wrong most easily.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 26, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose">
+      <h2>Can you use QGIS for geology?</h2>
+      <p>Yes. QGIS is free, runs on Windows, Mac and Linux, and most QGIS geology mapping works out of the box: collars, samples, contacts, claims and rasters. Drill hole traces and drill sections need a plugin. Geoscience does both for free. OpenLog shows traces, logs and 3D for free, but its cross sections are in the paid version. Choose your QGIS version with the plugin in mind, because some plugins now need QGIS 4.</p>
+
+      <h2>Which QGIS version should a geologist install?</h2>
+      <p>On December 26, 2026 the <a href="https://qgis.org/download/" rel="noopener">download page</a> offered two:</p>
+      <ul>
+        <li><b>3.44.16, the long-term release.</b> It gets fixes but no new features. QGIS recommends it if you are unsure.</li>
+        <li><b>4.4.0, the latest release</b>, from November 20, 2026. It is also the next long-term version.</li>
+      </ul>
+      <p>The catch is the plugins. The current Geoscience plugin (2.1) needs QGIS 4. On QGIS 3.44, the plugin list offers version 1.17 from April 2025 instead. The current help pages describe version 2. The <a href="https://qgis.org/resources/roadmap/" rel="noopener">QGIS roadmap</a> plans for 4.4 to replace 3.44 as the long-term version when 4.6 comes out, on March 26, 2027. The long-term release after that, 4.8, is planned for July 23, 2027. If you start today, 4.4 saves you a move in the spring.</p>
+
+      <h2>How do I set the project coordinates?</h2>
+      <p>Click the coordinate system name at the bottom right of the window and search for the one your data uses, for example <code>EPSG:26917</code> for NAD83 / UTM zone 17N. Use a projected system such as UTM. The Geoscience drill tools <a href="https://spatialintegration.com/help/geoscience/drill/drill.html" rel="noopener">do not work with latitude and longitude</a>.</p>
+      <p>Two things are easy to mix up:</p>
+      <ul>
+        <li><b>The project system</b> is how the map is drawn. QGIS converts every layer to it on the fly.</li>
+        <li><b>The layer system</b> says what the numbers in the file mean. If it is wrong, the points land in the wrong place, and changing the project system does not fix it.</li>
+      </ul>
+      <p>Old collars are the usual victims: NAD27 numbers read as NAD83 plot in the wrong place. See <a href="/blog/nad27-to-nad83/">NAD27 to NAD83</a>.</p>
+
+      <h2>How do I load drill collars from a CSV?</h2>
+      <ol>
+        <li>Open <b>Layer &gt; Data Source Manager &gt; Delimited Text</b> and pick the file.</li>
+        <li>Under Geometry definition choose <b>Point coordinates</b>. Set X to easting and Y to northing.</li>
+        <li>Set the Geometry CRS to the system the coordinates were measured in.</li>
+        <li>Leave Z empty if you will use the Geoscience plugin. Its help asks for a 2D collar layer.</li>
+        <li>Look at the field types in the sample preview before you click Add.</li>
+      </ol>
+      <p>Step 5 matters. In a test with a two-row file in QGIS 4.2.3 and automatic field types on, this happened. The hole ID <code>001</code> became the number 1, which no longer matches a table that kept it as text. One value of <code>&lt;0.01</code> turned the whole gold column into text, so QGIS could not colour it by grade ranges without a conversion. Set hole IDs to Text in the preview, and keep below-detection values in a separate numeric column.</p>
+      <p>Load survey, assay and lithology tables the same way, but choose <b>No geometry</b>. Then save the layers to a <a href="/blog/geojson-shapefile-geopackage/">GeoPackage</a>.</p>
+
+      <h2>How do I show strike and dip symbols in QGIS?</h2>
+      <p>You need one symbol, drawn for a strike of zero, and one field that turns it. Save this small file as <code>strike-dip.svg</code>. It draws a north-south line with a tick to the east.</p>
+<pre class="code"><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"&gt;
+  &lt;path d="M50 5V95M50 50H72" fill="none"
+        stroke="param(outline) #000" stroke-width="6"/&gt;
+&lt;/svg&gt;</code></pre>
+      <ol>
+        <li>In the layer's Symbology, click the marker and change the symbol layer type to <b>SVG marker</b>. Choose your file.</li>
+        <li>Next to <b>Rotation</b>, click the data-defined override button and pick a field or type an expression from the table.</li>
+        <li>In Labels, show the dip field.</li>
+      </ol>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>What you measured</th><th>Rotation for this symbol</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><th>Strike, right-hand rule (dip is to the right)</th><td><code>"strike"</code></td><td>Strike 45, dips southeast: turns 45</td></tr>
+          <tr><th>Dip direction</th><td><code>"dip_dir" - 90</code></td><td>Dip direction 135: turns 45</td></tr>
+          <tr><th>Strike with a letter, such as 045/60 SE</th><td>Convert to dip direction first</td><td>A strike alone does not say which side the tick goes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p>This symbol was tested in QGIS 4.2.3. Rotation is clockwise: strikes of 0, 45, 90 and 225 put the tick to the east, southeast, south and northwest, as they should. Test your own symbol the same way: a different drawing may start from a different direction. Also check whether strikes are from magnetic or true north. On a UTM map, up is grid north, which differs a little from both.</p>
+
+      <h2>Where can I get geology symbols for QGIS?</h2>
+      <p>The symbol folder installed with QGIS 4.2.3 has no geology group, so you add your own. The usual reference is the <a href="https://www.fgdc.gov/standards/projects/geo-symbol" rel="noopener">FGDC standard</a>, the US standard for geologic map symbols, colours and patterns. These free sets follow it:</p>
+      <ul>
+        <li><b>Structure points:</b> <a href="https://github.com/rodreras/geologic_icons" rel="noopener">geologic_icons</a>, about 700 SVG files, with bedding, foliation, cleavage, lineation, joints and folds. It has almost no fault lines and no contacts, so style those as line layers.</li>
+        <li><b>Rock patterns for polygons:</b> <a href="https://github.com/BC-Consulting/FGDC-4-QGIS" rel="noopener">FGDC-4-QGIS</a>, fills whose colour you can change, with style files to import.</li>
+        <li><b>Planetary maps:</b> <a href="https://github.com/afrigeri/geologic-symbols-qgis" rel="noopener">gsymblib</a>. It comes up often in searches, but 126 of the 131 FGDC symbols in its own list are from the planetary section. Only one is a bedding symbol. It also includes a set of FGDC rock patterns.</li>
+      </ul>
+      <p>Add a folder of SVG files under <b>Settings &gt; Options &gt; System</b>. Import a style file with <b>Settings &gt; Style Manager &gt; Import Item(s)</b>. Some guides use the <a href="https://plugins.qgis.org/plugins/qgis_resource_sharing/" rel="noopener">QGIS Resource Sharing</a> plugin instead. On December 26, 2026 its newest version (1.2.0) was for QGIS 3 only.</p>
+
+      <h2>Which QGIS drill hole plugin should I use?</h2>
+      <p>We opened each plugin page on December 26, 2026. "Experimental" versions are hidden until you allow them in the plugin manager's settings.</p>
+    </div>
+    <div class="table-wrap" style="max-width:56rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Plugin</th><th>Version, date, QGIS</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><th><a href="https://plugins.qgis.org/plugins/geoscience/" rel="noopener">Geoscience</a></th><td>2.1, Oct 2026, for QGIS 4<br>1.17, Apr 2025, for QGIS 3.2 to 3.99</td><td>Desurveys holes, shows downhole data in plan, makes drill sections, converts alpha and beta angles</td></tr>
+          <tr><th><a href="https://plugins.qgis.org/plugins/openlog/" rel="noopener">OpenLog</a></th><td>2.1.0, Nov 2026, for QGIS 3.40 to 4.99</td><td>Drill holes in 3D, map and log views. Cross sections only in the paid Premium version</td></tr>
+          <tr><th><a href="https://plugins.qgis.org/plugins/sec_interp/" rel="noopener">Sec Interp</a></th><td>3.12.1, Nov 2026, for QGIS 3.28 to 4.99</td><td>Projects terrain, geology polygons, structures and drill holes onto a section line, for interpretation and export</td></tr>
+          <tr><th><a href="https://plugins.qgis.org/plugins/borehole_sections/" rel="noopener">Borehole Geology Sections</a></th><td>0.31.25, Dec 2026, for QGIS 4</td><td>Logs, sections and 3D models from two CSV files. One azimuth and dip per hole, with dip counted from vertical, and no downhole surveys</td></tr>
+          <tr><th><a href="https://plugins.qgis.org/plugins/qProf/" rel="noopener">qProf</a></th><td>0.5.0, Nov 2022, for QGIS 3<br>Experimental, May 2026: 0.5.2 for QGIS 3, 0.6.3 for QGIS 4</td><td>Terrain profiles with structural measurements and geological traces. No drill holes</td></tr>
+          <tr><th><a href="https://plugins.qgis.org/plugins/geodip/" rel="noopener">GeoDip</a></th><td>1.1.1, Oct 2026, for QGIS 3.30 to 4.99</td><td>Plots dip and dip direction from CSV or Excel with symbols and labels</td></tr>
+          <tr><th><a href="https://plugins.qgis.org/plugins/dip_strike_tools/" rel="noopener">Dip-Strike Tools</a></th><td>0.2.2, Mar 2026, for QGIS 3.40 to 4.99</td><td>Digitizes and manages dip and strike points</td></tr>
+          <tr><th><a href="https://plugins.qgis.org/plugins/Stereoplot/" rel="noopener">Stereoplot</a></th><td>1.0.2, Nov 2026, for QGIS 3.0 to 4.99</td><td>Stereonets and rose diagrams from a layer</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <h2>How do I make a geology cross section in QGIS?</h2>
+      <p>These are the steps in the <a href="https://spatialintegration.com/help/geoscience/" rel="noopener">Geoscience help</a>, version 2:</p>
+      <ol>
+        <li>Load collars as points, and surveys and downhole tables with no geometry.</li>
+        <li><b>Geoscience &gt; Drilling &gt; Desurvey Holes.</b> This turns depth, azimuth and dip into a 3D trace. Check the box <b>Down dip is negative</b> against your data.</li>
+        <li><b>Downhole Data.</b> Join the assay or lithology table to the traces. Colour the new layer now, because sections copy that style.</li>
+        <li><b>Section Manager.</b> Enter the section width, draw the line on the map, then choose the layers and an elevation raster.</li>
+        <li>Draw your interpretation in a new GeoPackage layer inside the section's group, and use a print layout for a scaled plot.</li>
+      </ol>
+      <p>Section layers are kept in memory only and are empty when you reopen the project. The section definition is saved, so select it and click Recreate.</p>
+      <p>For surface data alone, use the built-in <b>View &gt; Elevation Profile</b>. Once elevation is switched on in the layer properties, it draws terrain and nearby features along a line, within the <a href="https://docs.qgis.org/3.44/en/docs/user_manual/map_views/elevation_profile.html" rel="noopener">tolerance you set</a>.</p>
+
+      <h2>Common mistakes with drill hole data in QGIS</h2>
+      <ul>
+        <li><b>A hole with no survey looks fine.</b> The Geoscience help says a hole with no direction at all is treated as vertical. List the holes without surveys before you trust the picture.</li>
+        <li><b>The dip sign is reversed.</b> The hole goes up instead of down. In plan you cannot see it. Look at a section.</li>
+        <li><b>The section is too wide.</b> Holes far from the line are projected onto it and seem to cross.</li>
+        <li><b>The map becomes the database.</b> Someone corrects a collar in QGIS and the master table never hears about it. Correct the source, then reload.</li>
+      </ul>
+      <p>QGIS draws what you give it. It does not tell you that two samples overlap or that a survey is deeper than the hole. Our guide to a <a href="/blog/drill-hole-database-audit/">drill hole database audit</a> lists those checks, and <a href="/blog/python-for-geologists/">Python for geologists</a> shows how to run some of them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+      <details class="faq"><summary>Is QGIS free for commercial work? {{icon:plus}}</summary><div class="faq__a"><p>Yes. It is free to download, and its licence, the <a href="https://qgis.org/license/" rel="noopener">GNU General Public License</a>, does not restrict running the program. Plugins have their own licences, and some have paid versions.</p></div></details>
+      <details class="faq"><summary>Can QGIS read a drill hole database directly? {{icon:plus}}</summary><div class="faq__a"><p>QGIS itself <a href="https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/opening_data.html" rel="noopener">can connect to databases</a> such as PostgreSQL and SQL Server. The Geoscience plugin does not support database layers, so its help says to export them first.</p></div></details>
+      <details class="faq"><summary>Can I convert alpha and beta angles from oriented core? {{icon:plus}}</summary><div class="faq__a"><p>Yes, with Downhole Structure in the Geoscience plugin. Check your convention first: it expects a line at the bottom of the core, and beta read clockwise to the lower end of the ellipse. If your team reads to the upper end, beta is 180 degrees off. Our <a href="/blog/core-orientation-alpha-beta/">alpha beta calculator</a> handles both.</p></div></details>
+      <details class="faq"><summary>Can I estimate a mineral resource in QGIS? {{icon:plus}}</summary><div class="faq__a"><p>It is not built for that. QGIS can interpolate points into a grid for a map. A resource estimate needs domains, 3D blocks, checks and a Qualified Person (a Competent Person under JORC). <a href="/blog/kriging-vs-idw/">Kriging vs IDW</a> explains the two common methods.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Collars, logs and old maps in ten places?</h2>
+      <p>We bring them into one clean set that opens in QGIS and that your team can trust.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/historic-data-recovery/">See historic data recovery {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/geojson-shapefile-geopackage/">Next: which file format to use</a>
+      </div>
+    </div>
+  </div>
+</section>

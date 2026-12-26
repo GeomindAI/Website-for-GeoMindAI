@@ -1,0 +1,136 @@
+---
+url: /blog/ai-in-geology/
+title: AI in Geology: What It Really Does Today | GeoMind AI
+description: What AI in geology really does today, from core images and maps to earthquakes and floods: one published example for each task, its limits, and what to check.
+crumb: AI in geology
+nav: blog
+schema: article
+published: 2026-12-26
+updated: 2026-12-26
+topic: ai
+order: 1
+short: What it really does today, field by field, with a published example for each.
+next: ai-in-mineral-exploration,chatgpt-claude-for-geologists,ai-training-for-geologists
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">AI in the earth sciences</p>
+    <h1>AI in geology: <em>what it really does today</em></h1>
+    <p class="lead">A map of the real uses, field by field. Each one has a published example you can open, and the limit that example shows.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 26, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose">
+      <h2>What is AI used for in geology?</h2>
+      <p>AI in geology does two jobs. <b>Machine learning</b> sorts pictures, signals and map data: rock types in core photos, earthquake arrivals, ground worth a second look. <b>AI assistants</b> such as ChatGPT and Claude read, write and code. Machine learning already supports earthquake monitoring and flood forecasts. In mapping and exploration it is an aid that a geologist has to check.</p>
+
+      <h2>Machine learning and AI assistants: what is the difference?</h2>
+      <p>People say "AI" for both, but you choose, test and pay for them differently.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th></th><th>Machine learning model</th><th>AI assistant</th></tr></thead>
+        <tbody>
+          <tr><th>Learns from</th><td>Your labelled examples, such as logged core photos</td><td>Huge amounts of general text, before you ever use it</td></tr>
+          <tr><th>Gives you</th><td>A class, a number or a score</td><td>Text, tables and code</td></tr>
+          <tr><th>Typical mistake</th><td>Good at home, poor on new ground</td><td>A fluent answer that is wrong</td></tr>
+          <tr><th>How to test it</th><td>On holes or areas it has never seen</td><td>Against the page or table it used</td></tr>
+          <tr><th>Who can start</th><td>Someone with data and some statistics</td><td>Anyone, with rules on what may go in</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose" style="margin-top:2.6rem">
+      <h2>Where AI stands, task by task</h2>
+      <p>The "how mature" column is our own reading of the examples below, not an official scale.</p>
+    </div>
+    <div class="table-wrap" style="max-width:56rem">
+      <table class="table table--article table--wide">
+        <thead><tr><th>Task</th><th>Kind of AI</th><th>How mature</th><th>What to check</th></tr></thead>
+        <tbody>
+          <tr><th>Earthquake detection</th><td>Neural networks on waveforms</td><td>Used by a national agency</td><td>Small or unusual events, new stations</td></tr>
+          <tr><th>River flood forecasts</th><td>Neural networks on weather and river data</td><td>Public service</td><td>Skill on your river, local warnings</td></tr>
+          <tr><th>Faults in seismic data</th><td>Image models</td><td>Useful aid, needs local tuning</td><td>Lines you interpreted yourself</td></tr>
+          <tr><th>Core images</th><td>Image models</td><td>Good on familiar rocks</td><td>Whole holes kept out of training</td></tr>
+          <tr><th>Rock maps from satellites</th><td>Classifiers</td><td>Regional aid</td><td>Field stops away from the training areas</td></tr>
+          <tr><th>Digitizing old maps</th><td>Image models with a person guiding</td><td>Partly automatic</td><td>Control points, small symbols</td></tr>
+          <tr><th>Geochemistry</th><td>Classifiers, often simple ones</td><td>Research and expert use</td><td>Lab method, sample type, group sizes</td></tr>
+          <tr><th>Reading reports</th><td>Assistants and document search</td><td>Useful now, with checking</td><td>Every number, on its page</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose" style="margin-top:2.6rem">
+      <h2>Core images: can AI log core?</h2>
+      <p>It can sort clear photos of rock types it has already seen. In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9249224/" rel="noopener">2022 study</a>, a network trained on photos from 18 boreholes told 10 rock types apart with 99.6% accuracy.</p>
+      <p><b>The limit:</b> the 15,000 pictures were split at random, so pictures from one hole could be in both the training and the test set. The authors say their model has not been checked on new drill cores. Other studies they cite reached 72% and 93% on new core images, with different rocks and models. Ask for that kind of number. And a rock name is only one column of a log: alteration, veins and structure are harder.</p>
+
+      <h2>Remote sensing: can a satellite map the rocks?</h2>
+      <p>Where rock is exposed, partly. A <a href="https://researchonline.jcu.edu.au/92613/" rel="noopener">2026 study in northwest Queensland</a> compared two satellites. With PRISMA, which records many narrow colour bands, the best method was right 82% of the time. With the older ASTER data, the best method reached 33%.</p>
+      <p><b>The limit:</b> the sensor mattered a great deal. Satellites in this range see only the surface, so soil, plants and weathering hide the geology. This study tested on areas separate from the training areas, which makes its lower numbers more believable, not less.</p>
+
+      <h2>Geological mapping: can AI read old maps?</h2>
+      <p>The US Geological Survey, DARPA and partners ran a competition to find out. In the <a href="https://pubs.usgs.gov/publication/70271124" rel="noopener">published results</a>, automatic placing of scanned maps had a median error of 1.1 km. With a person guiding it, extraction scored 0.77 for areas, 0.56 for lines and 0.35 for points, where 1 is perfect.</p>
+      <p><b>The limit:</b> points came out worst. On an old map, points are often what you want: strikes, dips and mineral showings. Plan for a person to place the map and check the points.</p>
+
+      <h2>Earthquakes and seismic data</h2>
+      <p>In our view this is one of the most settled uses in the earth sciences. The US National Earthquake Information Center trained networks on <a href="https://pubs.usgs.gov/publication/70223267" rel="noopener">1.3 million wave arrivals</a> to refine their timing, name the wave type and estimate distance. The result was fewer false links between signals and better locations. The software is now <a href="https://www.usgs.gov/software/neic-machine-learning" rel="noopener">developed and used by the center</a>. This is detection after the ground moves, not prediction.</p>
+      <p>In exploration seismic, networks trace faults. A <a href="https://arxiv.org/abs/2505.08585" rel="noopener">benchmark of more than 200 model and data combinations</a> names one of the main problems: a model trained on one survey can struggle on the next. Test it on a volume you have already interpreted.</p>
+
+      <h2>Geochemistry: can AI name the deposit type?</h2>
+      <p>A <a href="https://www.mdpi.com/2075-163X/13/8/1009" rel="noopener">study of iron deposits in Portugal</a> trained six methods on 271 published magnetite analyses. Three simpler ones, including random forest, did best. The neural network did worst.</p>
+      <p><b>The lesson:</b> with a few hundred samples, start simple. A model also cannot tell a real difference in the rock from a change of lab or digestion method, unless you do. Check the <a href="/blog/qaqc-mineral-exploration/">quality-control data</a> first.</p>
+
+      <h2>Reading reports and archives</h2>
+      <p>The British Geological Survey, with partners including IBM, built a prototype to search <a href="https://nora.nerc.ac.uk/id/eprint/542159/" rel="noopener">about 40,000 pages of exploration reports</a> from the 1970s and 1980s, with typing, handwriting, maps and tables. The answers cite their source pages.</p>
+      <p><b>The limit:</b> the authors say evaluation is hard because there is no checked answer key for the archive. You can check what the AI found. You cannot easily see what it missed. For practical prompts, see <a href="/blog/chatgpt-claude-for-geologists/">ChatGPT and Claude for geologists</a>.</p>
+
+      <h2>Hazards: floods first</h2>
+      <p>A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10954541/" rel="noopener">2024 paper in Nature</a> led by Google researchers predicted extreme floods on rivers without gauges up to five days ahead, about as reliably as a leading global system did for the same day. The team <a href="https://sites.research.google/gr/floodforecasting/" rel="noopener">says</a> its forecasts now cover more than 150 countries (read December 26, 2026).</p>
+      <p><b>The limit:</b> the paper says the AI is not better everywhere, and that it is hard to predict where it will be. Official local warnings come first.</p>
+
+      <h2>Why does a model with 98% accuracy fail on my project?</h2>
+      <p>Because of how it was tested. Rocks close together look alike. If test points sit beside training points, the model only has to remember its neighbours.</p>
+      <p>A <a href="https://pdac.ca/convention-2026/programming-2026/exhibits-2026/pdac-seg-student-minerals-colloquium-2026/neeraj-nainwal-ph-d-2026" rel="noopener">2026 conference abstract</a> by a Queen's University student shows how large the effect was at one site in Montana. A model mapping rock types from drone radiometric and magnetic data had a balanced accuracy of 0.981 when tested on random points. Tested on whole 700 m blocks it had not seen, it scored 0.529. The way of testing made the difference.</p>
+
+      <h2>How to use AI in geology: five steps</h2>
+      <ol>
+        <li><b>Pick one job you repeat</b> and can check, such as finding overlapping intervals or sorting core photos.</li>
+        <li><b>Decide which kind of AI it needs.</b> Reading and writing: an assistant. Thousands of similar pictures or samples: machine learning.</li>
+        <li><b>Clean the data first.</b> A model learns your errors as carefully as your geology.</li>
+        <li><b>Hold back a real test:</b> a whole hole, a whole area or a report you know well.</li>
+        <li><b>Write down</b> the tool, the date, the check and who is responsible.</li>
+      </ol>
+      <p>If the job is choosing where to explore, read <a href="/blog/ai-in-mineral-exploration/">AI in mineral exploration</a> next.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+      <details class="faq"><summary>Will AI replace geologists? {{icon:plus}}</summary><div class="faq__a"><p>None of the examples here removes the geologist. Each one needs a person to label the data, notice when the answer makes no geological sense and take responsibility. Some routine hours, such as first-pass sorting, typing and searching, are likely to shrink.</p></div></details>
+      <details class="faq"><summary>Do I need to know how to code? {{icon:plus}}</summary><div class="faq__a"><p>Not for an assistant. For machine learning it helps a lot, because the hard part is preparing data and testing honestly. <a href="/blog/python-for-geologists/">Python for geologists</a> is a good place to start.</p></div></details>
+      <details class="faq"><summary>Must I say that I used AI in a report? {{icon:plus}}</summary><div class="faq__a"><p>Geoscientists Canada's <a href="https://geoscientistscanada.ca/source/pubs/Insights%20into%20the%20Usage%20of%20AI%20Tools%20for%20Professional%20Geoscientists%20202509-%20Final.pdf" rel="noopener">2025 guidance</a> says geoscientists should disclose AI use, assumptions, methods and a measure of confidence when they present results made with it. It is guidance, not law. Your regulator and your client decide what applies to you.</p></div></details>
+      <details class="faq"><summary>How much data does a model need? {{icon:plus}}</summary><div class="faq__a"><p>There is no fixed number. The magnetite study above used 271 analyses, and the core study used 15,000 pictures. What matters more is that every class has enough examples and that they come from many places, not one hole.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Not sure which kind you need?</h2>
+      <p>We set up AI for geology teams, write the rules with you and train people on their own files.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/ai-for-exploration-teams/">See AI setup and training {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/ai-training-for-geologists/">Next: training a team</a>
+      </div>
+    </div>
+  </div>
+</section>

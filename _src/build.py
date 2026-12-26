@@ -286,6 +286,18 @@ def read_next(page: dict, pages: list[dict]) -> str:
             f'<div class="posts">{cards}</div></div></section>') if cards else ""
 
 
+def guides(page: dict, pages: list[dict]) -> str:
+    """The articles a service or product page names in `guides:`. Put {{guides}} where they should appear."""
+    arts = {p["url"]: p for p in articles(pages)}
+    urls = [f"/blog/{slug.strip()}/" for slug in page.get("guides", "").split(",") if slug.strip()]
+    for url in urls:
+        if url not in arts:
+            raise SystemExit(f"{page['_source']}: 'guides' names an article that does not exist: {url}")
+    cards = "".join(post_card(arts[u]) for u in urls)
+    return ('<section class="section section--tight"><div class="wrap"><h2 class="posts__head">Guides on this topic</h2>'
+            f'<div class="posts">{cards}</div></div></section>') if cards else ""
+
+
 def feed(pages: list[dict]) -> str:
     arts = sorted(articles(pages), key=lambda p: (p["published"], p["url"]), reverse=True)
     when = lambda iso: f"{datetime.date.fromisoformat(iso):%a, %d %b %Y} 12:00:00 GMT"
@@ -340,6 +352,7 @@ def build() -> list[dict]:
         ctx["og_type"] = "article" if is_article else "website"
         ctx["article_meta"] = (f'<meta property="article:published_time" content="{page["published"]}">\n'
                                f'<meta property="article:modified_time" content="{page.get("updated", page["published"])}">\n') if is_article else ""
+        ctx["guides"] = guides(page, pages) if page.get("guides") else ""
         if page["url"] == "/blog/":
             ctx["post_list"] = post_list(pages)
         content = render(page["_content"], ctx)

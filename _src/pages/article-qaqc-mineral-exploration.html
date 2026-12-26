@@ -1,0 +1,168 @@
+---
+url: /blog/qaqc-mineral-exploration/
+title: QA/QC in Mineral Exploration: Rates and Limits | GeoMind AI
+description: QA/QC in mineral exploration, step by step: what standards, blanks and duplicates test, how many to insert, how to judge them, the HARD formula and a worked example.
+crumb: QA/QC in mineral exploration
+nav: blog
+schema: article
+published: 2026-12-26
+updated: 2026-12-26
+topic: qaqc
+order: 1
+short: Standards, blanks and duplicates: how many, and what to do when one fails.
+next: fire-assay-vs-photon-assay,drill-hole-database-audit,portable-xrf-exploration
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Drill data</p>
+    <h1>QA/QC in mineral exploration: <em>how many, what limits, what next</em></h1>
+    <p class="lead">Which control samples to insert, how to judge them with numbers, and what to do when one fails. With the formulas, and with the line between rule and habit.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 26, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose">
+      <h2>The short answer</h2>
+      <p>QA/QC in mineral exploration means putting samples with a known or repeatable answer into the stream that goes to the laboratory, then checking what comes back. <b>Standards</b> test accuracy, <b>blanks</b> test contamination, and <b>duplicates</b> test how well a result repeats. A common starting point is 1 in 20 of each type, but NI 43-101, the Canadian disclosure rule, sets no number. What matters most is that every failure is noticed, acted on and written down.</p>
+
+      <h2>What does each control sample test?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Control sample</th><th>What it is</th><th>What it tests</th></tr></thead>
+        <tbody>
+          <tr><th>Standard</th><td>A powder with a certified grade, also called a certified reference material (CRM)</td><td>Accuracy of the analysis, and drift over time</td></tr>
+          <tr><th>Coarse blank</th><td>Barren rock that must be crushed and pulverized</td><td>Carry-over of metal from one sample to the next in preparation</td></tr>
+          <tr><th>Pulp blank</th><td>Barren powder</td><td>Contamination at the analysis step only</td></tr>
+          <tr><th>Field duplicate</th><td>A second sample of the same interval, such as the other half of the core</td><td>All the error: rock, splitting, preparation and analysis</td></tr>
+          <tr><th>Coarse duplicate</th><td>A second split of the crushed reject</td><td>Splitting after crushing, pulverizing and analysis</td></tr>
+          <tr><th>Pulp duplicate</th><td>A second portion of the same powder</td><td>The last split and the analysis</td></tr>
+          <tr><th>Check assay</th><td>The same pulps sent to a second laboratory</td><td>Bias between laboratories</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <p>If pulps repeat well but field duplicates do not, the analysis is not the problem. Look at the coarse duplicates next. If they repeat well too, the scatter comes from the rock or the field sampling. If not, it comes from crushing and splitting. The first step matters most: <a href="https://consorem2.uqac.ca/production_scientifique/fiches_projets/project_resume/2013-05_eng.pdf" rel="noopener">CONSOREM</a> worked out the error for several deposits and found that the first sampling step carried 82.6% of the total error for gold, on average.</p>
+
+      <h2>How many should you insert?</h2>
+      <p>Practice varies a lot:</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Source</th><th>What it says</th></tr></thead>
+        <tbody>
+          <tr><th><a href="https://mrmr.cim.org/media/1163/cim-mineral-exploration-best-practice-guidelines-2018.pdf" rel="noopener">CIM guidelines, 2018</a></th><td>Blanks, CRMs, duplicates and regular checks at a third-party laboratory. No percentage: often enough to give statistical confidence.</td></tr>
+          <tr><th><a href="https://consorem2.uqac.ca/production_scientifique/2013_05/2013-05_Final.pdf" rel="noopener">CONSOREM, 2013</a> (in French), protocols of its member companies</th><td>Early stage: blanks 1 to 6.6%, standards 1 to 3.3%. Advanced stage: blanks and standards 2.5 to 10.3%, field duplicates 0 to 5%, pulp or reject duplicates 0 to 15%.</td></tr>
+          <tr><th><a href="https://www.spectroscopyeurope.com/sampling/quality-and-sampling-error-quantification-gold-mineral-resource-estimation" rel="noopener">Dominy and others, 2020</a>, for gold grade control</th><td>1 in 20 for each: standards, blanks, field, coarse and pulp duplicates, and check assays. A note adds three standards and a blank to every batch of about 20 to 30 samples.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <p>A percentage alone can mislead. In a small program, 5% may give you three standards, which proves nothing. Dominy and others suggest raising the rate until you have at least 10 results. Also ask the laboratory for its batch size, so that every batch holds at least one standard and one blank.</p>
+
+      <h2>Which certified reference materials should you buy?</h2>
+      <ul>
+        <li><b>At least three grades:</b> near the cut-off, near the average, and high.</li>
+        <li><b>A similar rock.</b> A sulphide-rich standard says little about a sulphide-poor vein.</li>
+        <li><b>Certified for your method.</b> The same powder can have several certified values. <a href="https://www.oreas.com/crm/oreas-235/" rel="noopener">OREAS 235</a> (now sold out, but a clear example) is certified at 1.59 ppm gold by fire assay, 1.54 by aqua regia and 1.38 by cyanide leach. Compare with the wrong one and a good laboratory looks bad. Our page on <a href="/blog/fire-assay-vs-photon-assay/">gold assay methods</a> explains why they differ.</li>
+      </ul>
+
+      <h2>How do you judge a standard?</h2>
+      <p>Plot each result in time order, with lines at the certified value and at 2 and 3 standard deviations (SD) on each side. The common reading is:</p>
+      <ul>
+        <li><b>Within 2 SD:</b> accept.</li>
+        <li><b>One result between 2 and 3 SD:</b> a warning. About 1 good result in 20 falls outside 2 SD by chance.</li>
+        <li><b>Two in a row beyond 2 SD on the same side:</b> a failure.</li>
+        <li><b>One result beyond 3 SD:</b> a failure. By chance this happens about 3 times in 1,000.</li>
+      </ul>
+      <p><b>Example.</b> OREAS 235 by fire assay has a certified value of 1.59 ppm and an SD of 0.038. The 2 SD limits are 1.51 and 1.67; the 3 SD limits are 1.48 and 1.70. Say the laboratory reports 1.60, 1.57, 1.55, 1.68, 1.56, 1.54, 1.55 and 1.58 (made-up results). The 1.68 is 2.4 SD high: one warning, no failure.</p>
+      <p>Then check <b>bias</b>, the average error: (mean &divide; certified value - 1) &times; 100. The mean here is 1.579, so the bias is -0.7%. A laboratory can stay inside the lines and still read low, so look at both.</p>
+      <p>The SD on a certificate comes from many laboratories together. One <a href="https://www.scpscience.com/COAs2/English/OREAS%2021f.pdf" rel="noopener">OREAS certificate</a> calls its limits a first guide and advises working out your own SD from your laboratory's results over time.</p>
+
+      <h2>How do you judge a blank?</h2>
+      <p>Set a limit before the results arrive. CONSOREM found limits of 3, 5 or 10 times the detection limit, or 5 to 10% of the cut-off grade, and noted that the protocols gave no reason for their choice. With a detection limit of 0.005 ppm, five times is 0.025 ppm gold.</p>
+      <p>Place blanks right after samples you expect to be high grade, because that is where carry-over shows. When a blank fails, look at the sample before it. And test your blank material first: local "barren" rock may hold a little gold, and then you cannot tell a dirty crusher from a dirty blank.</p>
+
+      <h2>How do you judge duplicates? HARD, HRD and CV</h2>
+      <p>For a pair of results a and b:</p>
+<pre class="code"><code>HRD  = (a - b) / (a + b) x 100          half relative difference, keeps the sign
+HARD = |a - b| / (a + b) x 100          half absolute relative difference
+CV   = |a - b| / sqrt(2) / mean x 100   coefficient of variation of the pair
+CV average = sqrt( mean of all CV squared )</code></pre>
+      <p>Here are ten made-up pulp duplicate pairs, in g/t gold. Drop the minus sign from HRD and you have HARD.</p>
+    </div>
+    <div class="table-wrap" style="max-width:56rem">
+      <table class="table table--article table--wide">
+        <thead><tr><th>Pair</th><th>Original</th><th>Duplicate</th><th>HRD %</th><th>CV %</th></tr></thead>
+        <tbody>
+          <tr><th>1</th><td class="num">1.20</td><td class="num">1.32</td><td class="num">-4.8</td><td class="num">6.7</td></tr>
+          <tr><th>2</th><td class="num">0.45</td><td class="num">0.39</td><td class="num">7.1</td><td class="num">10.1</td></tr>
+          <tr><th>3</th><td class="num">2.10</td><td class="num">2.02</td><td class="num">1.9</td><td class="num">2.7</td></tr>
+          <tr><th>4</th><td class="num">0.88</td><td class="num">1.10</td><td class="num">-11.1</td><td class="num">15.7</td></tr>
+          <tr><th>5</th><td class="num">5.40</td><td class="num">4.90</td><td class="num">4.9</td><td class="num">6.9</td></tr>
+          <tr><th>6</th><td class="num">0.62</td><td class="num">0.66</td><td class="num">-3.1</td><td class="num">4.4</td></tr>
+          <tr><th>7</th><td class="num">3.05</td><td class="num">3.11</td><td class="num">-1.0</td><td class="num">1.4</td></tr>
+          <tr><th>8</th><td class="num">0.35</td><td class="num">0.52</td><td class="num">-19.5</td><td class="num">27.6</td></tr>
+          <tr><th>9</th><td class="num">1.75</td><td class="num">1.60</td><td class="num">4.5</td><td class="num">6.3</td></tr>
+          <tr><th>10</th><td class="num">0.95</td><td class="num">0.93</td><td class="num">1.1</td><td class="num">1.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <ul>
+        <li><b>HARD:</b> 8 of 10 pairs are within 10%. A common target for pulps with fine gold is 90% of pairs within 10% HARD, so this set misses it. Dominy and others allow 10 to 25% for field duplicates in fine gold, and up to 50% in coarse gold.</li>
+        <li><b>HRD:</b> the average is -2.0%, so the duplicates read slightly higher. An average far from zero, over many pairs, points to a bias. Ten pairs are too few to tell.</li>
+        <li><b>CV average:</b> 11.3%. The simple mean of the ten CVs is 8.3%, which is too kind. <a href="https://onemine.org/documents/average-relative-error-in-geochemical-determinations-clarification-calculation-and-a-plea-for-consistency-31b12265-3348-4f2c-b091-f58cbc224f80-" rel="noopener">Stanley and Lawie (2007)</a> explain that the root mean square is the unbiased way to do it.</li>
+      </ul>
+      <p>Two traps. First, 10% HARD is a 20% difference between the two results, and a CV of 14%, so always name the measure. Second, ten pairs only show the arithmetic. CONSOREM suggests at least 64 pairs of each type, and leaves out pairs close to the detection limit.</p>
+
+      <h2>What do you do after a failure?</h2>
+      <ol>
+        <li><b>Rule out a mix-up.</b> Does the failed result match another standard you use? CONSOREM calls swapped labels very common.</li>
+        <li><b>Look at the whole batch.</b> If a standard, a blank and a duplicate all fail together, the samples have probably been shifted or swapped.</li>
+        <li><b>Hold the batch.</b> Mark it as not approved until this is settled.</li>
+        <li><b>Re-assay.</b> Dominy and others re-run the full batch after a 3 SD failure. When several controls in a row fail with no clear cause, CONSOREM says to re-run the affected batches, or at least 10 samples before and 10 after. Send new control samples with them.</li>
+        <li><b>Decide and write it down.</b> Which results stay, who decided, and why. Keep the first results too; never overwrite them.</li>
+      </ol>
+
+      <h2>What should the record contain?</h2>
+      <p>For every control sample: its number, type, position in the sequence, the CRM name, the laboratory batch, the certificate, the method, the result, the limits used on that date, pass or fail, the action, the person and the date. Store the control samples in the same database as the assays, marked by type, so that a query can show the checks behind any drill hole. It is part of any <a href="/blog/drill-hole-database-audit/">drill hole database audit</a>.</p>
+
+      <h2>What is a rule, and what is a habit?</h2>
+      <ul>
+        <li><b>Rule, for companies that report in Canada:</b> written disclosure of exploration information on a material property must summarize the quality assurance program and quality control measures (<a href="https://www.osc.ca/sites/default/files/2024-04/ni_20230609_43-101_unofficial-consolidation.pdf" rel="noopener">NI 43-101</a>, section 3.3). Certificates and logs behind a technical report must be kept for 7 years (section 6.3).</li>
+        <li><b>Professional guidance:</b> the CIM guidelines above.</li>
+        <li><b>Habit:</b> 5%, 2 and 3 SD, five times detection, 90% within 10% HARD. The Qualified Person decides what fits the project.</li>
+      </ul>
+      <p>A replacement for NI 43-101 was <a href="https://www.asc.ca/securities-law-and-policy/regulatory-instruments/43-101" rel="noopener">proposed in June 2025</a>. On December 26, 2026 we saw no final version on that page, so check it before you rely on a section number.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+      <details class="faq"><summary>What is the difference between QA and QC? {{icon:plus}}</summary><div class="faq__a"><p>Quality assurance (QA) is the plan that prevents errors: procedures, training, the choice of laboratory. Quality control (QC) is the checking that finds the errors that still happen: standards, blanks and duplicates.</p></div></details>
+      <details class="faq"><summary>Is the laboratory's own QC enough? {{icon:plus}}</summary><div class="faq__a"><p>No. A laboratory re-runs batches that fail its own checks, so the report you receive mostly shows the passes. <a href="https://mrmr.cim.org/en/library/magazine-articles/quality-control-reporting-requirements-by-the-mining-industry/" rel="noopener">Sim&oacute;n and Gosson</a> explain this in a CIM article. Keep the laboratory's QC data, and add your own control samples with normal sample numbers.</p></div></details>
+      <details class="faq"><summary>What does a QA/QC program cost? {{icon:plus}}</summary><div class="faq__a"><p>The same CIM article, from 2007, puts it at usually no more than 1 to 2% of total exploration costs. The share of the assay budget is higher, because every control sample is one more assay.</p></div></details>
+      <details class="faq"><summary>Do soil and rock samples need QA/QC too? {{icon:plus}}</summary><div class="faq__a"><p>Yes. The CIM guidelines ask for it in each sampling campaign and for all types of analytical data, not only for drill core or high grades.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Control samples nobody has time to check?</h2>
+      <p>We load the certificates, plot every standard, blank and duplicate, follow up the failures and keep the record.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/database-qaqc-management/">See database and QA/QC management {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/fire-assay-vs-photon-assay/">Next: gold assay methods</a>
+      </div>
+    </div>
+  </div>
+</section>
