@@ -365,13 +365,16 @@ pre.code { max-width: 52rem; overflow-x: auto; margin: 1.2rem 0; padding: 1.1rem
 pre.code code { font: inherit; color: inherit; }
 .calc { max-width: 52rem; border: 1px solid var(--line-2); border-radius: var(--radius); padding: clamp(1.2rem, 3vw, 1.9rem); background: rgba(124, 196, 163, 0.045); }
 .calc h2 { font-size: 1.5rem; margin-bottom: 1rem; }
-.calc .form__two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); margin-bottom: 1.1rem; }
+.calc .form__two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); align-items: end; margin-bottom: 1.1rem; }
 .calc textarea { min-height: 7.5rem; font-family: var(--mono); font-size: 0.95rem; }
 .calc__out { margin-top: 1.3rem; }
 .calc__out p { color: var(--muted); margin: 0.7rem 0 0; }
 .calc__big b { font: 400 2.9rem/1 var(--serif); color: var(--gold); }
 .calc__big span { margin-left: 0.5rem; font-weight: 600; color: var(--text); }
 .calc__out .calc__msg { color: var(--coral); }
+.calc__res { padding: 0.9rem 0; border-top: 1px solid var(--line); }
+.calc__out .calc__line { color: var(--text); font-size: 1.08rem; margin: 0; }
+.calc__line b { color: var(--gold); }
 @media (max-width: 640px) { .calc .calc__table th, .calc .calc__table td { padding: 0.6rem 0.4rem; } .calc .calc__table .num { font-size: 0.78rem; } }
 .calc__fig { margin: 1.2rem 0 0; max-width: 30rem; }
 .calc__fig svg { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #0c1214; }

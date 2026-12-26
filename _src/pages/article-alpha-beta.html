@@ -1,0 +1,143 @@
+---
+url: /blog/core-orientation-alpha-beta/
+title: Alpha Beta Angle Calculator for Oriented Core | GeoMind AI
+description: Free alpha beta angle calculator: turn oriented drill core measurements into dip, dip direction and strike, with the formula and the usual mistakes.
+crumb: Alpha and beta angles
+nav: blog
+schema: article
+topic: drill
+order: 25
+card: Alpha Beta Calculator for Oriented Core
+short: Turn core angles into dip and dip direction, with the formula and the usual mistakes.
+next: downhole-survey-minimum-curvature,drill-intercept-calculator,core-logging-template
+published: 2026-12-26
+updated: 2026-12-26
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Oriented core</p>
+    <h1>Alpha and beta angles: <em>from core to dip and dip direction</em></h1>
+    <p class="lead">Alpha is the angle between a structure and the core axis. Beta says where around the core it sits. With the direction of the hole, the two give the true dip and dip direction. Paste yours below.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 26, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc" id="ab-calc">
+      <h2>Alpha beta calculator</h2>
+      <div class="form__two">
+        <div class="field"><label for="ab-az">Hole azimuth</label><input id="ab-az" type="text" inputmode="text" value="90"></div>
+        <div class="field"><label for="ab-dip">Hole dip <span>(down is negative)</span></label><input id="ab-dip" type="text" inputmode="text" value="-60"></div>
+      </div>
+      <div class="form__two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))">
+        <div class="field"><label for="ab-line">Line drawn on the core</label><select id="ab-line"><option value="bottom">Bottom of the hole</option><option value="top">Top of the hole</option></select></div>
+        <div class="field"><label for="ab-end">Beta is read to</label><select id="ab-end"><option value="down">The end furthest down the hole</option><option value="up">The end nearest the collar</option></select></div>
+      </div>
+      <div class="field" style="margin-bottom:1.1rem"><label for="ab-data">Measurements <span>(one per line: depth, alpha, beta)</span></label><textarea id="ab-data" spellcheck="false">112.4, 50, 30
+118.9, 35, 45
+131.2, 62, 340</textarea></div>
+      <div class="calc__out" id="ab-out" aria-live="polite"></div>
+    </div>
+    <div class="prose">
+      <p class="caption">The values shown are made up. It runs in your browser, and nothing you type is sent to us. Use the direction of the hole at the depth of the measurement.</p>
+
+      <h2>What are alpha and beta angles?</h2>
+      <p>A flat structure, such as a vein or a bedding plane, cuts a round core in an ellipse.</p>
+      <ul>
+        <li><b>Alpha</b> is the smaller angle between the core axis and the long axis of that ellipse, from 0 to 90 degrees. At 90 the structure crosses the core squarely. Near 0 it runs along it.</li>
+        <li><b>Beta</b> is the angle around the core, from 0 to 360 degrees. It goes clockwise, looking down the hole, from the orientation line to one end of the ellipse: here, the end furthest from the collar.</li>
+      </ul>
+    </div>
+    <figure style="margin:1.8rem 0; max-width:36rem">
+      <svg viewBox="0 0 440 250" role="img" aria-label="Left: core seen from the side, with alpha between the core axis and the structure. Right: core seen looking down the hole, with beta measured clockwise from the line at the bottom." style="width:100%;height:auto">
+        <g fill="none" stroke-width="1.6" style="stroke:var(--muted)"><path d="M70 30V200M150 30V200"/><ellipse cx="110" cy="30" rx="40" ry="9"/><path d="M70 200A40 9 0 0 0 150 200"/></g>
+        <path d="M110 14V218" fill="none" stroke-dasharray="5 5" style="stroke:var(--line-2)"/>
+        <path d="M70 162.7L150 67.3" fill="none" stroke-width="3" style="stroke:var(--gold)"/>
+        <path d="M110 153A38 38 0 0 1 85.6 144.1" fill="none" stroke-width="2" style="stroke:var(--coral)"/>
+        <circle cx="70" cy="162.7" r="4.5" style="fill:var(--gold)"/>
+        <g font-size="13" style="fill:var(--text)"><text x="94" y="172" text-anchor="middle" style="fill:var(--coral)">alpha</text><text x="110" y="240" text-anchor="middle">Side view, collar at the top</text><text x="64" y="167" text-anchor="end">lower</text><text x="64" y="182" text-anchor="end">end</text></g>
+        <circle cx="320" cy="115" r="72" fill="none" stroke-width="1.6" style="stroke:var(--muted)"/>
+        <path d="M320 115V187M320 115L257.6 151" fill="none" stroke-width="1.4" stroke-dasharray="4 4" style="stroke:var(--line-2)"/>
+        <path d="M320 160A45 45 0 0 1 281 137.5" fill="none" stroke-width="2" style="stroke:var(--coral)"/>
+        <circle cx="320" cy="187" r="6" style="fill:var(--green)"/><circle cx="257.6" cy="151" r="5" style="fill:var(--gold)"/>
+        <g font-size="13" style="fill:var(--text)"><text x="294" y="176" text-anchor="middle" style="fill:var(--coral)">beta</text><text x="332" y="207" style="fill:var(--green)">line</text><text x="250" y="168" text-anchor="end">lower</text><text x="250" y="183" text-anchor="end">end</text><text x="320" y="240" text-anchor="middle">Looking down the hole</text></g>
+      </svg>
+      <figcaption class="caption" style="margin-top:.7rem">Left: alpha, here 40 degrees. Right: beta, here 60 degrees, from a line at the bottom of the hole.</figcaption>
+    </figure>
+    <div class="prose">
+      <h2>Which convention did your team use?</h2>
+      <p>Two choices change everything, and both are in use: whether the line marks the bottom or the top of the hole, and which end of the ellipse beta is read to. Datamine's <a href="https://docs.dataminesoftware.com/Discover/ArcGISPro/Latest/Drillhole-Data-Management/Alpha-Beta-Angles.htm" rel="noopener">help page</a> describes all of them, and also notes that some people record alpha from the perpendicular, as 90 minus alpha.</p>
+      <p>Here is one measurement, alpha 50 and beta 30, in a hole at azimuth 90 and dip -60:</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Read as</th><th>Dip</th><th>Dip direction</th></tr></thead>
+        <tbody>
+          <tr><th>Bottom line, lower end</th><td class="num">67</td><td class="num">290</td></tr>
+          <tr><th>Top line, lower end</th><td class="num">20</td><td class="num">163</td></tr>
+          <tr><th>Bottom line, upper end</th><td class="num">20</td><td class="num">163</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.6rem">
+      <p>A steep structure becomes a flat one, and nothing in the table looks wrong. If you inherit a database, find the convention in the logging manual or in the core photos before you use a single value.</p>
+
+      <h2>The formula</h2>
+      <p>Hole azimuth is T. P is the plunge, a positive number: a dip of -60 has P = 60. Beta is from a line at the bottom of the hole to the lower end of the ellipse. For a line at the top, add 180 to beta first. Directions are east, north and up.</p>
+    </div>
+    <pre class="code"><code>axis = ( cos P sin T,   cos P cos T,  -sin P)   down the hole
+low  = (-sin P sin T,  -sin P cos T,  -cos P)   bottom side of the core
+left = (-cos T,         sin T,         0)       left, looking down the hole
+
+side = cos(beta) low + sin(beta) left
+pole = sin(alpha) axis - cos(alpha) side
+       if pole points down, change all three signs
+
+dip           = arccos(pole up)
+dip direction = atan2(pole east, pole north)    add 360 if negative</code></pre>
+    <div class="prose">
+      <p>The pole is the line at right angles to the structure. We tested the calculator in two ways. It gives the same answer as the <a href="https://tobiste.github.io/structr/articles/Oriented_Drill_Cores.html" rel="noopener">published example</a> of the open-source R package structr: azimuth 225, plunge 45, alpha 60, beta 320 gives dip 70.0 and dip direction 25.0. And for more than 3,000 random holes and planes, it returned the plane we started from.</p>
+
+      <h2>A quick check you can do in your head</h2>
+      <p>At alpha 90 the structure is square to the hole. So in a hole at azimuth 0 and dip -60, it must dip 30 degrees to the south, whatever beta says. Try it in any software before you trust it with your data.</p>
+
+      <h2>What goes wrong</h2>
+      <ul>
+        <li><b>The orientation line itself is wrong.</b> Join several runs and see whether the line carries on. If it jumps between runs, record the size of the jump and give those measurements a lower confidence.</li>
+        <li><b>Beta is read the wrong way round.</b> Clockwise is looking down the hole. Looking up the hole, it is reversed.</li>
+        <li><b>The collar direction is used for the whole hole.</b> If the azimuth has turned by 10 degrees, every dip direction is off by about the same. Use the <a href="/blog/downhole-survey-minimum-curvature/">downhole survey</a>.</li>
+        <li><b>Magnetic and grid north are mixed.</b> The answer uses the same north as the hole azimuth you type.</li>
+        <li><b>High alpha angles.</b> When alpha is close to 90 the ellipse is almost a circle, and its end is hard to find. Beta is then uncertain, but it also matters less.</li>
+        <li><b>The angles are thrown away.</b> Store the depth, alpha, beta, the convention and the line quality. Calculate dip and dip direction from them. If the survey is corrected later, you can calculate again.</li>
+      </ul>
+      <p>Our free <a href="/blog/core-logging-template/">core logging template</a> has a sheet with alpha and beta columns.</p>
+
+      <h2>What to do with the results</h2>
+      <p>Plot them on a stereonet by rock type and depth, and look for groups. One measurement is a weak clue, because veins and beds are not perfectly flat. A group that repeats in several holes is evidence. It also gives the zone direction you need for true width in the <a href="/blog/drill-intercept-calculator/">intercept calculator</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>Can I get the dip from alpha alone? {{icon:plus}}</summary><div class="faq__a"><p>Only in special cases. In a vertical hole, the dip is 90 minus alpha, but the direction stays unknown. In an inclined hole, alpha alone fits many different planes.</p></div></details>
+<details class="faq"><summary>What about a vertical hole? {{icon:plus}}</summary><div class="faq__a"><p>A vertical hole has no bottom or top side, so a gravity-based line means nothing there. The line must be tied to north in another way. At a dip of -90 this calculator takes the bottom line to be on the side opposite the azimuth you type, so for a line that faces north, type 180.</p></div></details>
+<details class="faq"><summary>What is the gamma angle? {{icon:plus}}</summary><div class="faq__a"><p>A third angle, for a line that lies on the structure, such as a scratch on a fault. It is measured on the surface of the structure. This calculator handles planes only.</p></div></details>
+<details class="faq"><summary>How is strike given here? {{icon:plus}}</summary><div class="faq__a"><p>By the right-hand rule: when you look along the strike, the structure dips to your right. Strike is the dip direction minus 90.</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Old structure data nobody trusts?</h2>
+      <p>We find the convention, recalculate from the original angles and mark what cannot be saved.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/historic-data-recovery/">See historic data recovery {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/drill-intercept-calculator/">Next: intercept calculator</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/geo-tools.js}}" defer></script>

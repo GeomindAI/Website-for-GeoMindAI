@@ -1,0 +1,146 @@
+---
+url: /blog/drill-intercept-calculator/
+title: Drill Intercept Calculator: Grade and True Width | GeoMind AI
+description: Free drill intercept calculator: paste from, to and grade to get length-weighted averages, cut-off, internal waste, "including" intervals, top cut and true width.
+crumb: Drill intercept calculator
+nav: blog
+schema: article
+topic: drill
+order: 15
+card: Drill Intercept Calculator
+short: Paste from, to and grade. Get weighted averages, "including" intervals and true width.
+next: core-orientation-alpha-beta,downhole-survey-minimum-curvature,jorc-table-1
+published: 2026-12-26
+updated: 2026-12-26
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Drill results</p>
+    <h1>Drill intercept calculator: <em>weighted grade and true width</em></h1>
+    <p class="lead">A drill intercept is a stretch of hole above a cut-off grade, with an average weighted by sample length. Paste your samples to work it out, then see how much the rules you choose change the answer.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 26, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc" id="intercept-calc">
+      <h2>Intercept calculator</h2>
+      <div class="field" style="margin-bottom:1.1rem"><label for="ic-data">Samples <span>(one per line: from, to, grade)</span></label><textarea id="ic-data" spellcheck="false" style="min-height:13rem">41.0, 42.5, 0.08
+42.5, 44.0, 0.62
+44.0, 45.0, 1.85
+45.0, 46.0, 0.31
+46.0, 47.0, 14.20
+47.0, 48.5, 2.40
+48.5, 50.0, 0.22
+50.0, 51.5, 0.95
+51.5, 53.0, 0.12
+53.0, 54.5, 0.05</textarea></div>
+      <div class="form__two">
+        <div class="field"><label for="ic-cut">Cut-off</label><input id="ic-cut" type="text" inputmode="decimal" value="0.5"></div>
+        <div class="field"><label for="ic-waste">Longest waste <span>(m)</span></label><input id="ic-waste" type="text" inputmode="decimal" value="1"></div>
+        <div class="field"><label for="ic-min">Shortest result <span>(m)</span></label><input id="ic-min" type="text" inputmode="decimal" value="1"></div>
+        <div class="field"><label for="ic-high">"Including" above</label><input id="ic-high" type="text" inputmode="decimal" value="5"></div>
+        <div class="field"><label for="ic-cap">Top cut <span>(empty = none)</span></label><input id="ic-cap" type="text" inputmode="decimal" value=""></div>
+        <div class="field"><label for="ic-unit">Unit</label><input id="ic-unit" type="text" value="g/t Au"></div>
+      </div>
+      <p class="caption" style="margin:0 0 .8rem">For true width, fill in all four. Leave one empty to skip it.</p>
+      <div class="form__two">
+        <div class="field"><label for="ic-az">Hole azimuth</label><input id="ic-az" type="text" inputmode="text" value="90"></div>
+        <div class="field"><label for="ic-dip">Hole dip <span>(down is negative)</span></label><input id="ic-dip" type="text" inputmode="text" value="-55"></div>
+        <div class="field"><label for="ic-zdip">Zone dip</label><input id="ic-zdip" type="text" inputmode="text" value="70"></div>
+        <div class="field"><label for="ic-zdir">Zone dip direction</label><input id="ic-zdir" type="text" inputmode="text" value="270"></div>
+      </div>
+      <div class="calc__out" id="ic-out" aria-live="polite"></div>
+    </div>
+    <div class="prose">
+      <p class="caption">The samples shown are made up. It runs in your browser, and nothing you type is sent to us. It is an aid for checking, not a statement ready to publish.</p>
+
+      <h2>How to calculate a weighted average grade</h2>
+      <p>Multiply each grade by the length of its sample, add those up, and divide by the total length:</p>
+    </div>
+    <pre class="code"><code>average = sum(grade x length) / sum(length)</code></pre>
+    <div class="prose">
+      <p>Take the first two samples above the cut-off in the example: 1.5 m at 0.62 and 1.0 m at 1.85. The sum is 0.93 + 1.85 = 2.78. Divided by 2.5 m, that is <b>1.11 g/t</b>. A plain average of the two grades gives 1.24, which is wrong, because it counts the shorter sample as much as the longer one.</p>
+
+      <h2>The rules the calculator uses</h2>
+      <ol>
+        <li>Every result starts and ends in a sample at or above the cut-off. Low-grade ends are never added to make it longer.</li>
+        <li>Two good stretches are joined when the waste between them is no longer than your limit <b>and</b> the joined average still meets the cut-off.</li>
+        <li>Metres with no result count as waste with a grade of zero, and you are told how many there are.</li>
+        <li>The "including" lines are unbroken runs at or above the higher grade you set.</li>
+        <li>If one sample holds more than half of the metal, you get a warning.</li>
+      </ol>
+      <p>Other programs use other rules. Leapfrog, for example, has <a href="https://help.seequent.com/Geo/4.4/en-GB/Content/drillholes/economic-compositing.htm" rel="noopener">separate limits</a> for one run of waste and for all waste in the interval. So write your rules next to your results.</p>
+
+      <h2>Same samples, three headlines</h2>
+      <p>Change only the longest waste allowed, and the best line from this example hole becomes:</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Longest waste</th><th>Best result</th><th>Waste inside</th></tr></thead>
+        <tbody>
+          <tr><th>0 m</th><td>2.5 m at 7.12 g/t</td><td>0 m</td></tr>
+          <tr><th>1 m</th><td>6.0 m at 3.48 g/t</td><td>1.0 m</td></tr>
+          <tr><th>1.5 m</th><td>9.0 m at 2.52 g/t</td><td>2.5 m</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.6rem">
+      <p>All three are correct arithmetic. None of them means much without the cut-off, the waste rule and the fact that one metre at 14.2 g/t carries most of the metal. That is why the high-grade part has to be shown.</p>
+
+      <h2>Downhole length and true width</h2>
+      <p>A hole rarely crosses a zone at a right angle, so the length in the hole is longer than the zone is thick. For a flat, even zone, using the angle between the hole and the zone:</p>
+    </div>
+    <pre class="code"><code>true width = length x sin(angle to zone)</code></pre>
+    <div class="prose">
+      <p>In the example the hole goes east at -55 and the zone dips 70 degrees to the west. They meet at 55 degrees, and sin(55) = 0.82, so 6.0 m in the hole is about 4.9 m of true width. If the hole ran down the dip of the same zone, a thin vein could give a very long intercept.</p>
+      <p>Two cautions. Use the direction of the hole at that depth, from the <a href="/blog/downhole-survey-minimum-curvature/">downhole survey</a>, not at the collar. And you need to know how the zone lies. One hole cannot tell you, unless structures were measured on <a href="/blog/core-orientation-alpha-beta/">oriented core</a>. If you do not know, say so.</p>
+
+      <h2>What must be reported with an intercept?</h2>
+      <p>In Canada, section 3.3 of <a href="https://www.asc.ca/-/media/ASC-Documents-part-1/Regulatory-Instruments/2023/09/6100531--43-101-NI-Consolidation-Eff-June-9-2023.pdf" rel="noopener">NI 43-101</a> applies when a company gives sample results in writing for a property that is material to it. Among other things it asks for:</p>
+      <ul>
+        <li>the location, azimuth and dip of the holes, and the depths of the intervals;</li>
+        <li>the grades and widths, and the true widths as far as they are known;</li>
+        <li>any much higher grade part inside a lower grade interval;</li>
+        <li>anything about drilling, sampling or recovery that could affect how far the numbers can be trusted;</li>
+        <li>the kind of analysis, the sample size, and the laboratory.</li>
+      </ul>
+      <p>The JORC Code asks for similar things, and wants cut-offs and averaging rules stated. Our page on <a href="/blog/jorc-table-1/">JORC Table 1</a> has an example. This is information, not legal advice: a <a href="/blog/ni-43-101-qualified-person/">Qualified Person</a> has to approve what a company publishes.</p>
+
+      <h2>Mistakes to look for</h2>
+      <ul>
+        <li><b>Overlapping samples.</b> A re-assay stored as a second interval counts the same metres twice. The calculator stops when it sees one.</li>
+        <li><b>Missing samples skipped.</b> If a gap is ignored, the average rises. Zero is the careful choice until you know why the gap is there.</li>
+        <li><b>"Below detection" stored as a negative number.</b> A lab's -0.005 is a code, not a grade. Replace it before averaging, and write down with what.</li>
+        <li><b>Mixed methods.</b> Fire assay and a partial leach do not measure the same gold. Choose one per sample by a written rule.</li>
+        <li><b>Core loss.</b> A rich metre with 40% recovery is not a solid metre. Report the recovery beside it.</li>
+      </ul>
+      <p>A <a href="/blog/drill-hole-database-audit/">database audit</a> looks for all of these in every hole.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>What cut-off should I use? {{icon:plus}}</summary><div class="faq__a"><p>There is no fixed number. It depends on the metal, the deposit type and how it might be mined. Use the same one for all holes in a program, state it, and do not change it for a single good hole.</p></div></details>
+<details class="faq"><summary>What is internal dilution? {{icon:plus}}</summary><div class="faq__a"><p>Material below the cut-off that stays inside an interval because good samples lie on both sides. It lowers the average and adds length. State the longest stretch you allow.</p></div></details>
+<details class="faq"><summary>What is a top cut? {{icon:plus}}</summary><div class="faq__a"><p>A ceiling for very high grades, so that one sample does not lift a whole interval. A sample of 40 g/t with a top cut of 10 counts as 10. If you use one, give the result with and without it. The level should come from a study of the data, not from a guess.</p></div></details>
+<details class="faq"><summary>Can I use it for copper, or for several metals? {{icon:plus}}</summary><div class="faq__a"><p>Yes for any one metal: change the unit and the cut-off. It does not calculate metal equivalents. Those need prices and recoveries, and the assumptions must be stated.</p></div></details>
+<details class="faq"><summary>Does it handle core of different sizes or densities? {{icon:plus}}</summary><div class="faq__a"><p>No. It weights by length only, as is usual for exploration results. Where density changes a lot, as in massive sulphides, weighting by length times density is more correct.</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Hundreds of holes to report?</h2>
+      <p>We check the assays against the certificates first, then calculate every intercept with one written set of rules.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/database-qaqc-management/">See database management {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/core-orientation-alpha-beta/">Next: alpha and beta angles</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/geo-tools.js}}" defer></script>

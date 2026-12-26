@@ -60,7 +60,87 @@
     return { stations: out };
   }
 
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { rqd: rqd, desurvey: desurvey, parseSurvey: parseSurvey }; return; }
+  // ---------- directions (east, north, up) ----------
+  function axis(az, dip) { var t = az * RAD, d = dip * RAD; return [Math.cos(d) * Math.sin(t), Math.cos(d) * Math.cos(t), Math.sin(d)]; }
+  function pole(dip, dir) { var d = dip * RAD, t = dir * RAD; return [Math.sin(d) * Math.sin(t), Math.sin(d) * Math.cos(t), Math.cos(d)]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+
+  // ---------- oriented core ----------
+  // dip negative down. alpha: angle to the core axis. beta: clockwise looking down the hole, from the
+  // reference line to the end of the ellipse furthest down the hole (end = 'down') or nearest the collar ('up').
+  function orient(az, dip, alpha, beta, line, end) {
+    var t = az * RAD, p = -dip * RAD, a = alpha * RAD;
+    var b = (beta + (line === 'top' ? 180 : 0) + (end === 'up' ? 180 : 0)) * RAD;
+    var ax = axis(az, dip);
+    var low = [-Math.sin(p) * Math.sin(t), -Math.sin(p) * Math.cos(t), -Math.cos(p)], left = [-Math.cos(t), Math.sin(t), 0];
+    var n = ax.map(function (v, i) { return Math.sin(a) * v - Math.cos(a) * (Math.cos(b) * low[i] + Math.sin(b) * left[i]); });
+    if (n[2] < 0) n = n.map(function (v) { return -v; });
+    var d = Math.acos(Math.min(1, n[2])) / RAD, dir = (Math.atan2(n[0], n[1]) / RAD + 360) % 360;
+    return { dip: d, dir: dir, strike: (dir + 270) % 360 };
+  }
+
+  // ---------- drill intercepts ----------
+  function parseSamples(text) {
+    var out = [], bad = null, gaps = 0;
+    text.split(/\r?\n/).forEach(function (line, k) {
+      if (!line.trim() || bad) return;
+      var v = line.trim().split(/[\s,;]+/).map(Number);
+      if (v.length < 3 || v.slice(0, 3).some(isNaN)) { if (k === 0) return; bad = 'Line ' + (k + 1) + ' is not three numbers.'; return; }
+      if (!(v[1] > v[0])) { bad = 'Line ' + (k + 1) + ': "to" must be deeper than "from".'; return; }
+      if (v[2] < 0) { bad = 'Line ' + (k + 1) + ': the grade is negative. Decide what a result below detection is worth, then type that number.'; return; }
+      out.push({ from: v[0], to: v[1], g: v[2] });
+    });
+    if (bad) return { error: bad };
+    if (!out.length) return { error: 'Type at least one line: from, to, grade.' };
+    out.sort(function (a, b) { return a.from - b.from; });
+    var full = [out[0]];
+    for (var i = 1; i < out.length; i++) {
+      var last = full[full.length - 1];
+      if (out[i].from < last.to - 1e-6) return { error: 'Samples overlap at ' + out[i].from + ' m. Fix that first, or the same metres count twice.' };
+      if (out[i].from > last.to + 1e-6) { full.push({ from: last.to, to: out[i].from, g: 0, gap: true }); gaps += out[i].from - last.to; }
+      full.push(out[i]);
+    }
+    return { samples: full, gaps: gaps };
+  }
+  function average(list, cap) {
+    var m = 0, len = 0;
+    list.forEach(function (s) { var l = s.to - s.from; len += l; m += l * (cap > 0 ? Math.min(s.g, cap) : s.g); });
+    return { len: len, metal: m, g: m / len };
+  }
+  // A result starts and ends in a sample at or above the cut-off. Two such stretches are joined when the waste
+  // between them is no longer than maxWaste and the joined average (after any top cut) still meets the cut-off.
+  function intercepts(samples, o) {
+    var runs = [], i, cut = o.cut;
+    for (i = 0; i < samples.length; i++) {
+      if (samples[i].gap || samples[i].g < cut) continue;
+      var r = runs[runs.length - 1];
+      if (r && r.b === i - 1) r.b = i; else runs.push({ a: i, b: i });
+    }
+    for (i = 0; i < runs.length - 1;) {
+      var waste = average(samples.slice(runs[i].b + 1, runs[i + 1].a)).len;
+      var both = average(samples.slice(runs[i].a, runs[i + 1].b + 1), o.cap);
+      if (waste <= o.maxWaste + 1e-9 && both.g >= cut) { runs[i].b = runs[i + 1].b; runs.splice(i + 1, 1); if (i > 0) i--; } else i++;
+    }
+    return runs.map(function (r) {
+      var list = samples.slice(r.a, r.b + 1), raw = average(list), capped = average(list, o.cap), inc = [], top = 0;
+      list.forEach(function (s, k) {
+        top = Math.max(top, (s.to - s.from) * s.g);
+        if (!(o.high > 0) || s.gap || s.g < o.high) return;
+        var q = inc[inc.length - 1];
+        if (q && q.k === k - 1) { q.list.push(s); q.k = k; } else inc.push({ k: k, list: [s] });
+      });
+      return {
+        from: list[0].from, to: list[list.length - 1].to, len: raw.len, g: raw.g, capped: capped.g,
+        waste: average(list.filter(function (s) { return s.gap || s.g < cut; }).concat([{ from: 0, to: 0, g: 0 }])).len,
+        share: raw.metal ? top / raw.metal : 0, single: list.length === 1,
+        including: inc.filter(function (q) { return q.list.length < list.length; }).map(function (q) { var v = average(q.list); return { from: q.list[0].from, len: v.len, g: v.g }; })
+      };
+    }).filter(function (r) { return r.len >= (o.minLen || 0) - 1e-9; });
+  }
+  // Share of the downhole length that is true width: the sine of the angle between hole and zone.
+  function trueFactor(az, dip, zoneDip, zoneDir) { return Math.abs(dot(axis(az, dip), pole(zoneDip, zoneDir))); }
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { rqd: rqd, desurvey: desurvey, parseSurvey: parseSurvey, orient: orient, axis: axis, pole: pole, parseSamples: parseSamples, intercepts: intercepts, trueFactor: trueFactor }; return; }
 
   // ---------- page wiring ----------
   function num(id) { return parseFloat(String(document.getElementById(id).value).replace(',', '.')); }
@@ -116,5 +196,50 @@
         '</svg><figcaption>Section along the first azimuth. Gold: the surveyed path. Dashed: a straight hole from the collar.</figcaption></figure>';
     };
     sv.addEventListener('input', svRun); svRun();
+  }
+
+  var ic = document.getElementById('intercept-calc');
+  if (ic) {
+    var icRun = function () {
+      var box = document.getElementById('ic-out'), p = parseSamples(document.getElementById('ic-data').value);
+      if (p.error) { box.innerHTML = '<p class="calc__msg">' + esc(p.error) + '</p>'; return; }
+      var o = { cut: num('ic-cut'), maxWaste: num('ic-waste') || 0, minLen: num('ic-min') || 0, cap: num('ic-cap') || 0, high: num('ic-high') || 0 };
+      if (!(o.cut > 0)) { box.innerHTML = '<p class="calc__msg">Type a cut-off grade above zero.</p>'; return; }
+      var unit = document.getElementById('ic-unit').value;
+      var ang = ['ic-az', 'ic-dip', 'ic-zdip', 'ic-zdir'].map(num), known = ang.every(function (v) { return !isNaN(v); });
+      var f = known ? trueFactor(ang[0], ang[1], ang[2], ang[3]) : 0, res = intercepts(p.samples, o), d = function (v) { return +v.toFixed(2); };
+      if (!res.length) { box.innerHTML = '<p>Nothing in this list meets the rules.</p>'; return; }
+      box.innerHTML = res.map(function (r) {
+        var h = '<div class="calc__res"><p class="calc__line"><b>' + d(r.len) + ' m at ' + r.g.toFixed(2) + ' ' + esc(unit) + '</b> from ' + d(r.from) + ' m' +
+          r.including.map(function (q) { return ', including ' + d(q.len) + ' m at ' + q.g.toFixed(2) + ' ' + esc(unit) + ' from ' + d(q.from) + ' m'; }).join('') + '</p><p>';
+        if (o.cap > 0 && r.capped < r.g - 0.005) h += 'With the top cut: ' + r.capped.toFixed(2) + ' ' + esc(unit) + '. ';
+        h += (known ? 'True width about ' + d(r.len * f) + ' m (' + (f * 100).toFixed(0) + '% of the downhole length). ' : 'Downhole length, true width not worked out. ');
+        h += 'Waste inside: ' + d(r.waste) + ' m.</p>';
+        if (!r.single && r.share > 0.5) h += '<p class="calc__msg">One sample holds ' + (r.share * 100).toFixed(0) + '% of the metal. Say so, or show it on its own line.</p>';
+        return h + '</div>';
+      }).join('') + (p.gaps > 0 ? '<p class="calc__msg">' + d(p.gaps) + ' m between samples has no result. It is counted as waste with a grade of zero.</p>' : '');
+    };
+    ic.addEventListener('input', icRun); icRun();
+  }
+
+  var ab = document.getElementById('ab-calc');
+  if (ab) {
+    var abRun = function () {
+      var box = document.getElementById('ab-out'), az = num('ab-az'), dip = num('ab-dip'), bad = '', rows = '';
+      var line = document.getElementById('ab-line').value, end = document.getElementById('ab-end').value;
+      if (isNaN(az) || isNaN(dip) || dip > 90 || dip < -90) bad = 'Type the azimuth and dip of the hole. Dip lies between -90 and 90.';
+      document.getElementById('ab-data').value.split(/\r?\n/).forEach(function (l, k) {
+        if (!l.trim() || bad) return;
+        var v = l.trim().split(/[\s,;]+/).map(Number);
+        if (v.length < 3 || v.slice(0, 3).some(isNaN)) { if (k > 0) bad = 'Line ' + (k + 1) + ' is not three numbers.'; return; }
+        if (v[1] < 0 || v[1] > 90) { bad = 'Line ' + (k + 1) + ': alpha lies between 0 and 90.'; return; }
+        if (v[2] < 0 || v[2] > 360) { bad = 'Line ' + (k + 1) + ': beta lies between 0 and 360.'; return; }
+        var r = orient(az, dip, v[1], v[2], line, end), flat = r.dip < 0.5, deg = function (x) { return ('00' + Math.round(x) % 360).slice(-3); };
+        rows += '<tr><td class="num">' + v[0] + '</td><td class="num">' + v[1] + '</td><td class="num">' + v[2] + '</td><td class="num"><b>' + Math.round(r.dip) + '</b></td><td class="num"><b>' + (flat ? 'flat' : deg(r.dir)) + '</b></td><td class="num">' + (flat ? 'flat' : deg(r.strike)) + '</td></tr>';
+      });
+      box.innerHTML = bad ? '<p class="calc__msg">' + esc(bad) + '</p>' : !rows ? '<p>Type at least one line: depth, alpha, beta.</p>' :
+        '<div class="table-wrap"><table class="table table--fit table--article calc__table"><thead><tr><th>Depth</th><th>Alpha</th><th>Beta</th><th>Dip</th><th>Dip dir.</th><th>Strike</th></tr></thead><tbody>' + rows + '</tbody></table></div><p>Strike follows the right-hand rule: the dip is to the right of the strike.</p>';
+    };
+    ab.addEventListener('input', abRun); ab.addEventListener('change', abRun); abRun();
   }
 })(this);
