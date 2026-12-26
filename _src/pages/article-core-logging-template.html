@@ -1,0 +1,120 @@
+---
+url: /blog/core-logging-template/
+title: Core Logging Template: Free Excel Download | GeoMind AI
+description: A free drill core logging template for Excel: collar, survey, recovery and RQD, lithology, alteration, structure and samples, with built-in checks. No sign-up.
+crumb: Core logging template
+nav: blog
+schema: article
+topic: drill
+order: 35
+short: A free Excel workbook with codes and built-in checks. No sign-up.
+next: rqd-calculation,downhole-survey-minimum-curvature,drill-hole-database-audit
+published: 2026-12-26
+updated: 2026-12-26
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Core logging</p>
+    <h1>Core logging template <em>for Excel, free</em></h1>
+    <p class="lead">A drill core logging template with a sheet for each kind of data, drop-down codes, and checks that catch gaps, overlaps and repeated sample numbers while you type. No sign-up, no email address.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 26, 2026</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/assets/downloads/core-logging-template.xlsx" download>Download the template (.xlsx) {{icon:arrow}}</a>
+      <a class="btn btn--ghost" href="#inside">What is inside</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="inside">
+  <div class="wrap">
+    <div class="prose">
+      <h2>What is inside</h2>
+      <p>One workbook, eleven sheets. Each row starts with the hole ID, so the sheets can be joined in a database later. Metres for depths, centimetres for core pieces, negative dips for holes that go down.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Sheet</th><th>What you record</th><th>What it works out or checks</th></tr></thead>
+        <tbody>
+          <tr><th>Collar</th><td>Position, datum and zone, how the position was measured, planned direction, end of hole, core size</td><td></td></tr>
+          <tr><th>Survey</th><td>Depth, azimuth as read, which north, correction, dip, tool</td><td>Grid azimuth</td></tr>
+          <tr><th>Runs</th><td>Core recovered, sound pieces of 10 cm or longer, natural fractures, weathering</td><td>Recovery, RQD and its class, fractures per metre, gaps, overlaps, more core than run</td></tr>
+          <tr><th>Lithology</th><td>Main and second rock, colour, grain size, texture, contact angle, description</td><td>Gaps and overlaps</td></tr>
+          <tr><th>Alteration</th><td>Type, intensity from 0 to 3, style</td><td>Depth order</td></tr>
+          <tr><th>Mineralization</th><td>Mineral, visual percent, style</td><td>Depth order</td></tr>
+          <tr><th>Structure</th><td>Type, depth, alpha and beta angles, width, infill</td><td></td></tr>
+          <tr><th>Samples</th><td>Interval, number, type (core, duplicate, standard, blank), batch</td><td>Overlaps and repeated numbers</td></tr>
+          <tr><th>Photos</th><td>Interval, boxes, wet or dry, file name</td><td></td></tr>
+          <tr><th>Codes</th><td>Your project's legend. The drop-down lists read from here</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p class="caption">The eleventh sheet, "Read me", holds the instructions. The green rows are a made-up example. The checks cover the first 300 rows of each sheet.</p>
+
+      <h2>What should a core log record?</h2>
+      <p>The <a href="https://mrmr.cim.org/media/1163/cim-mineral-exploration-best-practice-guidelines-2018.pdf" rel="noopener">CIM exploration guidelines (2018)</a>, sections 2.6.3 to 2.6.6, are a good checklist. In short, they ask for:</p>
+      <ul>
+        <li>Rock types, and the type and strength of alteration, mineralization and structure</li>
+        <li>Geotechnical information, and core recovery on every log</li>
+        <li>Angles of structures measured against the core axis, with oriented core where structure controls the deposit</li>
+        <li>Photographs before the core is split</li>
+        <li>The place and length of every sample</li>
+        <li>One standard legend, used by everyone</li>
+      </ul>
+
+      <h2>The order that saves you from logging twice</h2>
+      <ol>
+        <li><b>Check the depths.</b> Read the driller's blocks, fit the core together, and mark every metre. Everything after this depends on it.</li>
+        <li><b>Take the photos and the geotechnical log</b> (recovery, <a href="/blog/rqd-calculation/">RQD</a>, fractures) while the core is whole. Cutting destroys this information.</li>
+        <li><b>Log the geology.</b> Start with the big contacts, then fill in alteration, minerals and structure.</li>
+        <li><b>Mark the samples.</b> Stop samples at rock contacts, and place the standards, blanks and duplicates now, not at the lab.</li>
+        <li><b>Run the checks the same day</b>, while the core is still on the table.</li>
+      </ol>
+
+      <h2>Set up the codes first</h2>
+      <p>Most of the trouble in old logs comes from codes. "BAS", "BSLT" and "Basalt" may be the same rock, or not, and ten years later nobody knows. Before the first hole:</p>
+      <ul>
+        <li>Agree on a short list. Fifteen codes that everyone uses the same way beat sixty that nobody remembers.</li>
+        <li>Write what each code means, and keep a labelled piece of core for it.</li>
+        <li>Give "no recovery" its own code, so an empty row never has to be guessed at.</li>
+        <li>If a code changes, keep the old one in the list, with a note.</li>
+      </ul>
+
+      <h2>When a spreadsheet is no longer enough</h2>
+      <p>A spreadsheet is fine for a first, small program. CIM's guidelines (section 2.6.6) accept it for early-stage properties, and prefer a relational database from the discovery stage on, because spreadsheets are harder to protect and errors slip in more easily. Good moments to move:</p>
+      <ul>
+        <li>Two people need to log at the same time</li>
+        <li>Lab results arrive and are pasted in by hand</li>
+        <li>Someone asks who changed a value, and nobody can say</li>
+        <li>The numbers are about to be used in a public report</li>
+      </ul>
+      <p>Because each sheet here is already one clean table, the move is simple.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem; margin-top:1.4rem">
+      <details class="faq"><summary>May I change the template and use it at work? {{icon:plus}}</summary><div class="faq__a"><p>Yes. Use it, change it, and pass it on. A link back to this page is welcome but not required.</p></div></details>
+      <details class="faq"><summary>Does it work in Google Sheets or LibreOffice? {{icon:plus}}</summary><div class="faq__a"><p>We tested it in Excel. The formulas are simple ones that other spreadsheet programs also have, but we have not tested those, so try the example rows first.</p></div></details>
+      <details class="faq"><summary>Can I use it for reverse circulation (RC) holes? {{icon:plus}}</summary><div class="faq__a"><p>Partly. Use Collar, Survey, Lithology, Alteration, Mineralization and Samples. Leave out Runs and Structure, because chips have no RQD and no angles. Add a column for sample weight and one for wet or dry samples.</p></div></details>
+      <details class="faq"><summary>Why is there no column for assay results? {{icon:plus}}</summary><div class="faq__a"><p>On purpose. Results should come from the lab's file into a separate table and be joined by sample number. Typing or pasting them into the log is how grades end up on the wrong sample.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Outgrown the spreadsheet?</h2>
+      <p>We build logging tools and drill databases around the way your team already works, and you own the result.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/custom-software/">See custom tools {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/services/database-qaqc-management/">Or have us run the database</a>
+      </div>
+    </div>
+  </div>
+</section>

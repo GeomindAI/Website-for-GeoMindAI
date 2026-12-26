@@ -1,0 +1,137 @@
+---
+url: /blog/rqd-calculation/
+title: RQD Calculation: Formula, Example, Calculator | GeoMind AI
+description: How to calculate RQD from drill core: the formula, a worked example, a free calculator, the quality classes, and which core pieces count according to Deere.
+crumb: RQD calculation
+nav: blog
+schema: article
+topic: drill
+order: 40
+short: The formula, a worked example, and a calculator that runs in your browser.
+next: core-logging-template,downhole-survey-minimum-curvature,drill-hole-database-audit
+published: 2026-12-26
+updated: 2026-12-26
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Core logging</p>
+    <h1>RQD calculation: <em>formula, example and calculator</em></h1>
+    <p class="lead">RQD (Rock Quality Designation) is the length of sound core in pieces of 10 cm or longer, divided by the length of the core run, as a percentage. Type your pieces below and it does the sum.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 26, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc" id="rqd-calc">
+      <h2>RQD calculator</h2>
+      <div class="form__two">
+        <div class="field"><label for="rqd-from">Run from <span>(m)</span></label><input id="rqd-from" type="text" inputmode="decimal" value="30"></div>
+        <div class="field"><label for="rqd-to">Run to <span>(m)</span></label><input id="rqd-to" type="text" inputmode="decimal" value="33"></div>
+      </div>
+      <div class="field"><label for="rqd-pieces">Length of each sound piece <span>(cm, along the centre of the core, with a space between)</span></label><textarea id="rqd-pieces" spellcheck="false">42 35 10 9.9 61 55 7 3</textarea></div>
+      <div class="calc__out" id="rqd-out" aria-live="polite"></div>
+    </div>
+    <div class="prose">
+      <p class="caption">It runs in your browser. Nothing you type is sent to us.</p>
+
+      <h2>The RQD formula</h2>
+      <p><b>RQD (%) = sum of the sound pieces 10 cm or longer &divide; length of the core run &times; 100</b></p>
+      <p>Don Deere developed the index in 1964. The rules on this page come from the review he wrote with Don W. Deere for the US Army Corps of Engineers, <a href="https://www.nrc.gov/docs/ml0037/ML003749192.pdf" rel="noopener">RQD After Twenty Years (1989)</a>. Page numbers below are the ones printed in that report.</p>
+
+      <h2>A worked example</h2>
+      <p>A run goes from 30 to 33 m, so it is 300 cm long. The sound pieces measure 42, 35, 10, 9.9, 61, 55, 7 and 3 cm.</p>
+      <ul>
+        <li>Counted: 42 + 35 + 10 + 61 + 55 = 203 cm</li>
+        <li>Left out, because they are shorter than 10 cm: 9.9, 7 and 3 cm</li>
+        <li>RQD = 203 &divide; 300 &times; 100 = <b>68%</b>, which is "fair"</li>
+      </ul>
+      <p>Divide by the length of the <b>run</b>, not by the core you recovered. Lost core must count against the rock. Dividing by recovered core is an easy mistake, and it makes broken ground look better than it is.</p>
+
+      <h2>RQD classes</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>RQD</th><th>Rock quality</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0 to 25%</td><td>Very poor</td></tr>
+          <tr><td class="num">25 to 50%</td><td>Poor</td></tr>
+          <tr><td class="num">50 to 75%</td><td>Fair</td></tr>
+          <tr><td class="num">75 to 90%</td><td>Good</td></tr>
+          <tr><td class="num">90 to 100%</td><td>Excellent</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p class="caption">Classes from the 1989 report, page 12. The limits touch, so a value of exactly 75% needs a house rule. Our calculator puts it in the better class.</p>
+
+      <h2>Which pieces of core count?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>What you see</th><th>What to do</th><th>Page</th></tr></thead>
+        <tbody>
+          <tr><td>A piece with slanted ends</td><td>Measure along the centreline of the core. Not from tip to tip, and not only the full round part</td><td class="num">13 to 15</td></tr>
+          <tr><td>A break made by the drilling, often rough and fresh</td><td>Fit the two parts together and count them as one piece</td><td class="num">15</td></tr>
+          <tr><td>A break you are not sure about</td><td>Treat it as natural. That is the careful choice for most uses, but not when judging how easily rock can be ripped or dredged</td><td class="num">15</td></tr>
+          <tr><td>Fresh or slightly weathered rock</td><td>Count it</td><td class="num">19</td></tr>
+          <tr><td>Moderately weathered rock you cannot break by hand</td><td>Count it, and mark the result with a star: RQD*</td><td class="num">19, 61</td></tr>
+          <tr><td>Highly or completely weathered rock</td><td>Do not count it, however long the piece is</td><td class="num">19</td></tr>
+          <tr><td>Lost core</td><td>It adds nothing to the sum, but it stays in the length of the run</td><td class="num">7, 12</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <h2>Why run length changes the answer</h2>
+      <p>The report gives a clear example (page 19). Take 30 cm of badly broken rock inside solid rock. In a 3 m run the RQD is 90%. In a 1.5 m run it is 80%. In a 0.5 m run it is 40%. Same rock, three answers.</p>
+      <p>So always store the from and to depths with the RQD, and never average RQD values from runs of different length without weighting them by length. The authors prefer runs of 1.5 m or less, and suggest separate, shorter intervals where good and bad rock meet.</p>
+
+      <h2>Core size and timing</h2>
+      <ul>
+        <li><b>Core size:</b> NQ and larger is accepted. The smaller BQ is discouraged, because it breaks more easily. If you use it, write the core size in the log (page 13).</li>
+        <li><b>The 10 cm limit stays the same</b> for every core size (pages 13 and 61).</li>
+        <li><b>Log at the rig.</b> Shale and claystone can fall apart in hours or days, so core that began at 100% may end at zero (page 15).</li>
+      </ul>
+
+      <h2>What RQD does not tell you</h2>
+      <p>A core with pieces of 11 cm and a core with pieces of 2 m can both score 100%. RQD says nothing about how rough, open or clay-filled the fractures are, and it changes with the angle between the hole and the fractures. The authors say it cannot stand alone (page 59). Log the number of natural fractures and their condition as well. Rock mass systems such as RMR and Q use RQD as one input among several.</p>
+
+      <h2>Recording it so it can be checked</h2>
+      <p>Keep the sum of the counted pieces, not only the percentage. With the depths and the sum, anyone can repeat the calculation later. Three checks catch most errors:</p>
+      <ul>
+        <li>RQD is never higher than core recovery for the same run.</li>
+        <li>No value is above 100%.</li>
+        <li>Runs follow each other with no gap and no overlap.</li>
+      </ul>
+      <p>Our free <a href="/blog/core-logging-template/">core logging template</a> makes these checks for you, and a <a href="/blog/drill-hole-database-audit/">database audit</a> makes them for every hole at once.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem; margin-top:1.4rem">
+      <details class="faq"><summary>Does a piece of exactly 10 cm count? {{icon:plus}}</summary><div class="faq__a"><p>The 1989 report describes the original rule as pieces of 100 mm "or longer", and in other places writes "over" 100 mm. We count exactly 10 cm. Pick one rule, write it in your logging procedure, and keep to it.</p></div></details>
+      <details class="faq"><summary>How do I calculate RQD in Excel? {{icon:plus}}</summary><div class="faq__a"><p>With the start of the run in B2, the end in C2 (both in metres) and the counted pieces in E2 (in centimetres), the formula is =E2/(C2-B2). Centimetres divided by metres gives a percentage directly.</p></div></details>
+      <details class="faq"><summary>What is the difference between RQD and core recovery? {{icon:plus}}</summary><div class="faq__a"><p>Recovery counts all the core that came up. RQD counts only sound pieces of 10 cm or longer. A run can have 100% recovery and an RQD of zero if all of it is broken.</p></div></details>
+      <details class="faq"><summary>Is there an official standard? {{icon:plus}}</summary><div class="faq__a"><p>Yes: <a href="https://store.astm.org/d6032_d6032m-17.html" rel="noopener">ASTM D6032</a>. If your contract names a standard, follow that text rather than this page.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Thousands of runs to check?</h2>
+      <p>The Drill Database Health Check tests every row of your drill data, geotechnical tables included, for one fixed price agreed before we start.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/drill-database-health-check/">See the health check {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/core-logging-template/">Get the logging template</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/geo-tools.js}}" defer></script>

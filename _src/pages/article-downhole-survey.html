@@ -1,0 +1,139 @@
+---
+url: /blog/downhole-survey-minimum-curvature/
+title: Downhole Survey & Minimum Curvature Calculator | GeoMind AI
+description: Turn downhole survey readings into coordinates: a free minimum curvature calculator, the formula, a worked example, and the north and dip mistakes that move holes.
+crumb: Downhole survey and minimum curvature
+nav: blog
+schema: article
+topic: drill
+order: 30
+short: Paste your readings, get coordinates. With the formula and the four mistakes that move holes.
+next: rqd-calculation,drill-hole-database-audit,core-logging-template
+published: 2026-12-26
+updated: 2026-12-26
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Drill data</p>
+    <h1>Downhole survey: <em>where did the hole really go?</em></h1>
+    <p class="lead">A downhole survey measures the direction of a drill hole at several depths. The minimum curvature method joins those readings with smooth arcs and gives a coordinate for every depth. Paste your readings below to do it.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 26, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc" id="survey-calc">
+      <h2>Minimum curvature calculator</h2>
+      <div class="field" style="margin-bottom:1.1rem"><label for="sv-data">Survey readings <span>(one per line: depth, azimuth, dip. Dip is negative down)</span></label><textarea id="sv-data" spellcheck="false">0, 90, -60
+100, 92, -58
+200, 95, -55
+300, 99, -51</textarea></div>
+      <div class="form__two">
+        <div class="field"><label for="sv-e">Collar east <span>(m)</span></label><input id="sv-e" type="text" inputmode="decimal" value="0"></div>
+        <div class="field"><label for="sv-n">Collar north <span>(m)</span></label><input id="sv-n" type="text" inputmode="decimal" value="0"></div>
+        <div class="field"><label for="sv-z">Collar elevation <span>(m)</span></label><input id="sv-z" type="text" inputmode="decimal" value="0"></div>
+        <div class="field"><label for="sv-corr">Add to azimuth <span>(deg)</span></label><input id="sv-corr" type="text" inputmode="text" value="0"></div>
+        <div class="field"><label for="sv-flag">Mark bends over <span>(deg / 30 m)</span></label><input id="sv-flag" type="text" inputmode="decimal" value="3"></div>
+      </div>
+      <div class="calc__out" id="sv-out" aria-live="polite"></div>
+    </div>
+    <div class="prose">
+      <p class="caption">It runs in your browser. Nothing you type is sent to us. If the first reading is not at depth 0, its direction is also used for the collar.</p>
+
+      <h2>The minimum curvature formula</h2>
+      <p>Take two readings, 1 and 2, a distance &Delta;MD apart along the hole. <b>I</b> is the inclination, measured from vertical: a hole with a dip of -60 has I = 30. <b>A</b> is the azimuth.</p>
+    </div>
+    <pre class="code"><code>cos(B)  = cos(I2 - I1) - sin(I1) * sin(I2) * (1 - cos(A2 - A1))
+RF      = (2 / B) * tan(B / 2)          B in radians; RF = 1 when B is 0
+
+North  += dMD / 2 * (sin(I1)*cos(A1) + sin(I2)*cos(A2)) * RF
+East   += dMD / 2 * (sin(I1)*sin(A1) + sin(I2)*sin(A2)) * RF
+Down   += dMD / 2 * (cos(I1) + cos(I2)) * RF</code></pre>
+    <div class="prose">
+      <p>B is the bend between the two readings, also called the dogleg. RF, the ratio factor, stretches two straight pieces into one smooth arc. The equations are set out in the methods section of <a href="https://arxiv.org/abs/2510.07564" rel="noopener">this open paper</a> (equations 9 to 13), which follows Sawaryn and Thorogood (2005), the usual reference.</p>
+
+      <h2>A worked example</h2>
+      <p>These are made-up readings from a 300 m hole, collared at azimuth 90 and dip -60. The hole slowly turns right and flattens. Here is where each way of calculating puts the end of it:</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Method</th><th>East (m)</th><th>North (m)</th><th>Down (m)</th></tr></thead>
+        <tbody>
+          <tr><th>Straight line, no survey</th><td class="num">150.00</td><td class="num">0.00</td><td class="num">259.81</td></tr>
+          <tr><th>Each reading held until the next</th><td class="num">160.10</td><td class="num">-6.85</td><td class="num">253.32</td></tr>
+          <tr><th>Average angle</th><td class="num">166.32</td><td class="num">-11.60</td><td class="num">248.97</td></tr>
+          <tr><th>Minimum curvature</th><td class="num">166.23</td><td class="num">-11.78</td><td class="num">248.96</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.6rem">
+      <ul>
+        <li>Without the survey, the end of the hole is <b>22.8 m</b> away from where minimum curvature puts it.</li>
+        <li>Holding each reading until the next one is still about 9 m off.</li>
+        <li>Average angle and minimum curvature agree within 0.2 m here. Steep holes with fast-turning azimuths pull them further apart.</li>
+      </ul>
+      <p>The lesson: having a survey matters most. Then using the same method everywhere. If your database uses one method and your modelling software another, the same sample gets two positions.</p>
+
+      <h2>The four mistakes that move holes</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Mistake</th><th>What happens</th><th>How to catch it</th></tr></thead>
+        <tbody>
+          <tr><th>Wrong north</th><td>The tool reads magnetic north, the map uses grid north. In the example hole, 10 degrees of error moves the end by about 29 m</td><td>Store the raw azimuth, which north it uses, and the correction, in three separate columns</td></tr>
+          <tr><th>Correction applied twice</th><td>Same size of error, other direction</td><td>Compare the first readings with the azimuth the rig was set up on</td></tr>
+          <tr><th>Dip sign</th><td>A positive dip sends the hole into the sky</td><td>List every hole whose elevation goes up with depth, then ask if it was drilled from underground</td></tr>
+          <tr><th>One bad reading</th><td>A magnetic rock or steel rods disturb a magnetic tool and the hole seems to kink</td><td>Mark bends sharper than the rods could follow, and look at the readings around them</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <h2>Magnetic, true and grid north</h2>
+      <p>The angle between magnetic north and true north is the <b>magnetic declination</b>. The small angle between true north and the vertical lines of your map grid is the <b>convergence</b>. With declination positive to the east, and convergence positive when grid north lies east of true north:</p>
+      <p><b>grid azimuth = magnetic azimuth + declination - convergence</b></p>
+      <p>Use the declination for the place and the date of the survey. It changes with time: <a href="https://www.geomag.nrcan.gc.ca/mag_fld/magdec-en.php" rel="noopener">Natural Resources Canada</a> gives Yellowknife as an example of more than one degree every three years, while Ottawa hardly moves. It also warns that updating the value printed on an old map is likely to give an error. That matters for old holes: they need the declination of the year they were surveyed, not today's.</p>
+      <p>Tools based on a gyroscope do not use the magnetic field. Some need a starting direction and some find north themselves, so note which kind was used.</p>
+
+      <h2>How often should you take a reading?</h2>
+      <p>There is no single number. The <a href="https://mrmr.cim.org/media/1163/cim-mineral-exploration-best-practice-guidelines-2018.pdf" rel="noopener">CIM exploration guidelines (2018)</a>, section 2.6.1, ask for deviation surveys at regular intervals, with a method that suits the hole size, angle and length, and how magnetic the rocks are. After a discovery, they suggest testing how much the spacing of readings changes the result. You can do that here: paste all the readings, note the end of the hole, then delete every second line and compare.</p>
+
+      <h2>What to keep in the database</h2>
+      <ul>
+        <li>The raw reading, never overwritten: depth, azimuth, dip, tool, date</li>
+        <li>Which north the raw azimuth uses, and the correction added</li>
+        <li>Quality values from the tool, such as magnetic field strength, if it gives them</li>
+        <li>A yes or no for "accepted", with a reason when it is no</li>
+      </ul>
+      <p>The survey sheet in our <a href="/blog/core-logging-template/">core logging template</a> has these columns. For old holes with no survey at all, see <a href="/blog/historic-drill-holes/">can you still use historic drill holes?</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem; margin-top:1.4rem">
+      <details class="faq"><summary>What does desurvey mean? {{icon:plus}}</summary><div class="faq__a"><p>It means turning depths and directions into coordinates. Mining software desurveys a hole so that each sample gets an east, north and elevation.</p></div></details>
+      <details class="faq"><summary>What is dogleg severity? {{icon:plus}}</summary><div class="faq__a"><p>The bend between two readings, scaled to a fixed length, usually degrees per 30 m. It lets you compare readings taken at different spacings. The calculator shows it in the last column.</p></div></details>
+      <details class="faq"><summary>Why is azimuth useless in a vertical hole? {{icon:plus}}</summary><div class="faq__a"><p>A hole that points straight down has no compass direction, so the azimuth can swing wildly from one reading to the next. Minimum curvature handles this correctly, because the swing carries almost no weight when the inclination is near zero.</p></div></details>
+      <details class="faq"><summary>Can I use this for a resource estimate? {{icon:plus}}</summary><div class="faq__a"><p>Use it to check your software and to understand a hole. The Qualified Person decides which method and which readings the estimate uses.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Not sure which north your holes use?</h2>
+      <p>The Drill Database Health Check goes through the surveys of every hole: missing readings, impossible bends, mixed norths and depths past the end of hole.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/drill-database-health-check/">See the health check {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/drill-hole-database-audit/">What an audit checks</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/geo-tools.js}}" defer></script>

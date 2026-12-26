@@ -229,6 +229,76 @@ def jsonld(page: dict, crumbs: list[tuple[str, str]], content_html: str) -> str:
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "</script>"
 
 
+# --------------------------------------------------------------------------- articles
+
+# Order of the sections on /blog/. An article names its section in the front matter: `topic: qaqc`.
+TOPICS = {
+    "drill": "Drill holes and core",
+    "qaqc": "Assays and QA/QC",
+    "ai": "AI in geology and exploration",
+    "maps": "Maps, GIS and code",
+    "software": "Databases and file formats",
+    "public": "Public data",
+    "rules": "Reporting rules",
+}
+
+
+def nice_date(iso: str) -> str:
+    d = datetime.date.fromisoformat(iso)
+    return f"{d:%b} {d.day}, {d.year}"
+
+
+def post_card(p: dict, tag: str = "h3") -> str:
+    name = html.escape(p.get("card") or p["title"].split("|")[0].strip())
+    return (f'<a class="post" href="{p["url"]}"><div><{tag}>{name}</{tag}><p>{html.escape(p["short"])}</p></div>'
+            f'<div class="post__meta"><span>{nice_date(p.get("updated", p["published"]))}</span></div></a>')
+
+
+def articles(pages: list[dict]) -> list[dict]:
+    found = [p for p in pages if p.get("schema") == "article"]
+    for p in found:
+        if p.get("topic") not in TOPICS or not p.get("short"):
+            raise SystemExit(f"{p['_source']}: an article needs 'topic' (one of {', '.join(TOPICS)}) and 'short'")
+    return found
+
+
+def post_list(pages: list[dict]) -> str:
+    """Every article, grouped by topic, for /blog/."""
+    arts, out = articles(pages), []
+    used = [k for k in TOPICS if any(p["topic"] == k for p in arts)]
+    out.append('<ul class="keyfacts topics">' + "".join(f'<li><a href="#{k}">{TOPICS[k]}</a></li>' for k in used) + "</ul>")
+    for k in used:
+        group = sorted((p for p in arts if p["topic"] == k), key=lambda p: int(p.get("order", 50)))
+        out.append(f'<h2 class="posts__head" id="{k}">{TOPICS[k]}</h2><div class="posts">' + "".join(post_card(p) for p in group) + "</div>")
+    return "".join(out)
+
+
+def read_next(page: dict, pages: list[dict]) -> str:
+    """Three more articles: the ones named in `next:`, then others on the same topic."""
+    arts = {p["url"]: p for p in articles(pages) if p["url"] != page["url"]}
+    picks = [f"/blog/{slug.strip()}/" for slug in page.get("next", "").split(",") if slug.strip()]
+    for url in picks:
+        if url not in arts:
+            raise SystemExit(f"{page['_source']}: 'next' names an article that does not exist: {url}")
+    picks += [u for u, p in arts.items() if p["topic"] == page["topic"] and u not in picks]
+    cards = "".join(post_card(arts[u]) for u in picks[:3])
+    return ('<section class="section section--tight"><div class="wrap"><h2 class="posts__head">Read next</h2>'
+            f'<div class="posts">{cards}</div></div></section>') if cards else ""
+
+
+def feed(pages: list[dict]) -> str:
+    arts = sorted(articles(pages), key=lambda p: (p["published"], p["url"]), reverse=True)
+    when = lambda iso: f"{datetime.date.fromisoformat(iso):%a, %d %b %Y} 12:00:00 GMT"
+    items = "".join(
+        f"  <item><title>{html.escape(p['title'].split('|')[0].strip())}</title><link>{SITE}{p['url']}</link>"
+        f"<guid>{SITE}{p['url']}</guid><pubDate>{when(p['published'])}</pubDate>"
+        f"<description>{html.escape(p['description'])}</description></item>\n" for p in arts)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>\n'
+            f"  <title>GeoMind AI Insights</title><link>{SITE}/blog/</link>"
+            "<description>Drill data, QA/QC, maps and AI for geologists.</description><language>en</language>\n"
+            f"{items}</channel></rss>\n")
+
+
 def out_path(url: str) -> pathlib.Path:
     if url.endswith(".html"):
         return ROOT / url.lstrip("/")
@@ -266,7 +336,15 @@ def build() -> list[dict]:
         ctx["robots"] = f'<meta name="robots" content="{page["robots"]}">' if page.get("robots") else ""
         ctx["body_class"] = page.get("body_class", "")
         ctx["breadcrumb"] = breadcrumb_html(crumbs)
+        is_article = page.get("schema") == "article"
+        ctx["og_type"] = "article" if is_article else "website"
+        ctx["article_meta"] = (f'<meta property="article:published_time" content="{page["published"]}">\n'
+                               f'<meta property="article:modified_time" content="{page.get("updated", page["published"])}">\n') if is_article else ""
+        if page["url"] == "/blog/":
+            ctx["post_list"] = post_list(pages)
         content = render(page["_content"], ctx)
+        if is_article:
+            content += read_next(page, pages)
         ctx["content"] = content
         ctx["head"] = render(page["_head"], ctx)
         ctx["scripts"] = render(page["_scripts"], ctx)
@@ -291,6 +369,7 @@ def build() -> list[dict]:
         lines.append(f"  <url><loc>{SITE}{p['url']}</loc><lastmod>{last_changed(p["_source"])}</lastmod><priority>{prio}</priority></url>")
     lines.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    (ROOT / "feed.xml").write_text(feed(pages), encoding="utf-8", newline="\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8", newline="\n")
     return pages
 
