@@ -349,6 +349,16 @@ a.card:hover .link-arrow .icon { transform: translateX(3px); }
 .creds b { display: block; color: var(--text); font-weight: 600; font-size: 0.98rem; }
 .creds span { display: block; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
 
+/* ---------- articles ---------- */
+.prose + .table-wrap { margin-top: 1.3rem; }
+.prose ol { padding-left: 1.3rem; display: grid; gap: 0.7rem; margin-bottom: 1.1em; }
+@media (max-width: 640px) {
+  .table--article { font-size: 0.84rem; }
+  .table--article th, .table--article td { padding: 0.7rem 0.6rem; overflow-wrap: break-word; }
+  .table--article.table--wide { min-width: 34rem; }
+  .table--article thead th { font-size: 0.64rem; letter-spacing: 0.04em; }
+}
+
 /* ---------- prose blocks ---------- */
 .prose { max-width: 44rem; }
 .prose h2 { margin: 2.6rem 0 1rem; font-size: clamp(1.7rem, 3vw, 2.2rem); }

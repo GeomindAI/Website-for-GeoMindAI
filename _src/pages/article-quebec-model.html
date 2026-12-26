@@ -1,0 +1,69 @@
+---
+url: /blog/quebec-prospectivity-model/
+title: How We Built a Quebec Mineral Prospectivity Map | GeoMind AI
+description: How the Quebec prospectivity model was built from public data: 434,850 rock samples, two models, 1.1 million grid cells, and an honest look at its scores.
+crumb: Quebec prospectivity model
+nav: blog
+schema: article
+published: 2025-01-27
+updated: 2026-12-25
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Machine learning</p>
+    <h1>How we built a <em>Quebec prospectivity map</em></h1>
+    <p class="lead">Could a model learn from public rock samples where to look next? This is what went in, what came out, and why the simpler model won.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; First published January 27, 2025 &middot; Rewritten December 25, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose">
+      <h2>The question</h2>
+      <p>Quebec publishes a large part of its geoscience data through SIG&Eacute;OM: rock samples with lab results, bedrock geology, faults and airborne magnetic maps. We asked whether a model could learn what surrounds an anomalous sample, then score ground that nobody has sampled.</p>
+
+      <h2>What went in</h2>
+      <ul>
+        <li><b>434,850 rock samples</b>, each marked anomalous or not for gold, silver, copper, cobalt and nickel.</li>
+        <li><b>Geology at each point:</b> rock type, stratigraphic unit, distance to the nearest fault and to the nearest contact.</li>
+        <li><b>A magnetic picture of each point:</b> a 5 km window of the airborne magnetic map around it.</li>
+      </ul>
+      <p>"Anomalous" needs a line. We used 100 ppb for gold, 1 ppm for silver, 500 ppm for copper, 100 ppm for cobalt and 300 ppm for nickel. Only 2 to 4% of the samples pass it, depending on the metal, and that makes the problem hard: a model that always says "no" is right most of the time and useless.</p>
+
+      <h2>Two models</h2>
+      <p>The first is a neural network that reads the magnetic picture together with the geology. The second is a set of gradient-boosted trees, one per metal, that uses the geology alone.</p>
+      <p>Both scored 1,106,972 cells of a 1 km grid. The map combines them, 70% from the network and 30% from the trees. We set those weights before we knew which model was better.</p>
+    </div>
+    <figure style="margin:2.4rem 0; max-width:34rem">
+      <a href="/products/mineral-prospectivity/#demo"><img src="/assets/images/prospectivity-preview.webp" alt="Map of Quebec coloured by the model's probability of anomalous nickel" width="940" height="1040" loading="lazy" style="width:100%; height:auto; border-radius:14px"></a>
+      <figcaption class="caption" style="margin-top:.7rem">Nickel. Brighter means a higher score. Open it to try all five metals. Data: SIG&Eacute;OM, &copy; Gouvernement du Qu&eacute;bec.</figcaption>
+    </figure>
+    <div class="prose">
+      <h2>The simpler model won</h2>
+      <p>On one fifth of the samples, held back from training, the trees scored an AUC of about 0.85 to 0.92 depending on the metal. The network scored about 0.69 to 0.81. (An AUC of 0.5 is a coin toss and 1.0 is perfect.)</p>
+      <p>That is a fair result with an unfair cause. The network was trained for one full pass over the data, on a laptop, at about three hours a pass. It may have improved with more. But the lesson holds: <b>try the simple model first</b>. If we built the map again, the trees would carry more of the weight.</p>
+
+      <h2>Why the scores flatter the model</h2>
+      <p>The held-back samples were picked at random, so many of them sit close to samples the model had already seen. Neighbouring rocks look alike, which makes the test easier than real exploration. A stricter test holds back whole blocks of ground. We did not do that here, and we would for a paid map.</p>
+      <p>Samples also follow people. They cluster along roads, on claims and around known showings, so the model knows explored belts best.</p>
+
+      <h2>What it is good for</h2>
+      <p>Ranking. If you hold fifty claims and can visit ten this summer, a map like this gives you an order to argue with. It does not place a drill hole, and it says nothing about tonnes or grade.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Try it on ground you know</h2>
+      <p>Click anywhere in Quebec and see what the model says. Then decide how much you believe it.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/products/mineral-prospectivity/#demo">Open the Quebec map {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/contact/">Ask about your own ground</a>
+      </div>
+    </div>
+  </div>
+</section>

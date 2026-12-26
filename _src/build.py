@@ -200,6 +200,20 @@ def jsonld(page: dict, crumbs: list[tuple[str, str]], content_html: str) -> str:
             "url": canonical,
             "provider": {"@id": f"{SITE}/#organization"},
         })
+    if page.get("schema") == "article":
+        graph.append(person)
+        graph.append({
+            "@type": "BlogPosting",
+            "headline": page["title"].split("|")[0].strip(),
+            "description": page["description"],
+            "datePublished": page["published"],
+            "dateModified": page.get("updated", page["published"]),
+            "author": {"@id": f"{SITE}/about/#rami-haider"},
+            "publisher": {"@id": f"{SITE}/#organization"},
+            "mainEntityOfPage": {"@id": canonical + "#webpage"},
+            "image": SITE + page.get("og_image", DEFAULT_OG),
+            "inLanguage": "en",
+        })
     # FAQ blocks become FAQPage data automatically.
     soup = BeautifulSoup(content_html, "lxml")
     faqs = []
@@ -219,6 +233,18 @@ def out_path(url: str) -> pathlib.Path:
     if url.endswith(".html"):
         return ROOT / url.lstrip("/")
     return ROOT / url.strip("/") / "index.html" if url != "/" else ROOT / "index.html"
+
+
+def last_changed(source: str) -> str:
+    """The day a page's own source last changed, so the sitemap does not claim every page is new."""
+    rel = f"_src/pages/{source}"
+    try:
+        run = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        if not run("status", "--porcelain", "--", rel):
+            return run("log", "-1", "--format=%cs", "--", rel) or TODAY.isoformat()
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    return TODAY.isoformat()
 
 
 def build() -> list[dict]:
@@ -262,7 +288,7 @@ def build() -> list[dict]:
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p in urls:
         prio = "1.0" if p["url"] == "/" else ("0.9" if p["url"].startswith("/services/") else "0.7")
-        lines.append(f"  <url><loc>{SITE}{p['url']}</loc><lastmod>{TODAY.isoformat()}</lastmod><priority>{prio}</priority></url>")
+        lines.append(f"  <url><loc>{SITE}{p['url']}</loc><lastmod>{last_changed(p["_source"])}</lastmod><priority>{prio}</priority></url>")
     lines.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8", newline="\n")

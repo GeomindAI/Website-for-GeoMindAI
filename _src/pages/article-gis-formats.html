@@ -1,0 +1,70 @@
+---
+url: /blog/geojson-shapefile-geopackage/
+title: GeoJSON vs Shapefile vs GeoPackage | GeoMind AI
+description: Which map file format to use for claims, collars and geology: a side-by-side table of GeoJSON, shapefile and GeoPackage, and the shapefile limits that damage data.
+crumb: GeoJSON, shapefile or GeoPackage
+nav: blog
+schema: article
+published: 2025-12-25
+updated: 2026-12-25
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Map data</p>
+    <h1>GeoJSON, shapefile <em>or GeoPackage?</em></h1>
+    <p class="lead">Keep your working data in a GeoPackage. Send a shapefile when someone asks for one. Use GeoJSON for the web. The rest of this page is why.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; First published December 25, 2025 &middot; Updated December 25, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="table-wrap" style="max-width:56rem">
+      <table class="table table--article table--wide">
+        <thead><tr><th></th><th>GeoJSON</th><th>Shapefile</th><th>GeoPackage</th></tr></thead>
+        <tbody>
+          <tr><th>What it is</th><td>Text</td><td>A set of files that must stay together</td><td>One database file (SQLite)</td></tr>
+          <tr><th>Files</th><td>1</td><td>At least 3, usually more</td><td>1</td></tr>
+          <tr><th>Size limit</th><td>None set, but slow when large</td><td>2 GB for each file</td><td>None you are likely to reach</td></tr>
+          <tr><th>Coordinate system</th><td>WGS 84 longitude and latitude</td><td>Any, in a separate .prj file that can go missing</td><td>Any, stored inside</td></tr>
+          <tr><th>Field names</th><td>Any length</td><td>10 characters</td><td>Any practical length</td></tr>
+          <tr><th>Date with time</th><td>As text</td><td>No, date only</td><td>Yes</td></tr>
+          <tr><th>Empty values</th><td>Yes</td><td>No real empty value</td><td>Yes</td></tr>
+          <tr><th>Several layers in one file</th><td>No</td><td>No</td><td>Yes</td></tr>
+          <tr><th>Rasters</th><td>No</td><td>No</td><td>Yes, as tiles</td></tr>
+          <tr><th>Opens in a web map</th><td>Directly</td><td>After conversion</td><td>After conversion</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <h2>The shapefile trap for sample data</h2>
+      <p>Two of those limits can change your data without telling you.</p>
+      <ul>
+        <li><b>Empty becomes zero.</b> A shapefile has no proper empty number. In <a href="https://desktop.arcgis.com/en/arcmap/latest/manage-data/shapefiles/geoprocessing-considerations-for-shapefile-output.htm" rel="noopener">Esri's own notes</a>, most tools write 0 instead. "Not assayed" turns into "assayed, nothing found", and those are very different things.</li>
+        <li><b>Names get cut.</b> Only 10 characters survive. Fire_assay_Au and Fire_assay_Ag both become Fire_assay, and the export has to invent a new name for one of them. Later, nobody knows which was gold.</li>
+      </ul>
+      <p>If you must send a shapefile, send the table as a separate CSV too, and say what stands for "no value".</p>
+
+      <h2>Which one to use</h2>
+      <ul>
+        <li><b>Claims, collars and geology you work on every day:</b> GeoPackage. One file, all layers, nothing to lose on the way.</li>
+        <li><b>A government filing or an older system:</b> whatever they ask for, often a shapefile. Export it at the end and keep the GeoPackage as the original.</li>
+        <li><b>A web map or an app:</b> GeoJSON, for small layers. The <a href="https://datatracker.ietf.org/doc/html/rfc7946" rel="noopener">standard</a> expects WGS 84 longitude and latitude, so convert UTM coordinates first.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Map data in ten places?</h2>
+      <p>We bring claims, collars, samples and old maps into one clean set your team can trust.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/historic-data-recovery/">See historic data recovery {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/services/">All services</a>
+      </div>
+    </div>
+  </div>
+</section>
