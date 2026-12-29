@@ -233,6 +233,7 @@ def jsonld(page: dict, crumbs: list[tuple[str, str]], content_html: str) -> str:
 
 # Order of the sections on /blog/. An article names its section in the front matter: `topic: qaqc`.
 TOPICS = {
+    "tools": "Free tools",
     "drill": "Drill holes and core",
     "qaqc": "Assays and QA/QC",
     "ai": "AI in geology and exploration",

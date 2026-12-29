@@ -1,0 +1,175 @@
+---
+url: /blog/ai-tools-for-geologists/
+title: Best AI Tools for Geologists, Job by Job (2026) | GeoMind AI
+description: AI tools for geologists, sorted by job: reports, logs, code, core photos, mapping, targeting, 3D and papers. Free options, prices, and how to check each one.
+crumb: AI tools for geologists
+nav: blog
+schema: article
+topic: ai
+order: 5
+short: Eight jobs, the kind of tool that suits each, the free options, and the check.
+next: chatgpt-claude-for-geologists,ai-in-geology,ai-in-mineral-exploration
+published: 2026-12-28
+updated: 2026-12-28
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Choosing tools</p>
+    <h1>AI tools for geologists: <em>which kind suits which job</em></h1>
+    <p class="lead">Eight jobs, the kind of tool that fits each one, what is free, what it costs, and how to check what comes out.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 28, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose">
+      <h2>What are the best AI tools for geologists?</h2>
+      <p>The best AI tools for geologists, and for mineral exploration in general, depend on the job. For reading, writing and code, start with a general assistant such as ChatGPT or Claude. For thousands of core photos, look at an image service built for core. For tracing shapes on imagery, a free QGIS plugin may be enough. For ranking ground, use free modelling software or a paid targeting service. No single kind of tool fits all eight jobs below.</p>
+
+      <h2>How we made this list</h2>
+      <p>We read each maker's own public pages on December 28, 2026. <b>We did not test the tools for this article</b>, and nobody paid to be listed. What a tool does is the maker's claim, not our finding. "No public price" means we found none on the pages we opened.</p>
+      <p>Our interest: GeoMind sells <a href="/services/ai-for-exploration-teams/">AI setup and training</a>, uses Claude and offers to set it up for companies (we are not a reseller), and has its own <a href="/products/mineral-prospectivity/">Quebec prospectivity map</a>. Rami has <a href="/about/">worked at Seequent</a>, which makes two of the tools below, Imago and Driver.</p>
+
+      <h2>AI tools for mineral exploration and geology, by job</h2>
+    </div>
+    <div class="table-wrap" style="max-width:56rem">
+      <table class="table table--article table--wide">
+        <thead><tr><th>Job</th><th>Kind of tool</th><th>Free place to start</th><th>Paid tools: public price?</th></tr></thead>
+        <tbody>
+          <tr><th>1. Old reports and maps</th><td>Text recognition, then an assistant that reads your files</td><td>OCRmyPDF, Gemini Notebook</td><td>Assistants yes, report search no</td></tr>
+          <tr><th>2. Logs</th><td>Speech to text, spelling clean-up</td><td>Whisper, OpenRefine</td><td>Both are free</td></tr>
+          <tr><th>3. Code and data</th><td>Assistant that writes code</td><td>Free plans of ChatGPT, Claude, GitHub Copilot</td><td>Yes</td></tr>
+          <tr><th>4. Core photos</th><td>Image model trained on core</td><td>Segment Anything (SAM 2), outlines only</td><td>No</td></tr>
+          <tr><th>5. Maps and imagery</th><td>QGIS plugins</td><td>Geo SAM, Semi-Automatic Classification</td><td>Yes, for the one we list</td></tr>
+          <tr><th>6. Targeting</th><td>Prospectivity model</td><td>EIS Toolkit, scikit-learn</td><td>Not for the software</td></tr>
+          <tr><th>7. 3D models</th><td>Machine learning on drill data</td><td>GemPy, LoopStructural (interpolation instead)</td><td>No</td></tr>
+          <tr><th>8. Papers</th><td>Research search engine</td><td>Semantic Scholar, Elicit Basic</td><td>Elicit yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose" style="margin-top:2.6rem">
+      <h2>1. Reading old reports and maps</h2>
+      <ul>
+        <li><b><a href="https://github.com/ocrmypdf/OCRmyPDF" rel="noopener">OCRmyPDF</a></b> (free, open source) is a command-line program that adds a searchable text layer to scanned PDFs, on your own computer.</li>
+        <li><b><a href="https://notebook.google/" rel="noopener">Gemini Notebook</a></b> (Google), called NotebookLM until July 2026, answers from the files you upload. The <a href="https://support.google.com/gemininotebook/answer/16213268" rel="noopener">free level</a> takes 50 sources in one notebook.</li>
+        <li><b><a href="https://radixplore.com/" rel="noopener">RadiXplore</a></b> searches historical exploration reports from several countries and links results to the source. No public price.</li>
+        <li><b><a href="https://github.com/DARPA-CRITICALMAAS/uncharted-ta1" rel="noopener">LARA</a></b> (free, open source) finds the legend and point symbols on scanned geological maps, and works out where each map sits. It comes from a program to speed up <a href="https://www.darpa.mil/news/2025/usgs-ai-mineral-assessment" rel="noopener">US government mineral assessments</a>. You need someone who can run Python. <a href="https://github.com/DARPA-CRITICALMAAS/uncharted-ta1/blob/main/pipelines/geo_referencing/README.md" rel="noopener">Placing a map</a> also needs your own access keys for Google and OpenAI online services.</li>
+      </ul>
+      <p><b>It needs:</b> readable scans, and permission to upload them. <b>Check:</b> open the page behind every number, and look for tables it skipped.</p>
+
+      <h2>2. Writing and tidying logs</h2>
+      <ul>
+        <li><b><a href="https://github.com/openai/whisper" rel="noopener">Whisper</a></b> (free, open source) turns recorded speech into text, on your own computer and in many languages.</li>
+        <li><b><a href="https://openrefine.org/" rel="noopener">OpenRefine</a></b> (free, open source) groups spellings that look alike, such as "Qtz vein" and "vein, qtz". Its grouping uses text rules, not AI, and <a href="https://openrefine.org/docs/manual/cellediting" rel="noopener">you approve every merge</a>.</li>
+      </ul>
+      <p>To match old rock codes to a new list, use prompt 6 in <a href="/blog/chatgpt-claude-for-geologists/">ChatGPT and Claude for geologists</a>.</p>
+      <p><b>It needs:</b> your code list, and a copy of the original log. <b>Check:</b> read back every depth and number in dictated notes. Keep the old code in its own column.</p>
+
+      <h2>3. Code and data cleaning</h2>
+      <ul>
+        <li><b><a href="https://chatgpt.com/pricing/" rel="noopener">ChatGPT</a></b>: free plan with limited file uploads and data analysis, or Plus at $20 a month.</li>
+        <li><b><a href="https://claude.com/pricing" rel="noopener">Claude</a></b>: free plan with limited use, which can create files and run code, or Pro at $20 billed monthly.</li>
+        <li><b><a href="https://github.com/features/copilot/plans" rel="noopener">GitHub Copilot</a></b> works inside a code editor. Free with 2,000 code completions a month and limited chat, or Pro at $10 a month.</li>
+      </ul>
+      <p>These are US dollar prices for one person. Each maker has other plans too.</p>
+      <p><b>It needs:</b> a small sample of the table, and a clear rule for blanks and values below detection. <b>Check:</b> plant known errors in a copy and see if the script finds them all. Compare row counts.</p>
+
+      <h2>4. Core photos</h2>
+      <ul>
+        <li><b><a href="https://datarock.com.au/datarock-core-software/" rel="noopener">Datarock Core</a></b> takes core photos and returns RQD, fractures and joint sets. Lithology, veins and alteration are among the products you can add. Its smallest listed plan is for 30,000 m; you ask for the price.</li>
+        <li><b><a href="https://www.seequent.com/products-solutions/imago/" rel="noopener">Imago</a></b> (Seequent) stores and crops core images, and can produce geotechnical and colour data from new or old tray photos. No public price.</li>
+        <li><b><a href="https://github.com/facebookresearch/sam2" rel="noopener">Segment Anything 2</a></b> (Meta, free, open source) outlines whatever you click on. It gives shapes, not rock names. You need Python and ideally a graphics card.</li>
+      </ul>
+      <p><b>It needs:</b> sharp, evenly lit photos with readable depth marks. <b>Check:</b> log a few whole holes by hand that the model never saw, then compare. Look at broken zones first.</p>
+
+      <h2>5. Mapping and imagery</h2>
+      <ul>
+        <li><b><a href="https://plugins.qgis.org/plugins/GeoSAM/" rel="noopener">Geo SAM</a></b> (free) brings Segment Anything into QGIS to trace landforms on images. Its makers say the tracing runs fast on a laptop processor. It can load several Segment Anything versions, so read the licence note below.</li>
+        <li><b><a href="https://plugins.qgis.org/plugins/SemiAutomaticClassificationPlugin/" rel="noopener">Semi-Automatic Classification Plugin</a></b> (free) downloads Landsat and Sentinel-2 images and sorts pixels into classes from areas you mark. The current version needs QGIS 4; an older one for QGIS 3 is still listed.</li>
+        <li><b><a href="https://plugins.qgis.org/plugins/AI_Agent/" rel="noopener">AI Agent by TerraLab</a></b> runs QGIS steps from a written request. The free plan has 5 tasks a month; Pro is <a href="https://terra-lab.ai/pricing" rel="noopener">&euro;39 a month</a>, or &euro;312 a year, before tax.</li>
+      </ul>
+      <p><b>It needs:</b> images with a correct coordinate system, and training areas you have walked. <b>Check:</b> keep some field stops far from the training areas and count how many the map gets right.</p>
+
+      <h2>6. Prospectivity and targeting</h2>
+      <ul>
+        <li><b><a href="https://github.com/GispoCoding/eis_toolkit" rel="noopener">EIS Toolkit</a></b> and its <a href="https://plugins.qgis.org/plugins/eis_qgis_plugin/" rel="noopener">QGIS plugin</a> (free, open source) come from a European project led by the <a href="https://eis-he.eu/" rel="noopener">Geological Survey of Finland</a>. The project ended in October 2025. The newest plugin version, from July 2025, is listed for QGIS 3, not 4.</li>
+        <li><b><a href="https://scikit-learn.org/stable/" rel="noopener">scikit-learn</a></b> (free, open source) is the general Python library for this kind of model.</li>
+        <li><b><a href="https://vrify.com/product/predict" rel="noopener">VRIFY Predict</a></b> combines your data with public data, and lets your team rerun its models. No public price.</li>
+        <li><b><a href="https://www.mineralforecast.com/pricing/" rel="noopener">Mineral Forecast</a></b> offers targeting in three editions, sized mainly by the number of projects. Its pricing page gives an amount for training ($1,000 a workshop), but none for the software.</li>
+      </ul>
+      <p><b>It needs:</b> known deposits of one type, and clean map layers. <b>Check:</b> hold back whole areas, not random points. In scikit-learn, <a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html" rel="noopener">GroupKFold</a> does this if you give each area its own group. Our ten questions for a seller are in <a href="/blog/ai-in-mineral-exploration/">AI in mineral exploration</a>.</p>
+
+      <h2>7. 3D modelling with machine learning</h2>
+      <ul>
+        <li><b><a href="https://www.seequent.com/products-solutions/driver/" rel="noopener">Driver</a></b> (Seequent) looks for local trends in drill data and passes them to Leapfrog.</li>
+        <li><b><a href="https://experience.micromine.com/grade-copilot" rel="noopener">Grade Copilot</a></b> (Micromine Origin) builds grade and geology models with a neural network. Micromine says it is <a href="https://www.micromine.com/origin/" rel="noopener">included</a> in its cloud-licence subscriptions for geology and resource modellers.</li>
+        <li><b><a href="https://www.maptek.com/products/domainmcf/" rel="noopener">DomainMCF</a></b> (Maptek) makes domain boundaries from sample data. Maptek says it suits large data sets, such as later-stage projects and mines.</li>
+        <li><b><a href="https://www.gempy.org/" rel="noopener">GemPy</a></b> and <b><a href="https://github.com/Loop3D/LoopStructural" rel="noopener">LoopStructural</a></b> (free, open source) build 3D models in Python from contacts and orientations. They work by interpolating between your own data points.</li>
+      </ul>
+      <p>We found no public price for the first three.</p>
+      <p><b>It needs:</b> validated collars, surveys and intervals. <b>Check:</b> leave out some holes, then see where the model puts their contacts. The Qualified Person decides what can go into an estimate.</p>
+
+      <h2>8. Finding papers</h2>
+      <ul>
+        <li><b><a href="https://www.semanticscholar.org/product" rel="noopener">Semantic Scholar</a></b> (free) searches over 214 million papers. Its very short AI summaries are <a href="https://www.semanticscholar.org/faq" rel="noopener">limited to computer science and biomedicine</a>, so do not expect them on geology papers.</li>
+        <li><b><a href="https://elicit.com/pricing" rel="noopener">Elicit</a></b> searches, summarizes and lets you question papers. The Basic plan is free, with limited use of its research agent and reports. Paid prices are public.</li>
+        <li><b><a href="https://geogpt.zero2x.org/" rel="noopener">GeoGPT</a></b> is a geoscience AI platform from Zhejiang Lab in China, with tools for reading papers and geological maps. The lab has published the model weights of three GeoGPT models. The home page shows no price.</li>
+      </ul>
+      <p><b>It needs:</b> a precise question with deposit type, age and region. <b>Check:</b> open the paper itself, and confirm that it says what the summary says.</p>
+
+      <h2>Is "free" really free for company work?</h2>
+      <p>Not always. Three examples:</p>
+      <ul>
+        <li><b>Google Earth Engine</b> is free for <a href="https://earthengine.google.com/noncommercial/" rel="noopener">noncommercial use</a>, such as university research and teaching, within <a href="https://developers.google.com/earth-engine/guides/noncommercial_tiers" rel="noopener">computing limits</a>. Commercial users pay.</li>
+        <li><b>AI Agent by TerraLab</b>: the free plan is for evaluation and personal use. TerraLab says any paid work needs Pro.</li>
+        <li><b>Segment Anything 3</b>, the newer model, has <a href="https://github.com/facebookresearch/sam3/blob/main/LICENSE" rel="noopener">its own licence</a>. It forbids uses that trade controls prohibit, and gives nuclear industries as one example. We do not know if that touches uranium exploration, so a uranium team should ask a lawyer first. Version 2 uses the common Apache 2.0 licence.</li>
+      </ul>
+
+      <h2>How many answers should I check?</h2>
+      <p>Pick them at random. If you find no error, this is how high the true error rate could still be, with 95% confidence:</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Values checked, all correct</th><th>True error rate could still be up to</th></tr></thead>
+        <tbody>
+          <tr><td class="num">20</td><td class="num">13.9%</td></tr>
+          <tr><td class="num">50</td><td class="num">5.8%</td></tr>
+          <tr><td class="num">100</td><td class="num">3.0%</td></tr>
+          <tr><td class="num">300</td><td class="num">1.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p class="caption">Our calculation: 1 - 0.05^(1/n), where n is the number of values checked.</p>
+      <p>So 20 good rows do not prove that a 5,000-row table is clean. Check every high grade as well.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+      <details class="faq"><summary>Which AI tool should I try first? {{icon:plus}}</summary><div class="faq__a"><p>A general assistant, on a public report you already know well. You will see its mistakes. Buy a specialist tool only when you can name the job, the volume and the check.</p></div></details>
+      <details class="faq"><summary>Can I run these tools without sending data to the cloud? {{icon:plus}}</summary><div class="faq__a"><p>Some of them. OCRmyPDF, Whisper, Segment Anything 2, scikit-learn, GemPy and LoopStructural are programs you install yourself. The assistants and most of the paid services listed here work on the maker's servers. Ask each one where your files are kept, and get your company's approval first.</p></div></details>
+      <details class="faq"><summary>Why is a tool I use not on the list? {{icon:plus}}</summary><div class="faq__a"><p>We kept a few examples per job, and only those whose own page we read that day. Missing says nothing about quality. If something here is wrong, <a href="/contact/">tell us</a> and we will correct it.</p></div></details>
+      <details class="faq"><summary>Is there proof that these tools work? {{icon:plus}}</summary><div class="faq__a"><p>For the methods, partly. <a href="/blog/ai-in-geology/">AI in geology</a> gives a published example and its limit for each field. For a product, ask for a test on your own data, with some held back.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Want help choosing for your team?</h2>
+      <p>We set up the tools, write the data rules with you and train people on their own files.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/ai-for-exploration-teams/">See AI setup and training {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/chatgpt-claude-for-geologists/">Next: 12 prompts to try</a>
+      </div>
+    </div>
+  </div>
+</section>

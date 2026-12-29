@@ -1,0 +1,140 @@
+---
+url: /blog/drill-hole-database-checker/
+title: Drill Hole Database Checker: Free, Excel or CSV | GeoMind AI
+description: Free drill hole data validation in your browser. Drop in Excel or CSV files to find overlaps, bad surveys, wrong units and assays that differ from the lab results.
+crumb: Drill hole database checker
+nav: blog
+schema: article
+topic: tools
+order: 5
+card: Free Drill Hole Database Checker
+short: Drop in your Excel or CSV files. See every problem, on a list and in 3D.
+next: drill-hole-database-audit,qaqc-control-chart,data-verification-ni-43-101
+published: 2026-12-28
+updated: 2026-12-28
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Free tool</p>
+    <h1>Drill hole database checker: <em>find the errors in minutes</em></h1>
+    <p class="lead">Drop in your collars, surveys, assays and logs. The checker reads them inside your browser, tests every row, and gives you a list of problems with the most serious first. Add the lab's result files and it compares every grade too.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 28, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc calc--wide" id="dc">
+      <h2>Check your drill hole data</h2>
+      <div class="dc__drop" id="dc-drop">
+        <input type="file" id="dc-input" multiple accept=".csv,.txt,.tsv,.dat,.asc,.xlsx,.xlsm">
+        <label class="btn btn--primary" for="dc-input">Choose files</label>
+        <p>or drop them here. One Excel workbook with several sheets, or separate CSV files.</p>
+        <p><b>Your files stay on your computer.</b> Nothing is uploaded.</p>
+      </div>
+      <div class="dc__files" id="dc-files"></div>
+      <div class="form__two">
+        <div class="field"><label for="dc-bend">Mark bends over <span>(deg / 30 m)</span></label><input id="dc-bend" type="text" inputmode="decimal" value="5"></div>
+        <div class="field"><label for="dc-tol">Ignore depth gaps under <span>(m)</span></label><input id="dc-tol" type="text" inputmode="decimal" value="0.1"></div>
+        <div class="field"><label for="dc-space">Longest end without survey <span>(m)</span></label><input id="dc-space" type="text" inputmode="decimal" value="60"></div>
+      </div>
+      <div class="dc__map" id="dc-map"></div>
+      <div class="dc__view" id="dc-view" hidden>
+        <label>Turn<input type="range" id="dc-turn" min="0" max="360" value="30"></label>
+        <label>Tilt, from the side to straight above<input type="range" id="dc-tilt" min="0" max="90" value="35"></label>
+      </div>
+      <div class="calc__out" id="dc-out" aria-live="polite"></div>
+      <div class="dc__save" id="dc-save" hidden>
+        <div class="btn-row">
+          <button class="btn btn--primary" type="button" id="dc-csv">Download the issue register</button>
+          <button class="btn btn--ghost" type="button" id="dc-ai">Copy a summary for AI</button>
+          <button class="btn btn--ghost" type="button" id="dc-clear">Start again</button>
+        </div>
+        <div class="field" style="margin-top:1rem"><textarea id="dc-aitext" readonly hidden aria-label="Summary for an AI assistant"></textarea></div>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="caption">The example is made up, and its errors were planted. The checker is an aid. It does not replace a database audit, or the work of a Qualified Person.</p>
+
+      <h2>The short answer</h2>
+      <p>A drill hole database checker is drill hole data validation software: it tests whether the tables agree with each other. Do the samples overlap? Is a survey deeper than the hole? Does a sample belong to a hole that does not exist? These errors are easy for a computer and hard for a tired person. This one is free, needs no account, and works on tables exported to Excel or CSV.</p>
+
+      <h2>What does it check?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Table</th><th>Checks</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><th>Collars</th><td>Repeated hole IDs, missing or zero coordinates, no total depth, a hole far from the others, east and north swapped, odd elevation</td><td>A wrong collar moves every sample in the hole</td></tr>
+          <tr><th>Surveys</th><td>No survey, no depth, dip or azimuth out of range, wrong dip sign, deeper than the hole, bends a hole rarely makes, identical readings</td><td>A few degrees at the top is many metres at the bottom</td></tr>
+          <tr><th>Intervals</th><td>Overlaps, gaps, the same interval twice, From not smaller than To, negative depths, past the end of hole, depths in feet</td><td>Overlaps count the same metres twice</td></tr>
+          <tr><th>Assays</th><td>Repeated sample numbers, -99 and -999, negative and zero grades, text, over-limit results, impossible values, a hole that may be in ppb</td><td>One wrong unit can invent an ore zone</td></tr>
+          <tr><th>Lab results</th><td>Every grade against the lab file, matched by sample number, with units converted. Grades with no lab result are listed too</td><td>The only check here against something outside your database</td></tr>
+          <tr><th>Logs</th><td>Gaps, a log that stops before the hole does, missing codes, the same code written two ways, codes used once</td><td>Each spelling becomes its own rock in a model</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <p>It also finds rows with no hole ID, and hole names that differ only in spelling, such as DH-001, dh001 and DH-1. Those rows look fine in every table and still do not join.</p>
+      <p>Some tables get special treatment. Alteration, mineralization and vein logs may overlap or leave gaps, so those two tests run on the rock log only. Core duplicates are left out of the overlap test when a column such as SampleType marks them, and the result says how many. Gold equivalents and cut grades are not compared with the lab, because they are calculated. Structure readings and lists of reported intercepts are left out, with a note. If the checker guesses wrong, change what the file holds in the list beside its name.</p>
+
+      <h2>How do I prepare my files?</h2>
+      <ul>
+        <li><b>Format.</b> .xlsx, .csv or tab-separated text. Save old .xls files as .xlsx first. If your data is in Access, export each table.</li>
+        <li><b>Columns.</b> Common names are recognised: HoleID, East, North, RL, Depth, Dip, Azimuth, From, To, SampleID. If one is missed, open "Columns" under the file name and choose it.</li>
+        <li><b>Units.</b> Put them in the heading, such as <code>Au_ppm</code> or <code>Cu %</code>. If a heading has no unit and at least five samples agree on the factor, the checker compares them that way and tells you.</li>
+        <li><b>Coordinates.</b> UTM or a mine grid in metres. With latitude and longitude, the distance checks and the picture are left out.</li>
+        <li><b>Lab files.</b> The CSV version of the certificate works best. Headings split over several lines (element, method, unit, detection limit) are read in the layouts we know. Laboratories differ, so look at "Grades read" under the file name before you trust the comparison.</li>
+      </ul>
+
+      <h2>How do I read the result?</h2>
+      <p>The big number is the share of holes with <b>no serious problem</b>. We chose that instead of a score out of 100, because you can check it: open the list and count.</p>
+      <ul>
+        <li><b>High:</b> the data cannot be right, or cannot be used as it is. Fix it before anyone plots or averages.</li>
+        <li><b>Medium:</b> probably wrong, or a rule is missing. Decide and write it down.</li>
+        <li><b>Low:</b> often fine. Look once.</li>
+      </ul>
+      <p>Go back to the original record before you change anything: the lab certificate, the survey file, the log. A database "fixed" by guessing passes every check and is still wrong. The issue register has empty columns for the status and for who checked it, so it can serve as your record.</p>
+
+      <h2>Can AI do a drill data health check?</h2>
+      <p>Partly, and it helps to split the work. <b>Finding</b> the errors is a job for fixed rules: a rule gives the same answer every time and does not skip row 80,000. That is why this checker uses rules and no AI. <b>After</b> that, AI is useful: to explain a finding, plan the order of the repairs, write the script that fixes 400 rows in the same way, or read the scanned log you need to settle a question.</p>
+      <p>The button "Copy a summary for AI" is made for that. It copies the number of problems of each kind and a prompt, with <b>no hole names, coordinates, sample numbers or grades</b>. You can read the text before you paste it. More prompts, each with its check, are in <a href="/blog/chatgpt-claude-for-geologists/">ChatGPT and Claude for geologists</a>.</p>
+
+      <h2>What can it not find?</h2>
+      <p>A clean result means that the tables agree with each other. It does not mean they are true. The checker cannot see:</p>
+      <ul>
+        <li>a collar in the wrong place, but less than 5 km from the others;</li>
+        <li>an azimuth in magnetic north, when the column heading does not say so;</li>
+        <li>two samples swapped in the core shed;</li>
+        <li>standards, blanks and duplicates that failed. For those, use the <a href="/blog/qaqc-control-chart/">QA/QC control chart maker</a>;</li>
+        <li>logs that do not match the core.</li>
+      </ul>
+      <p>Those need the outside evidence: certificates, survey files, a GPS at the collar, the core. Our page on the <a href="/blog/drill-hole-database-audit/">drill hole database audit</a> explains how that is done. Most modelling programs also check drill holes on import, for example <a href="https://docs.dataminesoftware.com/StudioEM/Latest/PLOTS_LOGS/validatedata.htm" rel="noopener">Datamine</a>. Use those too: each has its own rules.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>Is my data uploaded anywhere? {{icon:plus}}</summary><div class="faq__a"><p>It is not. The code that reads your files runs in your browser and never sends them anywhere. You can test it: open the page, switch off your internet connection, then add your files. It still works.</p></div></details>
+<details class="faq"><summary>How large can the database be? {{icon:plus}}</summary><div class="faq__a"><p>In our test, a CSV file with 200,000 assay rows was read and checked in about half a second on a laptop, not counting the time to draw the page. Very large Excel files take longer to open than CSV files. The picture shows the first 1,500 holes.</p></div></details>
+<details class="faq"><summary>What bend limit should I use? {{icon:plus}}</summary><div class="faq__a"><p>There is no single number. It depends on the rods, the hole size and the ground. We start at 5 degrees per 30 m, and only for a turn of more than 1.5 degrees, so that closely spaced readings do not raise false alarms. If a hole was steered on purpose, raise it. The <a href="/blog/downhole-survey-minimum-curvature/">downhole survey calculator</a> shows the bend at every reading.</p></div></details>
+<details class="faq"><summary>Does it work for underground holes drilled upward? {{icon:plus}}</summary><div class="faq__a"><p>Yes. The checker looks at the dip sign hole by hole. If some holes go up and others down, it lists that once so you can confirm it, and it draws them that way. If nearly all dips are positive, it reads positive as downward and says so.</p></div></details>
+<details class="faq"><summary>When does a grade count as different from the lab? {{icon:plus}}</summary><div class="faq__a"><p>When the two differ by more than 0.6% after converting units, and the database value is not simply the lab value with fewer digits. A value that lost digits, such as 3 where the lab reported 3.4, is listed separately as rounded if the loss is more than 5%. "Below detection" in the lab file accepts anything from zero to that limit in the database, written as a positive or a negative number.</p></div></details>
+<details class="faq"><summary>Can I use it for reverse circulation or geotechnical holes? {{icon:plus}}</summary><div class="faq__a"><p>Yes, if there are collars and From and To depths. For ground investigation data in the AGS format, see <a href="/blog/ags-data-format/">AGS data format</a>.</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Found more than you hoped?</h2>
+      <p>We do the other half: every certificate, every survey file, and a written report on what to fix first. Reviewed by a P.Geo., at one fixed price.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/drill-database-health-check/">See the health check {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/drill-hole-database-audit/">Next: what an audit covers</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/drill-check.js}}" defer></script>

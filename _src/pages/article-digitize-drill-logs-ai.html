@@ -1,0 +1,360 @@
+---
+url: /blog/digitize-drill-logs-ai/
+title: Digitize Old Drill Logs with AI and Check Them | GeoMind AI
+description: How to digitize old drill logs with AI or OCR: scan settings, the tables to fill, a prompt to paste, a script that finds the errors, and how many to check.
+crumb: Digitize old drill logs
+nav: blog
+schema: article
+topic: drill
+order: 22
+short: Scan settings, a prompt to paste, and a script that finds the errors.
+next: historic-drill-holes,mineral-assessment-reports-canada,drill-hole-database-audit
+published: 2026-12-28
+updated: 2026-12-28
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Old drill logs</p>
+    <h1>How to digitize old drill logs with AI, <em>and catch what it gets wrong</em></h1>
+    <p class="lead">For boxes of paper logs or a folder of scanned reports: a prompt, a script, and how much to check.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 28, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose">
+      <h2>What is the best way to digitize old drill logs?</h2>
+      <p>To digitize old drill logs, scan them at 300 ppi or more, list every page, then let OCR or an AI model copy each table exactly as written, with the file and page number on every row. Run automatic checks, then compare a random sample with the paper. AI output is a draft until you know its error rate.</p>
+
+      <h2>What scan settings should I use?</h2>
+      <ul>
+        <li><b>Resolution:</b> 300 ppi (pixels per inch) for clear type, 400 for faint pencil, small print and graphic strips. A <a href="https://www.law.cornell.edu/cfr/text/36/1236.50" rel="noopener">US federal records rule</a> sets these minimums for clear type and fine detail.</li>
+        <li><b>Colour or grey, not pure black and white.</b> Pencil and red corrections can vanish.</li>
+        <li><b>Upright.</b> <a href="https://developers.openai.com/api/docs/guides/images-vision" rel="noopener">OpenAI</a> warns that turned text may be misread; <a href="https://aistudio.google.com/docs/document-processing" rel="noopener">Google</a> says to rotate pages first.</li>
+      </ul>
+      <p><b>A trap: the AI may not see your full scan.</b> Models may shrink large images. By <a href="https://platform.claude.com/docs/en/build-with-claude/vision-coordinates" rel="noopener">Anthropic's published rule</a> for its API, a letter page scanned at 300 ppi and sent as one image to Claude 4.7 or later drops to about 200 ppi (our calculation). So does a 400 ppi scan. Two half pages with a little overlap keep about 270 ppi each. For a PDF, you do not control the size.</p>
+
+      <h2>What do I sort before typing anything?</h2>
+      <p>List every page: file, page, hole, page type, typed or handwritten, units, language, readable or not. The list shows:</p>
+      <ul>
+        <li><b>Copies.</b> One hole can sit in several reports. Prefer the lab certificate to a typed list.</li>
+        <li><b>Missing pages.</b> "Sheet 2 of 5" with no sheet 3.</li>
+        <li><b>Work already done.</b> The hole may be in a <a href="/blog/drill-hole-databases-canada/">public drill hole database</a>. Some <a href="/blog/mineral-assessment-reports-canada/">assessment reports</a> come with data files.</li>
+      </ul>
+
+      <h2>Drill log OCR or an AI model: which one for which page?</h2>
+      <p>OCR (optical character recognition) turns shapes into characters. An AI model also uses context. That helps with a messy table, but it can write something sensible that is not on the page.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Page</th><th>Start with</th><th>Watch for</th></tr></thead>
+        <tbody>
+          <tr><th>Clean typed table</th><td>OCR that keeps tables, or an AI model</td><td>Lost decimal points. Tesseract, a free program, has a <a href="https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html" rel="noopener">known problem with tables</a></td></tr>
+          <tr><th>Handwriting</th><td>AI model, on a test batch first</td><td>Tesseract is <a href="https://tesseract-ocr.github.io/tessdoc/FAQ.html" rel="noopener">designed for printed text</a>. Amazon Textract reads handwriting, but <a href="https://docs.aws.amazon.com/textract/latest/dg/limits-document.html" rel="noopener">only in English</a></td></tr>
+          <tr><th>Graphic strip</th><td>A geologist reading contacts against the depth scale</td><td>Use the strip to check the written depths</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <h2>How accurate is AI at reading old logs?</h2>
+      <p>In a short search on December 28, 2026, we found no published accuracy test on scanned mineral drill logs. Tests on <a href="https://zenodo.org/records/23418236" rel="noopener">engineering borehole logs</a> exist. Measure it on your own pages.</p>
+      <ul>
+        <li>The British Geological Survey built an AI system for about 40,000 pages of 1970s and 1980s exploration reports. <a href="https://nora.nerc.ac.uk/id/eprint/542159/" rel="noopener">Evaluation is hard</a>, it says, without a full set of checked answers.</li>
+        <li>In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11685759/" rel="noopener">2024 study of oil and gas wells</a>, the best setup of an older model got every location and depth right on 150 clean PDFs. On 10 scans it got 7 locations and 9 depths.</li>
+        <li>A <a href="https://arxiv.org/abs/2604.16504" rel="noopener">2026 preprint on 49 handwritten medical forms</a> found that models did not flag what they could not read. They left a blank, guessed or invented. In free text, the best model made about 31 errors per 100 characters.</li>
+      </ul>
+
+      <h2>What tables should I extract into?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Table</th><th>Copy as written</th><th>Add later, in new columns</th></tr></thead>
+        <tbody>
+          <tr><th>Collar</th><td>Hole, grid east and north, elevation, length, unit, dates, logger</td><td>Modern coordinates, how they were found, metres</td></tr>
+          <tr><th>Survey</th><td>Hole, depth, azimuth, dip, which north, method</td><td>Azimuth to true or grid north</td></tr>
+          <tr><th>Lithology</th><td>Hole, from, to, rock name, full description</td><td>Your own rock code</td></tr>
+          <tr><th>Assay</th><td>Hole, sample, from, to, then value and unit for each metal</td><td>g/t, lab, certificate, method</td></tr>
+          <tr><th>Every table</th><td><b>Source file and page</b></td><td>Who checked it, and when</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.6rem">
+      <p>Copy core recovery, core size and sample length too. An acid test gives a dip but no azimuth. Note if the dip was corrected, because the liquid <a href="https://pubs.usgs.gov/of/1989/0632/report.pdf" rel="noopener">curves at the glass and shifts the reading</a>.</p>
+
+      <h2>A prompt to digitize drill logs with AI</h2>
+      <p>Send one hole at a time. Change the [brackets].</p>
+    </div>
+    <pre class="code"><code>Copy the drill log in the attached images into four CSV tables.
+File name: [box3.pdf]. First page number: [14].
+
+collar: hole_id, grid_east, grid_north, elevation, length, unit,
+        file, page
+survey: hole_id, depth, azimuth, dip, north_reference, method,
+        file, page
+lith:   hole_id, from, to, rock, description, file, page
+assay:  hole_id, sample, from, to, au, au_unit, file, page
+        (add a value and a unit column for each other metal)
+
+Rules:
+1. Copy exactly what is written. Do not convert, round, translate,
+   shorten or tidy. Only for units, write ft or m, and oz/ton or g/t. If the
+   page has another unit, or none, copy that and tell me.
+2. Keep "tr", "nil", "&lt;0.01", commas and blanks as they are.
+   Never turn them into 0. Put quotes around text with a comma.
+3. If a character is unclear, write [?] in its place. Do not guess.
+4. If depths do not join, or a number looks wrong, copy it anyway
+   and list it at the end under "Problems on the page".
+5. Do not fill an empty cell from the row above unless there is a
+   ditto mark. List every ditto you filled.
+6. At the end, give the number of rows you copied from each page.</code></pre>
+    <div class="prose">
+      <p>Rule 4 matters: a model that "repairs" a depth hides the error. We have not measured any model with this prompt.</p>
+
+      <h2>Which automatic checks find the errors?</h2>
+      <ul>
+        <li>From is less than to, and each interval starts where the last one ended. A gap in assays can be real, and a narrow rock unit may sit inside a wider one.</li>
+        <li>The last rock interval ends at the end of the hole. No sample or survey is deeper.</li>
+        <li>Dips in one hole keep the same sign. Some logs write downward as minus, some as plus.</li>
+        <li>Sample numbers run in order. A jump may be a misread digit, a missing row or a control sample.</li>
+        <li>Every grade is a number, a "less than" value or an allowed word such as TR. Was a bare 0 "nil" or a blank?</li>
+        <li>A comma may be a decimal point or a thousands mark: "0,04" is 0.04, but "1,250" may be 1250.</li>
+      </ul>
+      <p>From <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" rel="noopener">NIST factors</a>, one foot is 0.3048 m, one troy ounce per short ton (2,000 lb) is 34.29 g/t, and per long ton (2,240 lb) 30.61 g/t. Find out which ton was used.</p>
+      <p>A grid coordinate such as "12+50 E" usually means 1,250 feet or metres east of the grid's zero point. It is not UTM, and grid east may not be true east. Copy it as text. Converting it needs points known in both systems, and the <a href="/blog/nad27-to-nad83/">right datum</a>.</p>
+
+      <h2>Worked example: eight errors, seven found</h2>
+      <p>We made up this page.</p>
+    </div>
+    <pre class="code"><code>INVENTED EXAMPLE, NOT A REAL HOLE               SHEET 1 OF 1
+HOLE EX-78-04    MINE GRID 12+50 E, 3+00 N    DEPTHS IN FEET
+AZIMUTH 180 (GRID)    DIP -50    ACID TEST AT 300 FT: -47
+
+FROM    TO      ROCK
+0.0     18.0    Casing
+18.0    96.5    Andesite, dark green, massive
+96.5    121.0   Quartz vein zone, 5% pyrite
+121.0   274.0   Andesite, chlorite on fractures
+274.0   312.0   Diorite, grey, medium grained
+        312.0   END OF HOLE
+
+SAMPLE  FROM    TO      AU OZ/TON
+4411    96.5    100.0   0.02
+4412    100.0   105.0   TR
+4413    105.0   108.5   0.71
+4414    108.5   113.5   0.18
+4415    113.5   118.0   NIL
+4416    118.0   121.0   0,04</code></pre>
+    <div class="prose">
+      <p>Then we typed an "extraction" with eight typical errors in it. No AI model was tested. It uses columns from the prompt:</p>
+    </div>
+    <pre class="code"><code>collar.csv
+hole_id,length,unit,file,page
+EX-78-04,312.0,ft,box3.pdf,14
+
+survey.csv
+hole_id,depth,azimuth,dip,file,page
+EX-78-04,0,180,-50,box3.pdf,14
+EX-78-04,300,,47,box3.pdf,14
+
+lith.csv
+hole_id,from,to,rock,file,page
+EX-78-04,0.0,18.0,Casing,box3.pdf,14
+EX-78-04,18.0,98.5,Andesite,box3.pdf,14
+EX-78-04,96.5,121.0,Quartz vein zone,box3.pdf,14
+EX-78-04,121.0,274.0,Andesite,box3.pdf,14
+EX-78-04,274.0,321.0,Diorite,box3.pdf,14
+
+assay.csv
+hole_id,sample,from,to,au,au_unit,file,page
+EX-78-04,4411,96.5,100.0,0.02,oz/ton,box3.pdf,14
+EX-78-04,4412,100.0,105.0,TR,oz/ton,box3.pdf,14
+EX-78-04,4413,105.0,103.5,0.77,oz/ton,box3.pdf,14
+EX-78-04,4414,108.5,113.5,0.18,oz/ton,box3.pdf,14
+EX-78-04,4475,113.5,118.0,0,oz/ton,box3.pdf,14
+EX-78-04,4416,118.0,121.0,"0,04",oz/ton,box3.pdf,</code></pre>
+    <div class="prose">
+      <p>Put the four files and this script in one folder. It needs only Python and does not change them.</p>
+    </div>
+    <pre class="code"><code>import csv
+import re
+
+METRES = {"ft": 0.3048, "m": 1}
+GPT = {"oz/ton": 31.10348 / 0.9071847, "g/t": 1}  # ton = 2,000 lb
+WORDS = {"TR", "TRACE", "NIL", ""}  # allowed instead of a grade
+NUMBERS = {"collar": ["length"], "survey": ["depth", "dip"],
+           "lith": ["from", "to"], "assay": ["from", "to"]}
+
+def number(raw):
+    try:
+        return float(raw.replace(",", "."))
+    except ValueError:
+        return None
+
+def flag(row, text):
+    print(f"{row['hole_id']}  {text}")
+
+tables = {}
+for name in NUMBERS:
+    with open(name + ".csv", newline="", encoding="utf-8-sig") as f:
+        tables[name] = list(csv.DictReader(f))
+collar = {r["hole_id"]: r for r in tables["collar"]}
+
+stop = False
+for name, columns in NUMBERS.items():
+    for r in tables[name]:
+        if not r["file"] or not r["page"]:
+            flag(r, f"{name}: no source page: {list(r.values())[1:4]}")
+        if r["hole_id"] not in collar:
+            flag(r, f"{name}: hole is not in collar.csv")
+            stop = True
+        for c in columns:
+            if number(r[c]) is None:
+                flag(r, f"{name}: {c} is not a number: {r[c]!r}")
+                stop = True
+            elif "," in r[c]:
+                flag(r, f"{name}: {c} has a comma: {r[c]!r}")
+            r[c] = number(r[c])
+if stop:
+    raise SystemExit("Settle these with the page, then run again.")
+
+first = {}
+for r in tables["survey"]:
+    dip = first.setdefault(r["hole_id"], r["dip"])
+    if r["dip"] * dip &lt; 0:
+        flag(r, f"survey: dip {r['dip']:g} at {r['depth']:g}, was {dip:g}")
+    if r["depth"] &gt; collar[r["hole_id"]]["length"]:
+        flag(r, f"survey: {r['depth']:g} is deeper than the hole")
+
+for name in ("lith", "assay"):
+    last = {}
+    for r in tables[name]:                     # rows in page order
+        h, a, b = r["hole_id"], r["from"], r["to"]
+        if a &gt;= b:
+            flag(r, f"{name}: from {a} is not less than to {b}")
+        if h in last and a != last[h]:
+            word = "gap" if a &gt; last[h] else "overlap"
+            flag(r, f"{name}: {word}, {last[h]} then {a}")
+        last[h] = b
+    for h, b in last.items():
+        end = collar[h]["length"]
+        if b &gt; end or (name == "lith" and b &lt; end):
+            print(f"{h}  {name}: ends at {b}, hole length is {end}")
+
+before = {}
+for r in tables["assay"]:
+    h, s, raw = r["hole_id"], r["sample"], r["au"].strip()
+    n = int(re.sub(r"\D", "", s) or 0)
+    if h in before and n != before[h] + 1:
+        flag(r, f"assay: sample {s} follows {before[h]}")
+    before[h] = n
+    if "," in raw:
+        flag(r, f"assay: {s} has a comma: {raw!r}")
+    au = number(raw)
+    if au is None and raw.upper() not in WORDS and raw[0] != "&lt;":
+        flag(r, f"assay: {s} is not a grade: {raw!r}")
+    if au == 0:
+        flag(r, f"assay: {s} is a bare zero, look at the page")
+
+print("\nsample  from_m    to_m  as written   au_gpt")
+for r in tables["assay"]:
+    m, raw = METRES[collar[r["hole_id"]]["unit"]], r["au"].strip()
+    au, unit = number(raw), GPT[r["au_unit"]]
+    gpt = "" if au is None else f"{au * unit:.2f}"
+    a, b = r["from"] * m, r["to"] * m
+    print(f"{r['sample']:6} {a:7.2f} {b:7.2f}  {raw:&gt;10} {gpt:&gt;8}")</code></pre>
+    <div class="prose">
+      <p>It prints:</p>
+    </div>
+    <pre class="code"><code>EX-78-04  assay: no source page: ['4416', '118.0', '121.0']
+EX-78-04  survey: dip 47 at 300, was -50
+EX-78-04  lith: overlap, 98.5 then 96.5
+EX-78-04  lith: ends at 321.0, hole length is 312.0
+EX-78-04  assay: from 105.0 is not less than to 103.5
+EX-78-04  assay: gap, 103.5 then 108.5
+EX-78-04  assay: sample 4475 follows 4414
+EX-78-04  assay: 4475 is a bare zero, look at the page
+EX-78-04  assay: sample 4416 follows 4475
+EX-78-04  assay: 4416 has a comma: '0,04'
+
+sample  from_m    to_m  as written   au_gpt
+4411     29.41   30.48        0.02     0.69
+4412     30.48   32.00          TR
+4413     32.00   31.55        0.77    26.40
+4414     33.07   34.59        0.18     6.17
+4475     34.59   35.97           0     0.00
+4416     35.97   36.88        0,04     1.37</code></pre>
+    <div class="prose">
+      <p>Nine of the ten messages point to seven errors: the lost minus sign, 98.5 for 96.5, 321 for 312, 103.5 for 108.5, sample 4475 for 4415, NIL turned into 0, and a missing page number. The tenth, the comma, was on the page.</p>
+      <p><b>The eighth error passed every check.</b> Sample 4413 is 0.71 on the page and 0.77 in the file: 24.3 g/t became 26.4 g/t. Both are possible grades, so these rules cannot object. Check every high grade against the page or the lab certificate, then measure the rest.</p>
+
+      <h2>How do I measure the error rate?</h2>
+      <ol>
+        <li>Pick rows at random from many pages, and from each log style separately.</li>
+        <li>Two people type those rows from the scan, without seeing the AI result or each other's (double entry).</li>
+        <li>Where they differ, look at the page together. The agreed value is your reference.</li>
+        <li>Compare the AI result with it. Wrong fields divided by all fields is the error rate.</li>
+      </ol>
+      <p>People make errors too. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13078370/" rel="noopener">review of clinical studies</a> from 1978 to 2008 found about 0.29% of fields wrong after single entry and 0.14% after double. Asking one AI model twice is not double entry: it can repeat its mistake.</p>
+
+      <h2>How large must the sample be?</h2>
+      <p>If you check n random fields and find no error, the true rate is probably below 3 divided by n. This <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2550668/" rel="noopener">rule of three</a> gives 95% confidence. So "below 1%" needs about 3 / 0.01 = 300 fields. If you find errors, you need more (our calculation, binomial distribution):</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Wrong fields found</th><th>Fields to check for "below 1%"</th><th>For "below 0.5%"</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0</td><td class="num">299</td><td class="num">598</td></tr>
+          <tr><td class="num">1</td><td class="num">473</td><td class="num">947</td></tr>
+          <tr><td class="num">2</td><td class="num">628</td><td class="num">1,258</td></tr>
+          <tr><td class="num">5</td><td class="num">1,049</td><td class="num">2,100</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.6rem">
+      <p>Set the sample size before you start. These are minimums, because errors come in groups.</p>
+      <p>Say if you count fields or rows. An assay row has four key fields: sample, from, to and value. If 1% of fields are wrong at random, 1 - 0.99<sup>4</sup> = 3.9% of rows contain an error.</p>
+
+      <h2>When is typing by hand better?</h2>
+      <p>Time both ways on ten pages. If AI plus checking takes as long, type. That is likely for a few holes or poor handwriting.</p>
+
+      <h2>Where do my logs go when I upload them?</h2>
+      <p>Private logs may fall under a contract or hold unannounced results. First ask who receives the file, how long they keep it, and if it can train a model. Our article on <a href="/blog/chatgpt-claude-for-geologists/">ChatGPT and Claude for geologists</a> compares the terms. If nothing may leave, use a program that runs on your own computer.</p>
+
+      <h2>Which products read paper drill logs?</h2>
+      <p>From the makers' own pages, read on December 28, 2026. Not a full list or ranking. We tested none of them, and we sell this as a service too.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Product</th><th>What its page describes</th><th>Price on that page</th></tr></thead>
+        <tbody>
+          <tr><th><a href="https://logdog.ai/" rel="noopener">LogDog</a></th><td>Drill logs, assessment files and assay certificates. Sends them to OpenAI, Anthropic and Google</td><td>$2.00 to $2.50 a page, in prepaid packs of 100 to 1,000</td></tr>
+          <tr><th><a href="https://www.geoclerk.com/drill-log-digitisation/" rel="noopener">GeoClerk</a></th><td>Historical exploration drilling data, linked to the source page</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.6rem">
+      <p>For engineering borehole logs, see <a href="https://www.rocscience.com/help/rslog/documentation/ocr/overview" rel="noopener">RSLog</a> (it does not extract graphic columns), <a href="https://boredm.com/product/ai-digitization.html" rel="noopener">BoreDM</a> and <a href="https://www.dataforensics.net/products/relog" rel="noopener">ReLog</a>. These pages give no full price.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+  <details class="faq"><summary>Should I translate the rock names or use modern codes? {{icon:plus}}</summary><div class="faq__a"><p>Not during extraction. Keep the original words, and put your code in another column.</p></div></details>
+  <details class="faq"><summary>What value do I give to "trace" or "nil"? {{icon:plus}}</summary><div class="faq__a"><p>Keep the word. For calculations, the person responsible for the data chooses a rule, such as half the detection limit, writes it down, and uses a new column.</p></div></details>
+  <details class="faq"><summary>Can digitized logs be used in a resource estimate? {{icon:plus}}</summary><div class="faq__a"><p>CIM's <a href="https://mrmr.cim.org/media/1163/cim-mineral-exploration-best-practice-guidelines-2018.pdf" rel="noopener">exploration guidelines</a> say the current operator must audit older data to accept responsibility for its use. The Qualified Person decides. See <a href="/blog/historic-drill-holes/">can you still use historic drill holes?</a></p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>More boxes than time?</h2>
+      <p>We turn old logs into checked tables, with the source page beside every value. Start with one small batch at a fixed price.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/historic-data-recovery/">See historic data recovery {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/historic-drill-holes/">Next: using old drill holes</a>
+      </div>
+    </div>
+  </div>
+</section>

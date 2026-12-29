@@ -1,0 +1,125 @@
+---
+url: /blog/qaqc-control-chart/
+title: QA/QC Control Chart Maker for Assays, Free | GeoMind AI
+description: Free QA/QC control chart maker for assay standards, blanks and duplicates. Paste results, see failures at 2 and 3 SD, bias, HARD and CV, and save the chart as PNG.
+crumb: QA/QC control chart maker
+nav: blog
+schema: article
+topic: tools
+order: 6
+card: Free QA/QC Control Chart Maker
+short: Paste your standards, blanks or duplicates. Get the chart and the failures.
+next: qaqc-mineral-exploration,drill-hole-database-checker,fire-assay-vs-photon-assay
+published: 2026-12-28
+updated: 2026-12-28
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Free tool</p>
+    <h1>QA/QC control chart maker: <em>standards, blanks, duplicates</em></h1>
+    <p class="lead">Paste your control sample results from Excel. You get the control chart, the list of failures with the reason for each, and an image for your report.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 28, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc" id="qc">
+      <h2>Make a control chart</h2>
+      <div class="form__two">
+        <div class="field"><label for="qc-mode">Type of control sample</label><select id="qc-mode"><option value="std">Standard (CRM)</option><option value="blk">Blank</option><option value="dup">Duplicate pairs</option></select></div>
+        <div class="field"><label for="qc-name">Name on the chart</label><input id="qc-name" type="text" value="Standard A"></div>
+        <div class="field"><label for="qc-unit">Unit</label><input id="qc-unit" type="text" value="ppm Au"></div>
+      </div>
+      <div class="form__two" id="qc-f-std">
+        <div class="field"><label for="qc-cert">Certified value</label><input id="qc-cert" type="text" inputmode="decimal" value="1.59"></div>
+        <div class="field"><label for="qc-sd">One standard deviation</label><input id="qc-sd" type="text" inputmode="decimal" value="0.038"></div>
+      </div>
+      <div class="form__two" id="qc-f-blk" hidden>
+        <div class="field"><label for="qc-det">Detection limit</label><input id="qc-det" type="text" inputmode="decimal" value="0.005"></div>
+        <div class="field"><label for="qc-times">Allowed, times detection</label><input id="qc-times" type="text" inputmode="decimal" value="5"></div>
+      </div>
+      <div class="form__two" id="qc-f-dup" hidden>
+        <div class="field"><label for="qc-hard">HARD limit <span>(%)</span></label><input id="qc-hard" type="text" inputmode="decimal" value="10"></div>
+        <div class="field"><label for="qc-floor">Lowest grade to use</label><input id="qc-floor" type="text" inputmode="decimal" value="0"></div>
+      </div>
+      <div class="field"><label for="qc-data">Results <span id="qc-hint">(one per line: sample, result, in time order)</span></label><textarea id="qc-data" spellcheck="false" style="min-height:11rem"></textarea></div>
+      <div class="calc__out" id="qc-out" aria-live="polite"></div>
+      <div class="btn-row dc__save" id="qc-save" hidden>
+        <button class="btn btn--primary" type="button" id="qc-png">Save as PNG</button>
+        <button class="btn btn--ghost" type="button" id="qc-svg">Save as SVG</button>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="caption">The results shown are made up and describe no real laboratory. The chart is drawn in your browser, and nothing you paste is sent to us.</p>
+
+      <h2>The short answer</h2>
+      <p>A QA/QC control chart shows the results of one control sample in the order they were analysed, with lines for the value you expect and for the limits. It is also called a Shewhart chart. For an assay standard, the lines are the certified value and 2 and 3 standard deviations (SD) on each side. The chart shows two things a table hides: single failures, and a slow drift.</p>
+
+      <h2>Which rules does it use?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Control sample</th><th>Failure</th><th>Warning or note</th></tr></thead>
+        <tbody>
+          <tr><th>Standard</th><td>One result beyond 3 SD, or two in a row beyond 2 SD on the same side</td><td>One result between 2 and 3 SD</td></tr>
+          <tr><th>Blank</th><td>Above the detection limit times the number you set</td><td>Results below detection are drawn at half the detection limit</td></tr>
+          <tr><th>Duplicate</th><td>Half absolute relative difference (HARD) above your limit</td><td>CV average as a root mean square, and mean HRD to show bias</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <p>These are common habits, not law. Where they come from, how many control samples to insert and what to do after a failure is in our guide to <a href="/blog/qaqc-mineral-exploration/">QA/QC in mineral exploration</a>.</p>
+
+      <h2>How do I read the shape of the chart?</h2>
+      <ul>
+        <li><b>One point far outside.</b> First ask if it is the wrong standard. In the example, one result is 0.51 where 1.59 is expected. If you also use a standard near 0.5, the label was probably swapped, and the lab did nothing wrong.</li>
+        <li><b>A step.</b> All results move up or down from one day on. Ask the laboratory what changed: a calibration, a flux, an instrument.</li>
+        <li><b>A slope.</b> Slow drift. Each result passes, and the last ones are still worse than the first.</li>
+        <li><b>All on one side of the line.</b> Bias. The results are inside the limits and too low or too high together.</li>
+        <li><b>Too good.</b> Hardly any scatter over many batches is worth a question too. A laboratory that recognises your standard may treat it with more care.</li>
+      </ul>
+
+      <h2>Which standard deviation should I type?</h2>
+      <p>Use the SD printed on the certificate for <b>your</b> method, not the 95% confidence interval, which is much narrower. Certificates print both, often in the same table, and they are easy to mix up. If you type the confidence interval, many good results fail.</p>
+      <p>The certificate SD describes the spread of results from many laboratories, usually after outliers were removed. After 20 or 30 results you have your own: the tool prints it beside the certified one. If yours is much larger, the laboratory repeats poorly. If it is much smaller, the certificate limits may be too wide to catch a problem.</p>
+
+      <h2>How do I do this in Excel?</h2>
+      <p>With standard results in column B, the certified value in E1 and the SD in E2, put the first formula in column C. For duplicates, the pairs are in columns F and G:</p>
+    </div>
+    <pre class="code"><code>distance in SD   =(B2-$E$1)/$E$2
+failure at 3 SD  =ABS(C2)&gt;3
+two in a row     =AND(ABS(C2)&gt;2,ABS(C3)&gt;2,C2*C3&gt;0)
+bias in %        =(AVERAGE(B:B)/$E$1-1)*100
+HARD of a pair   =ABS(F2-G2)/(F2+G2)*100</code></pre>
+    <div class="prose">
+      <p>Then draw a line chart with columns for the certified value and each limit. That is fine for one standard. With six standards, four elements and a new batch every week it takes hours, and that is when charts stop being made. Then it is time to let a script draw them from the database.</p>
+
+      <h2>What belongs next to the chart in a report?</h2>
+      <p>The name of the standard and its certificate, the method, the laboratory, the dates, the number of results, the limits, the failures, and <b>what was done about each failure</b>. The last part is what readers miss most. A chart with three red points and no explanation is worse than no chart.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>Can I paste straight from Excel? {{icon:plus}}</summary><div class="faq__a"><p>Yes. Copy the sample number and the result, or two columns of duplicate results, and paste. The tool reads the last number on each line, or the last two for duplicates. Headings are skipped, and lines without a result are listed so you can see what was left out. A decimal comma such as 1,60 works too. A result exactly on a limit counts as inside it.</p></div></details>
+<details class="faq"><summary>Should each standard have its own chart? {{icon:plus}}</summary><div class="faq__a"><p>Yes, one chart for each standard, element, method and laboratory. Mixed together, a problem in one hides behind the others.</p></div></details>
+<details class="faq"><summary>What HARD limit should I use for duplicates? {{icon:plus}}</summary><div class="faq__a"><p>It depends on the type of duplicate and the metal. Pulps should repeat better than field duplicates, and fine gold better than coarse gold. A common target for pulps is 90% of pairs within 10%. Set the limits before the results arrive.</p></div></details>
+<details class="faq"><summary>Why leave out low grades? {{icon:plus}}</summary><div class="faq__a"><p>Near the detection limit, a tiny difference is a large percentage: 0.006 against 0.009 is 20% HARD and means nothing. Many people start at about ten times the detection limit.</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Want these charts to make themselves?</h2>
+      <p>We connect your database to charts that update with every batch, and follow up each failure until it is closed.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/database-qaqc-management/">See database management {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/drill-hole-database-checker/">Next: check the whole database</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/qc-chart.js}}" defer></script>

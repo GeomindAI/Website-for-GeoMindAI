@@ -1,0 +1,232 @@
+---
+url: /blog/ai-core-logging/
+title: AI Core Logging: What It Does, How to Test It | GeoMind AI
+description: What AI core logging can do today from core photos and scanners, published accuracy on new core, the photos you need, and a fair blind trial on your own core.
+crumb: AI core logging
+nav: blog
+schema: article
+published: 2026-12-28
+updated: 2026-12-28
+topic: ai
+order: 6
+short: What software can log today, how it scored on new core, and how to test it on yours.
+next: ai-tools-for-geologists,core-logging-template,rqd-calculation
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Core logging</p>
+    <h1>AI core logging: <em>what it does, and how to test it</em></h1>
+    <p class="lead">What software can log, what still needs a geologist, and a blind trial to run before you pay.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 28, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose">
+      <h2>Can AI log drill core?</h2>
+      <p>Partly. AI core logging, or automated core logging, helps most with the repetitive part: cropping photos, assigning depths, measuring core pieces for RQD (rock quality designation) and sorting rock types it was taught. It is weaker on new rocks, and on telling a natural fracture from a drilling break. A geologist must still check it and decide what the rock means.</p>
+
+      <h2>What can AI log, and what still needs the core?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Task</th><th>AI, from photos or scans</th><th>Geologist, with the core</th></tr></thead>
+        <tbody>
+          <tr><th>Depths</th><td>Crops trays and rows, reads marks, gives each pixel a depth</td><td>Core loss, swapped pieces, wrong blocks</td></tr>
+          <tr><th>RQD and fractures</th><td>Finds breaks, measures the pieces</td><td>Final call on natural or drilling break, infill</td></tr>
+          <tr><th>Rock type</th><td>Sorts into the classes it was taught</td><td>New rocks, odd contacts, which came first</td></tr>
+          <tr><th>Alteration</th><td>Colour from photos, minerals from scans</td><td>Overprints, hardness, acid and magnet tests</td></tr>
+          <tr><th>Veins</th><td>Counts them, measures their area</td><td>Fill, sequence, link to grade</td></tr>
+          <tr><th>Structure</th><td>Angle to the core axis, if the trace is clear</td><td>Which structure it is, orientation line check</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose" style="margin-top:2.6rem">
+      <h3>What scanners add</h3>
+      <p><b>Hyperspectral</b> scanners measure light in many narrow bands, and the bands decide which minerals they see. On the <a href="https://www.wa.gov.au/organisation/department-of-mines-petroleum-and-exploration/geological-survey-of-western-australia/hylogger" rel="noopener">scanners used by Australian surveys</a>, visible to shortwave infrared finds mica, kaolin, chlorite and epidote. Quartz and feldspar need a thermal infrared sensor. If silica or feldspar alteration matters to you, ask for that sensor.</p>
+      <p><b>XRF</b> scanners read the chemistry of the core surface. Use it to guide sampling, not to replace assays (see <a href="/blog/portable-xrf-exploration/">the limits of portable XRF</a>).</p>
+
+      <h2>How accurate is machine learning on core photos?</h2>
+      <p>It depends on the test. If photos from one hole are in both the training and the test set, the model is tested on rock it has almost seen. A <b>new-hole test</b> keeps whole holes out. That is the number you need.</p>
+    </div>
+    <div class="table-wrap" style="max-width:56rem">
+      <table class="table table--article table--wide">
+        <thead><tr><th>Task and source</th><th>Published result</th><th>How it was tested</th><th>What it tells you</th></tr></thead>
+        <tbody>
+          <tr><th>Rock type, 3 classes (<a href="https://doi.org/10.26190/unsworks/24102" rel="noopener">UNSW thesis, 2022</a>)</th><td>99.6%, then 88.7%</td><td>Held-back 2 cm image crops, then 12 new trays, only some of them from a new hole</td><td>11 points lower on new trays. The new hole alone scored 91.6%, but in a formation the model knew. A simpler model fell from 89% to 13%</td></tr>
+          <tr><th>Rock type, 6 classes (<a href="https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.992442/full" rel="noopener">2022 paper</a>)</th><td>95%, then 63%</td><td>Test images from the same dataset, then core from another basin</td><td>Best of six models. A new district is a new problem</td></tr>
+          <tr><th>RQD (same UNSW thesis)</th><td>2.6% average error</td><td>540 sandstone rows of about 1 m, against hand measurements on the same photos. New holes or not: not stated</td><td>Measuring works in mostly sound rock, but every break counted, natural or not</td></tr>
+          <tr><th>Joints and RQD (<a href="https://papers.acg.uwa.edu.au/p/2645_74_Jaroling/" rel="noopener">2026 conference paper</a>)</th><td>46 to 56% accuracy</td><td>4 holes, against the manual log</td><td>In 42% of intervals the AI marked a joint the log did not have. Broad RQD zones still matched</td></tr>
+          <tr><th>Crack pixels (<a href="https://arxiv.org/abs/2608.12252" rel="noopener">2026 preprint</a>)</th><td>F1 score 0.86</td><td>Whole holes kept out</td><td>A fair split. Crack spacing itself was not tested</td></tr>
+          <tr><th>Veins (<a href="https://geoconvention.com/wp-content/uploads/abstracts/2023/90477-automated-vein-segmentation-and-ch.pdf" rel="noopener">2023 company abstract</a>)</th><td>77% of vein segments found</td><td>967 m of core. New holes or not: not stated</td><td>Average overlap with the labelled veins was only 36%, so check vein area</td></tr>
+          <tr><th>Minerals, hyperspectral (<a href="https://www.mdpi.com/2072-4292/12/7/1218" rel="noopener">2020 paper</a>)</th><td>Error 0.07, then 0.10 to 0.12</td><td>Random pixels, then a thin section the model had not seen, from the same core piece</td><td>Even within one piece of core, the error grew</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p class="caption">F1 combines "how many were found" and "how many calls were right"; 1 is perfect. The mineral error is on a scale from 0 to 1, for one of three methods on one of five core pieces; a second method did not get worse on that piece. The rocks differ, so do not rank the studies.</p>
+      <p>A warning: the "truth" is often one geologist's log, not the rock. In the four-hole study, the log had no field for natural or drilling breaks, so the comparison had to count both as joints.</p>
+      <p>Also, a general model needs local training. In a <a href="https://zenodo.org/records/7980756" rel="noopener">2023 study by a software maker</a>, a ready-made vein model reported, on average, about five times more vein in 14 holes than the retrained one. Gneiss confused it most. Labelling 60 core rows for the retraining took two geologists two to three hours.</p>
+
+      <h2>What photos do you need?</h2>
+      <p>This standard combines the guides of two software makers, <a href="https://help.datarock.com.au/knowledge-base/what-are-the-best-practices-for-core-photography" rel="noopener">Datarock</a> and <a href="https://help.seequent.com/Imago/en-GB/Content/guides/machine-learning-intro.htm" rel="noopener">Seequent (Imago)</a>, with the <a href="https://www.usbr.gov/tsc/techreferences/mands/geologyfieldmanual-vol1/chap10.pdf" rel="noopener">US Bureau of Reclamation field manual</a>.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Item</th><th>Do this</th></tr></thead>
+        <tbody>
+          <tr><th>When</th><td>After depths and drilling breaks are marked, before other writing and cutting</td></tr>
+          <tr><th>Framing</th><td>One whole tray, camera fixed straight above. Do not crop the edges</td></tr>
+          <tr><th>Light</th><td>Soft, even, always the same. No sun, no bare flash</td></tr>
+          <tr><th>Wet or dry</th><td>Both. For wet, a fine mist, no drops</td></tr>
+          <tr><th>Resolution</th><td>About 0.10 to 0.15 mm per pixel. A 1.5 m tray across 10,000 pixels is 0.15 mm</td></tr>
+          <tr><th>Colour and scale</th><td>A colour card and a scale bar in every photo</td></tr>
+          <tr><th>Depth blocks</th><td>Clean, upright, readable. Record core loss as from and to depths</td></tr>
+          <tr><th>Drilling breaks</th><td>An X on both sides of the break, in a colour used for nothing else</td></tr>
+          <tr><th>File name</th><td>Hole, tray, from, to, wet or dry: DDH1_001_5.00_10.65_W</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p>The crack study often missed cracks narrower than three pixels. At 0.15 mm per pixel, that is 0.45 mm. But software may shrink a photo before reading it (that study used 512 by 512 pixels), so ask what pixel size the model really sees.</p>
+
+      <h2>How do you run a fair blind trial?</h2>
+      <ol>
+        <li><b>Write your limits first</b> (table below).</li>
+        <li><b>Pick the blind holes.</b> Two or more whole holes the model never saw, one of them difficult.</li>
+        <li><b>Have two geologists log them separately.</b> Where they disagree with each other, you cannot blame the software for disagreeing too.</li>
+        <li><b>Freeze the code list.</b> Our <a href="/blog/core-logging-template/">logging template</a> has a sheet for the codes.</li>
+        <li><b>Send only photos and depths</b> for the blind holes. Get the result before you share your logs.</li>
+        <li><b>Compare metre by metre,</b> for each rock type.</li>
+        <li><b>Go back to the core</b> for the biggest disagreements. The AI may be right.</li>
+        <li><b>Count the hours,</b> corrections included.</li>
+      </ol>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>What to limit</th><th>Example limit, to replace with yours</th></tr></thead>
+        <tbody>
+          <tr><td>Each rock that controls ore</td><td>At least 80% of its metres found, and at least 80% of the metres given that name are right</td></tr>
+          <tr><td>Kappa, AI against geologist</td><td>No more than 0.10 below geologist against geologist</td></tr>
+          <tr><td>RQD</td><td>9 in 10 runs within 10 points, using <a href="/blog/rqd-calculation/">the same RQD rule</a></td></tr>
+          <tr><td>Fault zones longer than 1 m</td><td>None missed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p class="caption">Examples, not an industry standard. The person responsible sets them.</p>
+
+      <h2>A worked example: 88% agreement that still fails</h2>
+      <p>These logs are made up: 120 m of basalt (BAS), gabbro (GAB), sediment (SED) and three thin porphyry dykes (POR) that carry the ore. <b>Kappa</b> is agreement with chance removed: 0 is chance, 1 is perfect.</p>
+<pre class="code"><code># Python 3, nothing to install.
+# From, to, rock code. All three logs cover 60 to 180 m of the same blind hole.
+geologist = [(60,84,"BAS"),(84,90,"POR"),(90,118,"BAS"),(118,121,"POR"),
+             (121,150,"GAB"),(150,161,"SED"),(161,164,"POR"),(164,180,"SED")]
+ai        = [(60,85,"BAS"),(85,90,"POR"),(90,113,"BAS"),(113,148,"GAB"),
+             (148,180,"SED")]
+second    = [(60,84,"BAS"),(84,90,"POR"),(90,116,"BAS"),(116,118,"GAB"),
+             (118,121,"POR"),(121,149,"GAB"),(149,161,"SED"),(161,163,"POR"),
+             (163,180,"SED")]
+
+def compare(name, a, b):
+    rocks = sorted({r for *_, r in a + b})
+    m = {(x, y): 0 for x in rocks for y in rocks}
+    for f1, t1, r1 in a:                       # metres where both logs overlap
+        for f2, t2, r2 in b:
+            m[r1, r2] += max(0, min(t1, t2) - max(f1, f2))
+    n = sum(m.values())
+    row = {r: sum(m[r, y] for y in rocks) for r in rocks}
+    col = {r: sum(m[x, r] for x in rocks) for r in rocks}
+    agree = sum(m[r, r] for r in rocks) / n
+    chance = sum(row[r] * col[r] for r in rocks) / n**2
+    print(name, "| rows = geologist, metres")
+    print("     " + "".join(f"{r:&gt;5}" for r in rocks) + "  found")
+    for r in rocks:
+        print(f"{r:&gt;5}" + "".join(f"{m[r, y]:5}" for y in rocks)
+              + f"{m[r, r] / row[r]:7.0%}")
+    print(f"agreement {agree:.1%}, by chance {chance:.1%}, "
+          f"kappa {(agree - chance) / (1 - chance):.2f}\n")
+
+compare("AI", geologist, ai)
+compare("Second geologist", geologist, second)</code></pre>
+      <p>Output:</p>
+<pre class="code"><code>AI | rows = geologist, metres
+       BAS  GAB  POR  SED  found
+  BAS   47    5    0    0    90%
+  GAB    0   27    0    2    93%
+  POR    1    3    5    3    42%
+  SED    0    0    0   27   100%
+agreement 88.3%, by chance 30.8%, kappa 0.83
+
+Second geologist | rows = geologist, metres
+       BAS  GAB  POR  SED  found
+  BAS   50    2    0    0    96%
+  GAB    0   28    0    1    97%
+  POR    0    0   11    1    92%
+  SED    0    0    0   27   100%
+agreement 96.7%, by chance 30.5%, kappa 0.95</code></pre>
+      <p>The AI's kappa is 0.83. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3900052/" rel="noopener">commonly quoted scale</a> calls that "almost perfect". Yet it found only 5 of 12 m of porphyry and missed two of three dykes. It fails the first limit, on metres found, and the second too: 0.83 is 0.12 below the second geologist's 0.95. Read the row for the rock that matters.</p>
+
+      <h2>How should AI logs go into the database?</h2>
+      <p>Beside the geologist's log, never on top of it:</p>
+      <ul>
+        <li><b>Use a separate table:</b> hole, from, to, result, confidence, software and model version, run date, photo file.</li>
+        <li><b>Add review fields:</b> accepted, changed or rejected, by whom, and when.</li>
+        <li><b>Never overwrite a run.</b> A new run adds new rows.</li>
+        <li><b>Export the raw result before correcting it.</b> In Imago, <a href="https://help.seequent.com/Imago/en-GB/Content/guides/image-analysis.htm" rel="noopener">edits save automatically and cannot be undone</a>.</li>
+        <li><b>Name the official log.</b> Models and reports read only from the reviewed one.</li>
+      </ul>
+      <p>In a public technical report, the <a href="/blog/ni-43-101-qualified-person/">Qualified Person</a> decides if the data can be used.</p>
+
+      <h2>What does AI core logging software claim to do?</h2>
+      <p>From the makers' pages, read December 28, 2026. We did not test them for this article. None of these pages shows a price. Rami has <a href="/about/">worked at Seequent</a>, which makes Imago.</p>
+      <ul>
+        <li><a href="https://koregeosystems.com/digital-core-logging/" rel="noopener">KORE Spector Geo</a>: photos; cropping, fractures, RQD, rock type.</li>
+        <li><a href="https://help.seequent.com/Imago/en-GB/Content/guides/image-analysis.htm" rel="noopener">Seequent Imago Image Analysis</a>: photos; natural and mechanical breaks, RQD, fracture count, core condition, colour.</li>
+        <li><a href="https://datarock.com.au/how-to-take-an-analytics-ready-core-photograph/" rel="noopener">Datarock</a>: photos; rock type, alteration, veins, RQD, fractures.</li>
+        <li><a href="https://www.geologicai.com/logging/" rel="noopener">GeologicAI</a>: scanners with XRF, hyperspectral and laser; site-specific rock types, minerals, RQD.</li>
+        <li><a href="https://weare.science/magicore/" rel="noopener">Magicore</a>: phone photos; RQD, fracture frequency, angle to core axis. It states 93% accuracy for RQD and fracture frequency, and 77% for natural and artificial fractures. The page does not say how these were measured, and advises checking the results on your own photos.</li>
+      </ul>
+
+      <h3>Questions to ask a vendor</h3>
+      <ul>
+        <li>What is your accuracy on whole new holes, for each rock type?</li>
+        <li>How do you separate natural breaks from drilling breaks?</li>
+        <li>How many labelled metres do you need, and who labels them?</li>
+        <li>Can it answer "unknown" for a rock it has never seen?</li>
+        <li>Can we export every interval, with confidence and model version?</li>
+        <li>Who owns our photos and labels, and will you train models for others with them?</li>
+        </ul>
+
+      <h2>When is it worth it?</h2>
+      <p>In 2021, consultants at <a href="https://www.srk.com/en/publications/automated-logging-using-core-photographs-recent-developments-and-implications-for-core-logging" rel="noopener">SRK</a> saw the best fit where there is a lot of core and the geology is well understood, and a poor fit where it is still being worked out. For a first program of a few holes, log by hand and take excellent photos. For hundreds of old holes with uneven logs, run a trial.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+      <details class="faq"><summary>Can AI see gold in core photos? {{icon:plus}}</summary><div class="faq__a"><p>Do not count on it. <a href="https://www.geologicai.com/logging/" rel="noopener">GeologicAI</a> offers models trained on a site's own data to predict where gold is likely. That can guide sampling, but it is not an assay.</p></div></details>
+      <details class="faq"><summary>Are phone photos good enough? {{icon:plus}}</summary><div class="faq__a"><p>Makers disagree. Magicore says it works from phone photos. Datarock <a href="https://datarock.com.au/reviewing-common-core-photography-setups/" rel="noopener">does not recommend</a> handheld devices. Test yours.</p></div></details>
+      <details class="faq"><summary>Can I use it on old core photos? {{icon:plus}}</summary><div class="faq__a"><p>Often, if you can see the feature yourself and know the tray depths. Try 10 trays per drilling year first. Expect trouble with colour, core loss and unmarked drilling breaks.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Thinking about a trial?</h2>
+      <p>We help teams set the limits, run the comparison and store the result beside their own logs.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/ai-for-exploration-teams/">See AI setup and training {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/ai-in-geology/">Next: AI in geology</a>
+      </div>
+    </div>
+  </div>
+</section>
