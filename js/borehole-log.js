@@ -220,7 +220,7 @@
     // the blows of a probe, of a ring sampler or of a spoon wider than 2 inches are no N value
     if (/^(dcp|dcpt|dpsh|dph|dpm|dpl|dpg|dp|probe)\b|dynamic (cone|prob)|mackintosh|wildcat|^(tcp|bpt|lpt|vst|vs|fvt|fv|vane)\b|becker|texas cone|\bvane\b|large penetration/.test(t)) return 'probe';
     if (/^(2\.5|3(\.0)?|3\.5)\s*(-?\s*in\w*\.?|"|''|\u201D)?\s*(-\s*)?(o\.?d\.?\s*)?(ss|split|spoon)\b/.test(t)) return 'liner';
-    if (/^(ss|spt|sp|ds|std|spoon)\b|split|standard pen|^s\/?s$|^s-?pt/.test(t)) return 'spt';
+    if (/^(ss|spt|sp|ds|std|spoon)\b|split|standard pen|^s\/?s$|^s-?pt|(?:^|[\s\/_(-])spt\b/.test(t)) return 'spt';
     if (/^(mc|ca|cal|cr|ring|liner|mcs|cms|cmss|rs|rg|ds?&?m)\b|\bmod\.?[\s-]*cal|california|modified|dames|ring|liner/.test(t)) return 'liner';
     if (/^(st|sh|u|ud|ut|uw|uf|tw|to|pt|os|p|ut?\s?\d+|tube|shelby)\b|shelby|tube|undisturbed|piston|osterberg|^(twt|tws|twst)\b|thin[- ]?wall|pitcher|dennison|denison/.test(t)) return 'tube';
     if (/^(rc|core|cs|c|cr|nq|hq|pq|bq|nx|bx|hx|run|rock|dc)\b|core|coring|^[nhpb]q/.test(t)) return 'core';
@@ -286,7 +286,9 @@
 
   // ------------------------------------------------------------------ what a sample, a water level or a piece of a well says
   function some(v) { return v != null && v !== ''; }
-  function show(v, d) { if (v == null || v === '') return ''; return typeof v === 'number' ? (d == null ? String(+v.toPrecision(11)) : v.toFixed(d)) : String(v); }
+  // 786.15 is stored a hair below, so toFixed(1) says 786.1. Half goes up, as by hand.
+  function fixed(v, d) { var p = Math.pow(10, d); return ((v < 0 ? -1 : 1) * Math.round(+(Math.abs(v) * p).toPrecision(12)) / p).toFixed(d); }
+  function show(v, d) { if (v == null || v === '') return ''; return typeof v === 'number' ? (d == null ? String(+v.toPrecision(11)) : fixed(v, d)) : String(v); }
   // Without a type the letters of the number tell it: SS-1 is a split spoon, ST-2 a tube.
   function kindOf(p) { var k = sampler(p.type), m; if (k === 'other' && !clean(p.type).trim() && (m = /^([A-Za-z]{2,5})[\s\-_.]*\d*[A-Za-z]?$/.exec(clean(p.no).trim()))) return sampler(m[1]); return k; }
   // The blows of a sample: the text to print, the N value (N as text, n as a number) and whether it may stand in the graph. Only a split spoon gives an N value:

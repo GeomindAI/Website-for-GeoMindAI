@@ -1024,3 +1024,20 @@ pre.code code { font: inherit; color: inherit; }
   .table--stack tr:has(> th[colspan]) { padding: 0; }
   .table--stack tbody th[colspan] { padding: 0.8rem 1rem; }
 }
+
+/* ---------- 3D model viewer (/blog/omf-dxf-model-viewer/): additions to the drill hole viewer above ---------- */
+.hv__now{position:relative}
+.hv__now.is-busy{padding-bottom:.9rem}
+.hv__now.is-busy::before{content:"";position:absolute;left:0;right:0;bottom:.25rem;height:4px;border-radius:2px;background:var(--line-2)}
+.hv__now.is-busy::after{content:"";position:absolute;left:0;bottom:.25rem;height:4px;width:var(--p,100%);border-radius:2px;background:var(--green);transition:width .2s}
+.hv__now.is-busy.is-open::after{width:30%;animation:hv-run 1.3s ease-in-out infinite alternate}
+@keyframes hv-run{from{left:0}to{left:70%}}
+@media (prefers-reduced-motion:reduce){.hv__now.is-busy.is-open::after{width:100%;animation:none;opacity:.5}}
+.hv__made{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .9rem;font-size:.92rem}
+.hv__made [aria-pressed=true]{border-color:currentColor;font-weight:650}
+/* ---------- both viewers: what became of every row and column, and the list of number columns ---------- */
+.hv__fate{margin:.35rem 0 0;font-size:.88rem;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.hv__many{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:0 1rem}
+.hv__many .hv__tick{min-width:0;overflow-wrap:anywhere}
+/* An iPhone enlarges the page when a field with letters below 16 px is tapped */
+@media (max-width: 760px) { .calc input:not([type=file]):not([type=checkbox]):not([type=radio]), .calc select, .calc textarea { font-size: 16px; } }

@@ -223,6 +223,11 @@
     // British: six counts of 75 mm, two for seating and four for the test. The names go 1st to 6th, or S1 S2 N1 N2 N3 N4, or 75 mm six times.
     for (var s6 = 0; s6 + 6 <= cols.length && !c.blow.length; s6++) { if (SIX(cols.slice(s6, s6 + 6)) && [0, 1, 2, 3, 4, 5].every(function (k) { return !taken[s6 + k] && whole(t, s6 + k) > 0.7; })) { for (var k6 = 0; k6 < 6; k6++) { c.blow.push(s6 + k6); taken[s6 + k6] = 1; } q.ends = true; } }
     if (!c.blow.length) cols.forEach(function (n, i) { if (!taken[i] && forms(cols)[i].some(function (p) { return BLOW.some(function (x) { return x.test(p); }); })) { c.blow.push(i); taken[i] = 1; } });
+    // "SPT" alone, or "Std. Pen.": the values say whether it is the blow count or the N value
+    if (!c.blow.length && find(cols, 'blows', taken) < 0 && find(cols, 'n', taken) < 0) cols.some(function (x, i) {
+      if (taken[i] || !/^(?:spt|sptdata|sptn|stdpen\w*|standardpen\w*|sptresults?|spttest)$/.test(plain(bare(x)))) return false; var v = t.rows.map(function (r) { return word(r[i]); }).filter(Boolean), part = v.filter(function (w) { return /^\d+(?:\s*[-\/,]\s*\d+)+|^wo[hr]\b|\d\s*\/\s*\d/i.test(w); }).length, one = v.filter(function (w) { return /^(?:n\s*=?\s*)?[<>]?\d+\+?$/i.test(w); }).length;
+      var role = !v.length ? '' : part > v.length / 2 ? 'blows' : one > v.length / 2 ? 'n' : ''; if (!role) return false; c[role] = i; taken[i] = 1; return true;
+    });
     // the drives under other headings, or under one heading that covers three cells
     if (c.blow.length < 2) { var run = [], was = 0; cols.forEach(function (n, i) { var s = taken[i] && c.blow.indexOf(i) < 0 ? 0 : stepOf(n); if (s && s === was + 1 && (!run.length || run[run.length - 1] === i - 1) && whole(t, i) > 0.7) { run.push(i); was = s; } else if (run.length < 2) { run = s === 1 && whole(t, i) > 0.7 ? [i] : []; was = run.length; } }); if (run.length > 1) { c.blow = run; run.forEach(function (i) { taken[i] = 1; }); q.ends = true; } }
     if (!c.blow.length || c.blow.length === 1) { var b0 = c.blow.length ? c.blow[0] : find(cols, 'blows', taken); if (b0 >= 0 && whole(t, b0) > 0.7) { var more = [b0], base0 = word(cols[b0]); for (var bi = b0 + 1; bi < cols.length && more.length < 4; bi++) { var nm = word(cols[bi]); if (taken[bi] || !(/^Column \d+$/.test(nm) || nm.replace(/ \(\d\)$/, '') === base0) || !(whole(t, bi) > 0.7)) break; more.push(bi); } if (more.length > 2) {
@@ -310,7 +315,8 @@
     return q;
   }
   // British tables give the depth to the base of each layer, with its thickness beside it: every depth is the one above plus the thickness.
-  function based(q) { var was = {}, yes = 0, no = 0; q.t.rows.forEach(function (r) { var h = q.c.hole == null ? '-' : key(r[q.c.hole]), d = value(q, 'top', r), t = value(q, 'thick', r); if (!h || d == null || !(t > 0)) return; if (Math.abs((was[h] || 0) + t - d) < 0.021) yes++; else no++; was[h] = d; }); return yes > no; }
+  // A layer that starts at 0, or a column that says "top" or "from", settles it: with layers of equal thickness the sum fits both ways.
+  function based(q) { if (/^(?:top|from|start|begin)|(?:top|from|start)(?:ft|m)?$/.test(plain(q.t.columns[q.c.top]))) return false; var was = {}, yes = 0, no = 0, zero = false; q.t.rows.forEach(function (r) { var h = q.c.hole == null ? '-' : key(r[q.c.hole]), d = value(q, 'top', r), t = value(q, 'thick', r); if (!h || d == null || !(t > 0)) return; if (d === 0) zero = true; if (Math.abs((was[h] || 0) + t - d) < 0.021) yes++; else no++; was[h] = d; }); return !zero && yes > no; }
   // The share of the rows that hold one of these words.
   function share(t, re) { var n = 0, hit = 0; t.rows.slice(0, 400).forEach(function (r) { var w = r.filter(function (v) { return typeof v === 'string' && /[a-z]{3}/i.test(v); }).join(' '); if (!w) return; n++; if (re.test(w)) hit++; }); return n ? hit / n : 0; }
   function longer(t, i) { return part(t, i, function (v) { return v.length > 12 && /[a-z]{3}/i.test(v) && !/while|during|after|before|drill|hour|encounter|measured|reading|static/i.test(v); }) > 0.5; }
