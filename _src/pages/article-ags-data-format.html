@@ -10,7 +10,7 @@ updated: 2026-12-30
 topic: software
 order: 3
 short: The file format explained, with a small reader in Python.
-next: gint-end-of-life,holebase-end-of-support,python-for-geologists
+next: ags-to-excel,gint-end-of-life,python-for-geologists
 ---
 <section class="page-hero">
   <div class="wrap">
@@ -101,6 +101,7 @@ next: gint-end-of-life,holebase-end-of-support,python-for-geologists
         <li><b><a href="https://www.ags.org.uk/data-format/ags-validator/" rel="noopener">AGS Validator</a></b>, the AGS's own Windows program. Version 3.2 (June 2026) checks 4.0.3 to 4.2 and converts to spreadsheet, CSV, JSON, SQLite and GeoPackage. Its GeoPackage export works only with British grid coordinates.</li>
         <li><b><a href="https://agsapi.bgs.ac.uk/" rel="noopener">British Geological Survey web tool</a></b>. Checks and converts to and from Excel in the browser, up to 50 MB. Your file is sent to its server, and the page says that files are not stored.</li>
         <li><b><a href="https://pypi.org/project/python-ags4/" rel="noopener">python-ags4</a></b>, the official Python library. It reads, checks and writes AGS4 files.</li>
+        <li><b><a href="/blog/ags-to-excel/">Our AGS viewer</a></b>. Opens AGS 4 and the old AGS 3 in your browser, draws the borehole logs, lists gaps, overlaps and other mistakes in the data, and saves to Excel. Nothing is uploaded. It does not replace the official validator.</li>
       </ul>
       <p>Be careful when you open the text directly in Excel. It can <a href="https://support.microsoft.com/en-gb/excel/set-automatic-data-conversions" rel="noopener">drop leading zeros and turn some codes into dates</a>. Convert first, and keep hole and sample numbers as text.</p>
 
@@ -109,7 +110,7 @@ next: gint-end-of-life,holebase-end-of-support,python-for-geologists
         <li><b>Find the version.</b> Look for TRAN_AGS in the TRAN group.</li>
         <li><b>Choose a checker that knows it.</b> On December 26, 2026 the British Geological Survey tool offered 4.0.3 to 4.1.1 in its menu, not 4.2. For 4.2, use the desktop validator.</li>
         <li><b>Fix errors in the source system</b> and export again. A hand edit is lost at the next export.</li>
-        <li><b>Check the geology yourself.</b> The AGS says its validator tests the format, not whether the data is accurate. A hole in the wrong place can pass. Look for gaps, overlaps, samples below the end of the hole, and a hole far from the others.</li>
+        <li><b>Check the geology yourself.</b> The AGS says its validator tests the format, not whether the data is accurate. A hole in the wrong place can pass. <a href="/blog/ags-to-excel/">Our viewer</a> looks for that kind of mistake: gaps, overlaps, samples below the end of the hole, a hole far from the others.</li>
       </ol>
       <p>If the data belongs to a client, check that you may upload it before using any web tool.</p>
 

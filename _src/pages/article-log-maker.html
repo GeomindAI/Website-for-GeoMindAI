@@ -1,0 +1,120 @@
+---
+url: /blog/boring-log-generator/
+title: Boring Log Generator: Free Borehole Logs to PDF | GeoMind AI
+description: Make a boring log in your browser: type or paste layers, SPT blows and water, add your logo, save as PDF. Opens Excel, gINT and AGS files. Free, no account.
+crumb: Boring log generator
+nav: blog
+schema: article
+topic: tools
+order: 7
+card: Free Boring Log Generator
+short: Type or paste layers and SPT blows. Get a scaled log as PDF, with your logo.
+next: gint-file-viewer,gint-end-of-life,ags-data-format
+published: 2026-12-30
+updated: 2026-12-30
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Free tool</p>
+    <h1>Boring log generator: <em>type&nbsp;it, check&nbsp;it, save&nbsp;the&nbsp;PDF</em></h1>
+    <p class="lead">Enter the layers, samples and water levels of a hole, or paste them from Excel. The log is drawn beside you as you type, to scale, with soil patterns and an SPT graph. Then save it as PDF with your own logo. No account, and your data stays on your computer.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo. (Ontario)</a> &middot; December 30, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc calc--wide calc--full" id="lm">
+      <h2>Make your log</h2>
+      <div class="lm__open" id="lm-drop">
+        <input type="file" id="lm-input" multiple accept=".xlsx,.xlsm,.csv,.tsv,.txt,.gpj,.mdb,.accdb,.ags">
+        <label class="btn btn--ghost" for="lm-input">Open a file</label>
+        <p>Excel (.xlsx), CSV, gINT (.gpj) or AGS. Or start with our <a href="/assets/downloads/boring-log-template.xlsx" download>Excel template</a>. <b>Nothing is uploaded.</b></p>
+      </div>
+      <div class="calc__out" id="lm-msg" aria-live="polite" style="margin-top:0"></div>
+      <div id="lm-app" hidden></div>
+      <noscript><p>This tool needs JavaScript.</p></noscript>
+    </div>
+    <div class="prose">
+      <h2>The short answer</h2>
+      <p>A boring log is a scaled drawing of what a drill hole went through: layers with their depths, soil symbol and description, the samples with their blow counts, and the water level. This page draws one from a short table. You type or paste the numbers, it draws the log, points out gaps and depths that cannot be right, and saves a PDF. It is free, has no limit on holes, and needs no account.</p>
+
+      <h2>How do you make a boring log here?</h2>
+      <ol>
+        <li><b>Name the hole</b> and give its total depth. Fill in only the heading fields you use. The log always shows project, location, total depth, start date and logged by. Any other field you leave empty is left off. If you give the ground elevation, the log shows the elevation of each layer beside its depth. For an angled hole, add the dip, and the elevations follow it.</li>
+        <li><b>Add the layers:</b> from, to and description. The page reads the soil symbol out of the description, so "Silty SAND (SM), grey" gets the SM pattern. If the description names no symbol, the page works it out from the words and marks it with a star on the log. You can also choose the symbol yourself.</li>
+        <li><b>Add the samples.</b> Type blows the way they are written in the field, such as 4-6-8. The N value, 14, is worked out for you. 50/4 is drawn as a refusal.</li>
+        <li><b>Add water levels, a well and remarks,</b> if there are any.</li>
+        <li><b>Choose the layout,</b> add your logo, and save one log or all of them as PDF.</li>
+      </ol>
+      <p>To paste a table, copy the cells in Excel, click a cell of the table here and paste. If you copy the heading row too, each column finds its own place, and rows that belong to another hole go to that hole. Without a heading row, keep the columns in the same order as here. "Undo" takes a paste back.</p>
+
+      <h2>Which layouts are there?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Layout</th><th>What it shows</th></tr></thead>
+        <tbody>
+          <tr><th>American boring log</th><td>USCS symbol and pattern, sample type and number, blows per 6 inches, N value, recovery and RQD, moisture and Atterberg limits, a graph of N with depth, water and well. Feet or metres</td></tr>
+          <tr><th>British borehole log</th><td>British soil and rock patterns, sample type and number, SPT results, water strikes, installation. Made for metres and A4</td></tr>
+          <tr><th>Mining strip log</th><td>Rock type, description, recovery and RQD as bars, assays. For drill core</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <p>Columns without data are left out, so the description gets the space. You can switch each column on or off. If something does not fit on the page, the tool says what it left out.</p>
+
+      <h2>What does it check?</h2>
+      <p>These are mistakes that a reviewer would send back. The list under the log shows them while you type:</p>
+      <ul>
+        <li>a gap or an overlap between two layers;</li>
+        <li>a layer, a sample or a water level that goes deeper than the hole;</li>
+        <li>an N value that does not match the blow counts;</li>
+        <li>a symbol that contradicts the description, such as CH for a silty sand;</li>
+        <li>a plastic limit above the liquid limit;</li>
+        <li>blow counts that are all 0, or 50 blows without the distance.</li>
+      </ul>
+      <p>It cannot know whether the soil was described correctly. That stays with the person who logged the hole and the person who signs.</p>
+
+      <h2>Can you start from Excel, gINT or AGS?</h2>
+      <p>Yes. Open the file at the top of the tool.</p>
+      <ul>
+        <li><b>Excel or CSV:</b> one sheet for the holes, one for the layers, one for the samples. The <a href="/assets/downloads/boring-log-template.xlsx" download>free template</a> has the headings and an example. Your own headings often work too: "Boring No.", "Top depth", "Soil description", "Blows/6 in" and many others are recognised. So are two common habits: one sheet for each hole, and "0 - 1.5" in one cell.</li>
+        <li><b>gINT:</b> a .gpj project opens directly. You can then correct it and print a new log. To see all of its tables, use the <a href="/blog/gint-file-viewer/">gINT file viewer</a>.</li>
+        <li><b>AGS:</b> version 3 and version 4 files.</li>
+      </ul>
+
+      <h2>Where is my work kept?</h2>
+      <p>In your own browser, on this computer. Come back tomorrow and it is still here, unless the browser was told to forget its data. Safari can also delete it after a week without a visit to this page. For anything important use "Save the data to Excel". That file holds everything except the logo, and you can open it here again on any computer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>Is it really free? {{icon:plus}}</summary><div class="faq__a"><p>Yes. There is no paid version, no watermark and no limit on the number of holes. A small line at the foot says where the log was made. You can switch it off under "Layout, logo and columns".</p></div></details>
+<details class="faq"><summary>Can I use the log in an engineering report? {{icon:plus}}</summary><div class="faq__a"><p>That is for the responsible engineer or geologist to decide. Many clients and state agencies ask for their own form or their own file. Check what your client wants first. The PDF is made for print and holds real text, so it can be searched and copied.</p></div></details>
+<details class="faq"><summary>What is the difference between a boring log and a borehole log? {{icon:plus}}</summary><div class="faq__a"><p>Only the word. "Boring log" is usual in the United States, "borehole log" in Canada, the United Kingdom and Australia. A hole dug with an excavator gets a test pit log, or trial pit log in the UK. It can be made here as well: leave the sample blows empty.</p></div></details>
+<details class="faq"><summary>How is the N value worked out? {{icon:plus}}</summary><div class="faq__a"><p>A split spoon is driven in three steps of 6 inches (150 mm). N is the sum of the last two: 4-6-8 gives 14. The first step is not counted because the bottom of the hole is disturbed. The number is not corrected for energy or depth.</p></div></details>
+<details class="faq"><summary>Can you make it look like our own log form? {{icon:plus}}</summary><div class="faq__a"><p>Yes, as paid work. We rebuild your form once, with your headings, symbols and notes, so that it prints from your own data. <a href="/contact/?service=boreholes">Ask about your form</a>.</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Your own form, from your own data</h2>
+      <p>If your clients expect the log they know, or an agency wants its own format, we build the small tool that prints it. It belongs to you, and it runs without a subscription.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/for/geotechnical-firms/">What we do for geotechnical firms {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/gint-file-viewer/">Next: gINT file viewer</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/geo-files.js}}" defer></script>
+<script src="{{asset:/js/borehole-read.js}}" defer></script>
+<script src="{{asset:/js/borehole-log.js}}" defer></script>
+<script src="{{asset:/js/bore-open.js}}" defer></script>
+<script src="{{asset:/js/log-maker.js}}" defer></script>
+<script src="{{asset:/js/hand-over.js}}" defer></script>

@@ -10,7 +10,7 @@ updated: 2026-12-30
 topic: software
 order: 2
 short: The dates, how to get your data out, and what to move to.
-next: gint-vs-openground,gint-dot-requirements,holebase-end-of-support
+next: gint-file-viewer,gint-vs-openground,gint-dot-requirements,boring-log-generator
 ---
 <section class="page-hero">
   <div class="wrap">
@@ -80,7 +80,8 @@ next: gint-vs-openground,gint-dot-requirements,holebase-end-of-support
       <p>Inside gINT, the Kentucky manual uses File, Import/Export, Export to Excel to send out one table. For an archive, a script is safer because it takes every table.</p>
 
       <h2>How do you export every table without gINT?</h2>
-      <p>This PowerShell script opens a <b>copy</b> of the project as read-only and writes one CSV per table. It needs Windows and the 64-bit Access driver, which comes with the free <a href="https://support.microsoft.com/en-us/access/download-and-install-microsoft-365-access-runtime" rel="noopener">Microsoft 365 Access Runtime</a>. Read Microsoft's compatibility notes there first if Office is already installed. The script cannot open projects saved in the Access 97 format.</p>
+      <p>The quick way is our free <a href="/blog/gint-file-viewer/">gINT file viewer</a>. It opens .gpj, .gdt and .glb files in your browser, draws the logs, lists the problems it finds, and saves every table of a project to Excel or CSV. From a whole folder it saves the holes, layers, samples and water levels of all projects in one workbook. Nothing is uploaded.</p>
+      <p>If you prefer a script that you can read and run yourself, this PowerShell script opens a <b>copy</b> of the project as read-only and writes one CSV per table. It needs Windows and the 64-bit Access driver, which comes with the free <a href="https://support.microsoft.com/en-us/access/download-and-install-microsoft-365-access-runtime" rel="noopener">Microsoft 365 Access Runtime</a>. Read Microsoft's compatibility notes there first if Office is already installed. The script cannot open projects saved in the Access 97 format. Use the viewer for those.</p>
 <pre class="code"><code>$ErrorActionPreference = "Stop"
 $file = "$PWD\copy-of-project.gpj"
 $out  = "$PWD\export"
@@ -133,6 +134,7 @@ PROJECT      1 rows,   1 in the CSV</code></pre>
 
       <h2>Will your log templates move too?</h2>
       <p>Get this answer in writing. For OpenGround, the May 2025 announcement says gINT configuration and report templates are not compatible. Bentley's current product page says there are tools to migrate both projects and libraries. Send any vendor your real .glb and ask for one finished log back. Compare it line by line with your PDF.</p>
+      <p>For a small job you may not need a new system at all. Our free <a href="/blog/boring-log-generator/">boring log generator</a> opens a gINT project, an AGS file or an Excel sheet and prints a finished log as PDF, with your logo.</p>
 
       <h2>gINT migration checklist</h2>
       <ol>
@@ -170,7 +172,7 @@ PROJECT      1 rows,   1 in the CSV</code></pre>
       <p>We turn old project files, logs and PDFs into one checked set of tables that does not depend on one program. You start with one project, at a fixed price.</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="/for/geotechnical-firms/">See how it works {{icon:arrow}}</a>
-        <a class="btn btn--ghost" href="/contact/?service=boreholes">Ask a question</a>
+        <a class="btn btn--ghost" href="/blog/gint-file-viewer/">Open a gINT file now</a>
       </div>
     </div>
   </div>

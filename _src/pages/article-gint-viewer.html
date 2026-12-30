@@ -1,0 +1,128 @@
+---
+url: /blog/gint-file-viewer/
+title: gINT File Viewer: Open .gpj Files Free, No Upload | GeoMind AI
+description: Open a gINT .gpj file without gINT. See the boring logs, every table, a map and the mistakes, then save to Excel, CSV or PDF. Free, in your browser, no upload.
+crumb: gINT file viewer
+nav: blog
+schema: article
+topic: tools
+order: 6
+card: Free gINT File Viewer
+short: Open a .gpj without gINT. See the logs and every table, and save them.
+next: gint-end-of-life,ags-data-format,drill-hole-database-checker
+published: 2026-12-30
+updated: 2026-12-30
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Free tool</p>
+    <h1>gINT file viewer: <em>open a .gpj without gINT</em></h1>
+    <p class="lead">Drop in a gINT project. See its boring logs, every table, a map of the holes and a list of mistakes, then save them to Excel, CSV or PDF. It runs in your browser, on Windows or Mac. Your file is not uploaded.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo. (Ontario)</a> &middot; December 30, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc calc--wide" id="bv" data-example="/assets/examples/made-up-pump-station.gpj">
+      <h2>Open your file</h2>
+      <div class="dc__drop" id="bv-drop">
+        <input type="file" id="bv-input" multiple accept=".gpj,.gdt,.glb,.mdb,.accdb,.ags,.xlsx,.xlsm,.csv,.txt">
+        <label class="btn btn--primary" for="bv-input">Choose files</label>
+        <p>or drop them here: one .gpj, or a whole folder.</p>
+        <p class="dc__dir"><input type="file" id="bv-dir" webkitdirectory multiple><label class="bv__link" for="bv-dir">Choose a folder instead</label></p>
+        <p><b>Your files stay on your computer.</b> Nothing is uploaded. No account.</p>
+      </div>
+      <div class="calc__out" id="bv-msg" aria-live="polite" style="margin-top:0"></div>
+      <form class="bv__pass" id="bv-pass" hidden>
+        <div class="field"><label for="bv-word">Password of <b id="bv-passname"></b></label><input id="bv-word" type="password" autocomplete="off"></div>
+        <p class="calc__msg" id="bv-passmsg" aria-live="polite" style="color:var(--coral)"></p>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Open it</button><button class="btn btn--ghost" type="button" id="bv-skip">Leave it out</button></div>
+      </form>
+      <div id="bv-app" hidden></div>
+    </div>
+    <div class="prose">
+      <p class="caption">The example is made up, and its mistakes were planted. The logs are drawn by this page from the data in the file. They are not the logs your firm issued.</p>
+
+      <h2>The short answer</h2>
+      <p>A .gpj file is a gINT project. Inside, it is a Microsoft Access database: tables of holes, layers, samples and tests. So you do not need gINT to read it. This page has its own reader for that format. It opens old and new projects, shows what is in them, and lets you take every table out in formats that most programs can open. Pictures stored in a project are not exported.</p>
+
+      <h2>What can you do with the file here?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Part</th><th>What you get</th></tr></thead>
+        <tbody>
+          <tr><th>Logs</th><td>Each hole drawn to scale as an American boring log, a British borehole log or a mining strip log, with soil patterns, samples, blow counts, water and well. Save one or all as PDF</td></tr>
+          <tr><th>Tables</th><td>Every table with every row, not only what is on the log. Save to one Excel workbook, or to CSV files</td></tr>
+          <tr><th>Problems</th><td>Layers that overlap or leave gaps, depths past the end of the hole, N values that do not match the blow counts, symbols that contradict the description, holes without coordinates, names that do not match</td></tr>
+          <tr><th>Map</th><td>The holes at their coordinates. The colour of a hole shows how serious its mistakes are</td></tr>
+          <tr><th>A folder of projects</th><td>A list of all files with the number of holes, layers, samples and problems in each. Then one button puts the holes, layers, samples and water levels of all of them into one Excel workbook, with the same columns whatever the template was</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <h2>Which files can it open?</h2>
+      <ul>
+        <li><b>gINT:</b> projects (.gpj), data templates (.gdt) and libraries (.glb). A template has no holes, and a library holds forms, symbols and lists. For those you see the tables.</li>
+        <li><b>Access databases:</b> .mdb and .accdb, from Access 97 on. A .gpj or .mdb with a database password opens if you know the password.</li>
+        <li><b>AGS files,</b> version 3 and version 4. More about them in <a href="/blog/ags-data-format/">AGS data format</a>.</li>
+        <li><b>Excel (.xlsx) and CSV</b> tables of boreholes, drawn and checked in the same way.</li>
+      </ul>
+      <p>It cannot open Access 2.0 files from before 1997, or an .accdb with a password, because Access encrypts such a file. In both cases it tells you so.</p>
+      <p>Not every .gpj comes from gINT. The plotting program Grapher, the programming tool jGRASP and Mitsubishi's GX Developer also use that ending. If your file is one of those, open it with the program that made it.</p>
+
+      <h2>Why does my project look different from my gINT log?</h2>
+      <p>gINT keeps the data and the drawing apart. The data is in the .gpj. The layout, your logo, the symbols and the formulas are in the library, the .glb file. This page reads the data and draws its own log. Four things follow:</p>
+      <ul>
+        <li><b>Symbols</b> are matched by name. "CL" and "SANDSTONE" are recognised. A code that only your firm uses is matched by its description. If that does not help, the layer gets a plain colour.</li>
+        <li><b>Table names differ from firm to firm.</b> The page guesses which table holds the layers and which one the samples. If the guess is wrong, open "Read as" under the numbers and choose the tables and columns yourself.</li>
+        <li><b>Some tests are not drawn.</b> Sieve curves and triaxial results are in the Tables tab and in the Excel file, but not on the log.</li>
+        <li><b>British and Asian templates</b> often keep the AGS groups as tables: GEOL, SAMP, ISPT. The page knows them and draws a British log with British soil symbols.</li>
+      </ul>
+
+      <h2>Are depths in feet or in metres?</h2>
+      <p>Many gINT projects do not say. The page looks at the project card first, then at the column names, then at the length of the driven samples: 18 inches is a sign of feet, 450 mm of metres. If nothing in the file answers the question, it says so and lets you choose. Check one hole that you know.</p>
+
+      <h2>Other ways to open a .gpj file</h2>
+      <ul>
+        <li><b>Microsoft Access.</b> Make a copy and change its ending from .gpj to .mdb. Projects saved in the Access 97 format are too old for Access 2013 and later. They must first be <a href="https://support.microsoft.com/en-US/Access/convert-a-database-to-the-accdb-file-format" rel="noopener">converted in an older version</a>, such as Access 2003. This page opens them as they are.</li>
+        <li><b>A script.</b> Our page on the <a href="/blog/gint-end-of-life/">end of life of gINT</a> has one for Windows that saves every table to CSV. It cannot open projects in the Access 97 format.</li>
+        <li><b>Another borehole program.</b> Several can import gINT projects. The same page compares seven products.</li>
+      </ul>
+
+      <h2>How do we know that the numbers are right?</h2>
+      <p>We made test databases in the main Access formats, from Access 97 on, and read them twice: with this page and with Microsoft's own database driver. We compared 1.9 million values, one by one, and none was different. The tests included compacted files, password-protected files, dates, long text and accents. The projects in those tests were made by us. If a real project of yours looks wrong here, please <a href="/contact/?service=historic">tell us what you see</a>. Do not send the file.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>Is my project uploaded anywhere? {{icon:plus}}</summary><div class="faq__a"><p>No. The code that reads the file runs in your browser. You can test it: open this page, switch off your internet connection, then choose a file. It still works.</p></div></details>
+<details class="faq"><summary>Can I change the data and save a new .gpj? {{icon:plus}}</summary><div class="faq__a"><p>No. The page only reads, so it cannot damage your project. Save the tables to Excel or CSV and correct them there. To correct a log and print it again, open the project in our <a href="/blog/boring-log-generator/">boring log generator</a>.</p></div></details>
+<details class="faq"><summary>How large can a project be? {{icon:plus}}</summary><div class="faq__a"><p>Up to about 200 MB. In our test, a made-up project of 40 MB with 120,000 rows opened in about a second on a laptop. Drawing many logs to one PDF takes longer.</p></div></details>
+<details class="faq"><summary>What is the difference between .gpj, .glb and .gdt? {{icon:plus}}</summary><div class="faq__a"><p>The .gpj is one project with its data. The .glb is the library with report forms, symbols and lists, shared by many projects. The .gdt is a template: the empty tables that a new project starts from. Keep all three when you archive.</p></div></details>
+<details class="faq"><summary>Can I use these logs in a report? {{icon:plus}}</summary><div class="faq__a"><p>They are a clear copy of the data, good for reading and checking. A log in an engineering report must meet the standard your client names and be approved by the person responsible for it. The page does not do that for you.</p></div></details>
+<details class="faq"><summary>Is this tool made by the makers of gINT? {{icon:plus}}</summary><div class="faq__a"><p>No. gINT is a product of Seequent, a Bentley company, and we are independent of both. Rami has <a href="/about/">worked at Seequent</a>. This tool uses only public information about the file format.</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>A folder full of old projects?</h2>
+      <p>We turn many project files, logs and reports into one checked set of tables that your firm owns and that common programs can read. You get a list of what was found, what was corrected and what is still open.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/for/geotechnical-firms/">What we do for geotechnical firms {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/gint-end-of-life/">Next: gINT end of life</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/geo-files.js}}" defer></script>
+<script src="{{asset:/js/borehole-read.js}}" defer></script>
+<script src="{{asset:/js/borehole-log.js}}" defer></script>
+<script src="{{asset:/js/bore-open.js}}" defer></script>
+<script src="{{asset:/js/bore-view.js}}" defer></script>
+<script src="{{asset:/js/hand-over.js}}" defer></script>

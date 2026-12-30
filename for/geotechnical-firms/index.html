@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="/styles/site.css?v=7d77086d">
+<link rel="stylesheet" href="/styles/site.css?v=3dc276b0">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://geomindai.com/#organization","name":"GeoMind AI","legalName":"GEOMINDAI","url":"https://geomindai.com/","logo":"https://geomindai.com/assets/images/logo-512.png","foundingDate":"2025-01-29","description":"Geoscience data and AI practice: drill database health checks, QA/QC management, historic data recovery, mineral prospectivity mapping and AI setup for exploration teams.","founder":{"@id":"https://geomindai.com/about/#rami-haider"}},{"@type":"WebPage","@id":"https://geomindai.com/for/geotechnical-firms/#webpage","url":"https://geomindai.com/for/geotechnical-firms/","name":"Borehole Data for Geotechnical & Environmental Firms | GeoMind AI","description":"gINT archives checked and copied into a database you own, your own boring log form rebuilt, and the files each agency asks for. Software and data work, fixed price.","isPartOf":{"@id":"https://geomindai.com/#website"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://geomindai.com/"},{"@type":"ListItem","position":2,"name":"Geotechnical and environmental firms","item":"https://geomindai.com/for/geotechnical-firms/"}]},{"@type":"Service","name":"Borehole data services for geotechnical and environmental firms","serviceType":"Borehole and ground investigation data services","description":"gINT archives checked and copied into a database you own, your own boring log form rebuilt, and the files each agency asks for. Software and data work, fixed price.","url":"https://geomindai.com/for/geotechnical-firms/","provider":{"@id":"https://geomindai.com/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"We already chose OpenGround, BoreDM or another product. Is this still useful?","acceptedAnswer":{"@type":"Answer","text":"Yes, before the move. A new product takes over the mistakes in the old files. We check the archive first, and hand you clean tables. Most products read Excel, CSV or AGS files, so ask the maker which layout it wants. If the product already includes the move, let them do it, and ask us only for the check."}},{"@type":"Question","name":"Do our files leave the office?","acceptedAnswer":{"@type":"Answer","text":"We agree that before we start. We tell you which tools will read the files and under which terms, and your files are never used to train an AI model. The free tools on this site do not send your files anywhere."}},{"@type":"Question","name":"Who does the work?","acceptedAnswer":{"@type":"Answer","text":"Rami Haider , a geologist who builds databases and software. P.Geo. in Ontario, Canada. He has worked at Seequent, the maker of gINT and OpenGround. GeoMind is independent of Seequent and Bentley, and uses only public information about their files."}},{"@type":"Question","name":"Our data is not in gINT at all.","acceptedAnswer":{"@type":"Answer","text":"Fine. Excel, Access, AGS, scanned paper or a program nobody remembers: if the file still exists, we can often read it. Send a note about what you have, and we will tell you honestly if it is worth the money."}}]}]}</script>
 </head>
@@ -108,7 +108,34 @@
     </ul>
     <div class="btn-row">
       <a class="btn btn--primary" href="/contact/?service=boreholes">Start with one project <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn--ghost" href="#jobs">See the four jobs</a>
+      <a class="btn btn--ghost" href="#free">Try the free tools</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="free">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <p class="eyebrow">Free, today</p>
+      <h2>Open your own files first. <em>No account, no upload.</em></h2>
+      <p class="lead">These run in your browser, so your files stay on your computer. Use them as often as you like, for client work too.</p>
+    </div>
+    <div class="grid grid--3">
+      <a class="card reveal" href="/blog/gint-file-viewer/">
+        <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span>
+        <h3>gINT file viewer</h3>
+        <p>Open .gpj, .gdt and .glb files without gINT. See the logs, the tables and a list of problems. Save every table of a project to Excel, or the holes, layers and samples of a whole folder.</p>
+      </a>
+      <a class="card reveal" href="/blog/boring-log-generator/">
+        <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></span>
+        <h3>Boring log generator</h3>
+        <p>Type or paste layers, blow counts and water levels, add your logo, and get a finished log as PDF. US and UK layouts.</p>
+      </a>
+      <a class="card reveal" href="/blog/ags-to-excel/">
+        <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></svg></span>
+        <h3>AGS to Excel</h3>
+        <p>Open AGS 3 and AGS 4 files, see the borehole logs, find the mistakes, and save every group to a workbook.</p>
+      </a>
     </div>
   </div>
 </section>
@@ -190,7 +217,7 @@
   </div>
 </section>
 
-<section class="section section--tight"><div class="wrap"><h2 class="posts__head">Guides on this topic</h2><div class="posts"><a class="post" href="/blog/gint-end-of-life/"><div><h3>gINT End of Life: Dates, Exports, Alternatives</h3><p>The dates, how to get your data out, and what to move to.</p></div><div class="post__meta"><span>Dec 30, 2026</span></div></a><a class="post" href="/blog/holebase-end-of-support/"><div><h3>HoleBASE End of Support: What to Do Now</h3><p>What stops, what keeps working, and a checklist in eight steps.</p></div><div class="post__meta"><span>Dec 30, 2026</span></div></a><a class="post" href="/blog/gint-vs-openground/"><div><h3>gINT vs OpenGround: Price and Differences</h3><p>Sums for 1, 5 and 20 people, and what does not move over.</p></div><div class="post__meta"><span>Dec 30, 2026</span></div></a><a class="post" href="/blog/gint-dot-requirements/"><div><h3>DOT Boring Log Requirements by State: gINT, DIGGS</h3><p>42 states and two federal agencies: what each one asks for, with the document and its date.</p></div><div class="post__meta"><span>Dec 30, 2026</span></div></a></div></div></section>
+<section class="section section--tight"><div class="wrap"><h2 class="posts__head">Guides on this topic</h2><div class="posts"><a class="post" href="/blog/gint-end-of-life/"><div><h3>gINT End of Life: Dates, Exports, Alternatives</h3><p>The dates, how to get your data out, and what to move to.</p></div><div class="post__meta"><span>Dec 30, 2026</span></div></a><a class="post" href="/blog/gint-file-viewer/"><div><h3>Free gINT File Viewer</h3><p>Open a .gpj without gINT. See the logs and every table, and save them.</p></div><div class="post__meta"><span>Dec 30, 2026</span></div></a><a class="post" href="/blog/boring-log-generator/"><div><h3>Free Boring Log Generator</h3><p>Type or paste layers and SPT blows. Get a scaled log as PDF, with your logo.</p></div><div class="post__meta"><span>Dec 30, 2026</span></div></a><a class="post" href="/blog/ags-to-excel/"><div><h3>Free AGS Viewer and Excel Converter</h3><p>AGS 3 or AGS 4 to Excel, with borehole logs and a list of mistakes.</p></div><div class="post__meta"><span>Dec 30, 2026</span></div></a></div></div></section>
 
 <section class="section section--tight">
   <div class="wrap">
