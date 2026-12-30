@@ -6,11 +6,11 @@ crumb: AGS data format
 nav: blog
 schema: article
 published: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-30
 topic: software
 order: 3
 short: The file format explained, with a small reader in Python.
-next: gint-end-of-life,python-for-geologists,geological-database-software
+next: gint-end-of-life,holebase-end-of-support,python-for-geologists
 ---
 <section class="page-hero">
   <div class="wrap">
@@ -18,7 +18,7 @@ next: gint-end-of-life,python-for-geologists,geological-database-software
     <p class="eyebrow">Borehole data</p>
     <h1>AGS data format: <em>what it is and how to read it</em></h1>
     <p class="lead">The layout of an AGS file line by line, free ways to open and check one, and a short Python reader.</p>
-    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 26, 2026</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo. (Ontario)</a> &middot; December 26, 2026, updated December 30, 2026</p>
   </div>
 </section>
 
@@ -26,7 +26,7 @@ next: gint-end-of-life,python-for-geologists,geological-database-software
   <div class="wrap">
     <div class="prose">
       <h2>What is the AGS data format?</h2>
-      <p>The AGS data format is a plain text file for passing ground investigation data from one organization to another: boreholes, layers, samples, field tests, lab results and monitoring. The file ends in .ags and works with any software. The current version is AGS 4.2, dated December 31, 2025.</p>
+      <p>The AGS data format is a plain text file for passing ground investigation data from one organization to another: boreholes, layers, samples, field tests, lab results and monitoring. The file ends in .ags and is not tied to one program. The current version is AGS 4.2, dated December 31, 2025.</p>
       <p>It is published by the UK <a href="https://www.ags.org.uk/data-format/" rel="noopener">Association of Geotechnical and Geoenvironmental Specialists</a>, which gave the format its name. The method dates from 1991.</p>
 
       <h2>Which AGS version should you use?</h2>
@@ -46,13 +46,13 @@ next: gint-end-of-life,python-for-geologists,geological-database-software
       </table>
     </div>
     <div class="prose" style="margin-top:2.6rem">
-      <p>In 4.2 the <a href="https://www.ags.org.uk/data-format/ags4-data-format/ags-4-2/ags-4-2-0/" rel="noopener">file rules did not change</a>, but the dictionary did. Cone test data moved to new groups, whose names start with CPD and CPT, and ERES, the old group for environmental lab results, was replaced by ELRG. So a 4.1.1 import may open a 4.2 file and still miss those tables.</p>
+      <p>In 4.2 the <a href="https://www.ags.org.uk/data-format/ags4-data-format/ags-4-2/ags-4-2-0/" rel="noopener">file rules did not change</a>, but the dictionary did. Cone test data moved to new groups, whose names start with CPD and CPT. So a 4.1.1 import may open a 4.2 file and still miss the cone tests. ERES, the old group for environmental lab results, is gone. ELRG has replaced it since version 4.1.</p>
 
       <h2>How is an AGS file laid out?</h2>
       <p>One file holds many tables. Each table is called a group and has a name of up to four letters or numbers. Every line starts with a word that says what the line is:</p>
     </div>
     <div class="table-wrap" style="max-width:52rem">
-      <table class="table table--fit table--article">
+      <table class="table table--fit table--article table--stack">
         <thead><tr><th>Line</th><th>What it holds</th><th>In the example</th></tr></thead>
         <tbody>
           <tr><th>GROUP</th><td>Name of the table</td><td>GEOL, the layers</td></tr>
@@ -99,7 +99,7 @@ next: gint-end-of-life,python-for-geologists,geological-database-software
       <p>To look inside, use any text editor. To work with the data, convert it. These tools are free:</p>
       <ul>
         <li><b><a href="https://www.ags.org.uk/data-format/ags-validator/" rel="noopener">AGS Validator</a></b>, the AGS's own Windows program. Version 3.2 (June 2026) checks 4.0.3 to 4.2 and converts to spreadsheet, CSV, JSON, SQLite and GeoPackage. Its GeoPackage export works only with British grid coordinates.</li>
-        <li><b><a href="https://agsapi.bgs.ac.uk/" rel="noopener">British Geological Survey web tool</a></b>. Checks and converts to and from Excel in the browser, up to 50 MB. It says files are not stored.</li>
+        <li><b><a href="https://agsapi.bgs.ac.uk/" rel="noopener">British Geological Survey web tool</a></b>. Checks and converts to and from Excel in the browser, up to 50 MB. Your file is sent to its server, and the page says that files are not stored.</li>
         <li><b><a href="https://pypi.org/project/python-ags4/" rel="noopener">python-ags4</a></b>, the official Python library. It reads, checks and writes AGS4 files.</li>
       </ul>
       <p>Be careful when you open the text directly in Excel. It can <a href="https://support.microsoft.com/en-gb/excel/set-automatic-data-conversions" rel="noopener">drop leading zeros and turn some codes into dates</a>. Convert first, and keep hole and sample numbers as text.</p>
@@ -109,7 +109,7 @@ next: gint-end-of-life,python-for-geologists,geological-database-software
         <li><b>Find the version.</b> Look for TRAN_AGS in the TRAN group.</li>
         <li><b>Choose a checker that knows it.</b> On December 26, 2026 the British Geological Survey tool offered 4.0.3 to 4.1.1 in its menu, not 4.2. For 4.2, use the desktop validator.</li>
         <li><b>Fix errors in the source system</b> and export again. A hand edit is lost at the next export.</li>
-        <li><b>Check the geology yourself.</b> The AGS says its validator tests the format, not whether the data is accurate. A hole in the wrong place can pass.</li>
+        <li><b>Check the geology yourself.</b> The AGS says its validator tests the format, not whether the data is accurate. A hole in the wrong place can pass. Look for gaps, overlaps, samples below the end of the hole, and a hole far from the others.</li>
       </ol>
       <p>If the data belongs to a client, check that you may upload it before using any web tool.</p>
 
@@ -210,7 +210,7 @@ Wrote geol.csv</code></pre>
     <div class="prose"><h2>Questions people ask</h2></div>
     <div class="faqs" style="max-width:52rem;margin-top:1.4rem">
       <details class="faq"><summary>Is the AGS format free to use? {{icon:plus}}</summary><div class="faq__a"><p>The document is a free download. The document also says that organizations which send or receive AGS data shall register with the AGS. Current charges are on its website.</p></div></details>
-      <details class="faq"><summary>Can I convert Excel to AGS? {{icon:plus}}</summary><div class="faq__a"><p>Yes. The British Geological Survey tool, the AGS Validator and python-ags4 all do it. The sheet must already follow the AGS layout, with UNIT and TYPE rows. An ordinary log sheet has to be mapped to AGS columns first.</p></div></details>
+      <details class="faq"><summary>Can I convert Excel to AGS? {{icon:plus}}</summary><div class="faq__a"><p>Yes. The British Geological Survey tool, the AGS Validator and python-ags4 all do it. The sheet must already follow the AGS layout, with UNIT and TYPE rows. An ordinary log sheet has to be mapped to AGS columns first. The makers of the AGS Validator say that its converter is <a href="https://ags4-validator-desktop-app-43aa52.gitlab.io/file_conversions/" rel="noopener">meant for small edits</a>, not for making new files.</p></div></details>
       <details class="faq"><summary>What is AGSi? {{icon:plus}}</summary><div class="faq__a"><p>A separate AGS format for ground models, which are the interpretation. The .ags file carries the factual data, such as holes, samples and tests.</p></div></details>
       <details class="faq"><summary>How are photos and PDFs sent with an AGS file? {{icon:plus}}</summary><div class="faq__a"><p>As separate files in a folder called FILE, listed in the FILE group. If you receive only the .ags file, ask for that folder.</p></div></details>
     </div>

@@ -330,6 +330,26 @@ def last_changed(source: str) -> str:
     return TODAY.isoformat()
 
 
+def stack_headings(content: str) -> str:
+    """Tables with the class table--stack become blocks on a phone, where the heading row is hidden.
+    Each cell gets its column heading, and the style sheet prints it in front. table--bare: cells that explain themselves."""
+    def table(m: re.Match) -> str:
+        heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", m.group(2), re.S)]
+
+        def row(r: re.Match) -> str:
+            n = [0]
+
+            def cell(c: re.Match) -> str:
+                i, n[0] = n[0], n[0] + 1
+                if c.group(1) == "th" or i >= len(heads) or not heads[i]:
+                    return c.group(0)
+                label = heads[i] + ("" if heads[i][-1] in "?:" else ":")
+                return f'<td data-h="{html.escape(html.unescape(label), quote=True)}"{c.group(2)}>'
+            return re.sub(r"<(th|td)((?:\s[^>]*)?)>", cell, r.group(0))
+        return m.group(1) + m.group(2) + re.sub(r"<tr>.*?</tr>", row, m.group(3), flags=re.S)
+    return re.sub(r'(<table class="[^"]*table--stack(?![^"]*table--bare)[^"]*">\s*)(<thead>.*?</thead>)(.*?</table>)', table, content, flags=re.S)
+
+
 def build() -> list[dict]:
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
     pages = [read_page(p) for p in sorted((SRC / "pages").glob("*.html"))]
@@ -356,7 +376,7 @@ def build() -> list[dict]:
         ctx["guides"] = guides(page, pages) if page.get("guides") else ""
         if page["url"] == "/blog/":
             ctx["post_list"] = post_list(pages)
-        content = render(page["_content"], ctx)
+        content = stack_headings(render(page["_content"], ctx))
         if is_article:
             content += read_next(page, pages)
         ctx["content"] = content
@@ -476,6 +496,12 @@ def check(pages: list[dict]) -> int:
                     frag = url.split("#", 1)[1]
                     if frag and frag not in ids_by_file[target]:
                         problems.append(f"{name}: {url} points at an id that is not on that page")
+
+        # Files named anywhere else on the page, such as the example behind a button.
+        for el in soup.find_all(True):
+            for attr, value in el.attrs.items():
+                if isinstance(value, str) and attr not in ("href", "src", "poster") and re.match(r"/(assets|js|styles)/\S+\.\w+", value) and resolve(value) is None:
+                    problems.append(f"{name}: {attr} names a file that is missing: {value}")
 
     # Files the scripts load by name, which no page links to.
     wanted = [f"/assets/MPM/overlays/{metal}{size}.webp"

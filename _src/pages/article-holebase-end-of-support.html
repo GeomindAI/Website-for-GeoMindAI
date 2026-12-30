@@ -1,0 +1,142 @@
+---
+url: /blog/holebase-end-of-support/
+title: HoleBASE End of Support: What to Do Now | GeoMind AI
+description: HoleBASE support ends on December 31, 2026. What stops, what keeps working, how to back up its four SQL Server databases, and your choices for 2027.
+crumb: HoleBASE end of support
+nav: blog
+schema: article
+published: 2026-12-30
+updated: 2026-12-30
+topic: software
+order: 4
+short: What stops, what keeps working, and a checklist in eight steps.
+next: gint-vs-openground,ags-data-format,gint-end-of-life
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Software</p>
+    <h1>HoleBASE end of support: <em>what to do now</em></h1>
+    <p class="lead">What stops on December 31, 2026, what keeps working, and how to keep your ground investigation data safe without the maker's help.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo. (Ontario)</a> &middot; December 30, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose">
+      <h2>When is HoleBASE end of life?</h2>
+      <p>HoleBASE end of support is December 31, 2026. After that there is no phone, email or online support, and there are no more fixes. The program itself does not stop: with a perpetual license you can go on using it. But without a contract each license works on <a href="https://www.bentley.com/en/support/bentley-lifecycle-policy/" rel="noopener">one machine only, and sharing ends</a>. If you have it through a Bentley enterprise contract (E365 or EPS), access ends on the same day. The maker's self-help pages stay until December 31, 2027, and it offers to move your databases to OpenGround, its cloud product. This covers every HoleBASE product, also the Civil 3D and Excel extensions and Template Studio.</p>
+      <p>The dates come from <a href="https://www.seequent.com/help-support/holebase-migration-openground/" rel="noopener">Seequent's HoleBASE page</a>, read on December 29, 2026. "January 2026" in older articles was the <a href="https://www.mygeoworld.com/resources/blog/1010-important-news-about-holebase-product-support-effective-january-1st-2023" rel="noopener">plan of 2023</a>.</p>
+
+      <h2>What stops, and what does not?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article table--stack">
+        <thead><tr><th></th><th>In 2026</th><th>From January 1, 2027</th></tr></thead>
+        <tbody>
+          <tr><th>HoleBASE with a perpetual license</th><td>Works</td><td>Works without help, each license for one user on one machine</td></tr>
+          <tr><th>HoleBASE through E365 or EPS</th><td>Included</td><td>Not available</td></tr>
+          <tr><th>Phone, email and online support</th><td>With an active contract</td><td>No</td></tr>
+          <tr><th>Critical fixes and security updates</th><td>Yes</td><td>No</td></tr>
+          <tr><th>Self-help and online learning</th><td>Yes</td><td>Until December 31, 2027</td></tr>
+          <tr><th>Your databases</th><td>On your own server or PC</td><td>Still there</td></tr>
+          <tr><th>KeyLAB, the lab program</th><td>Supported</td><td>Supported, no end date named</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p class="caption">The maker's page does not mention perpetual licenses. That line comes from its 2023 notice, which says that customers can continue without support, and from <a href="https://www.bentley.com/en/support/bentley-lifecycle-policy/" rel="noopener">Bentley's support policy</a>, which allows one machine for each license without a contract. Rami has <a href="/about/">worked at Seequent</a>, which makes HoleBASE, KeyLAB and OpenGround.</p>
+
+      <h2>What should you do now, and in which order?</h2>
+      <p>Steps 2 and 3 do not need HoleBASE itself. Steps 4 and 6 do. So do 4 and 6 by December 31, 2026 if you have an E365 or EPS contract, or if several people share a few licenses. If your access is gone, the databases are still on your own server. Do 1 to 3, and ask your account manager for access to finish the exports. Ask also for perpetual licenses that you gave up for E365: the maker <a href="https://www.seequent.com/help-support/gint-migration-openground/" rel="noopener">offers that for gINT</a>, and does not mention HoleBASE.</p>
+      <ol>
+        <li><b>Find the databases.</b> HoleBASE SI keeps its data in Microsoft SQL Server, on a server or on one PC. In the login window, Manage Connections shows the server's name. If the program no longer opens, look on your servers for a SQL Server service with HOLEBASE in its name. On a shared server the service can have another name, so ask IT to search every SQL Server for databases that start with HBSI. There are <a href="https://bentleysystems.service-now.com/community?id=kb_article_view&amp;sysparm_article=KB0056081" rel="noopener">four databases</a> whose names start with HBSI. A firm can have more than one set, for example one for each office, so write down every set that you find. In a one-PC installation they sit on that PC, so do not wipe it.</li>
+        <li><b>Back up all four, in every set.</b> In SQL Server Management Studio, a separate free Microsoft program, right-click a database, then <a href="https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/create-a-full-database-backup-sql-server" rel="noopener">Tasks, Back Up</a>. Repeat for the other three. Keep the files in two places. Check who has the administrator password of the SQL Server. If nobody knows it, ask HoleBASE support before it closes on December 31, 2026.</li>
+        <li><b>Prove the backup.</b> Restore it on another computer, never beside the original: the maker warns that <a href="https://bentleysystems.service-now.com/community?id=kb_article_view&amp;sysparm_article=KB0056084" rel="noopener">the two copies stay linked</a>, and a change in one also changes the other. Microsoft has <a href="https://www.microsoft.com/en-us/sql-server/sql-server-downloads" rel="noopener">free editions</a> of SQL Server for such a test. The Express edition of 2025 takes databases up to 50 GB. For bigger ones, take the free Developer edition. Use the same version as your server or a newer one. Then run the query below on the HBSI database, in the original and in the copy. The two numbers must match. Then open one table in each of the other three databases, because the query proves only the first.</li>
+        <li><b>Export every project.</b> Open it, then <a href="https://bentleysystems.service-now.com/community?id=kb_article_view&amp;sysparm_article=KB0056646" rel="noopener">Data, Export Data</a>. You can choose AGS 3.1, AGS 4, AGS 4 NZ or CSV. Take AGS 4, because some programs read only that version. The guide describes one project at a time, and we found none for a bulk export. At 5 minutes each, 400 projects take 33 hours, so start with live projects and recent years.</li>
+        <li><b>Check the exports.</b> Count the holes in the exported files. The number should match step 3, and every difference needs a reason. For the official format check, use the free <a href="https://www.ags.org.uk/data-format/ags-validator/" rel="noopener">AGS Validator</a>.</li>
+        <li><b>Save what AGS does not carry.</b> Every issued log as PDF, named by hole. One filled log of each layout, as a pattern for rebuilding it. Photos and documents in their original format. You can also export the layouts under <a href="https://bentleysystems.service-now.com/community?id=kb_article_view&amp;sysparm_article=KB0056480" rel="noopener">System, Configuration Packs, Manage Components</a>, but only for another HoleBASE database.</li>
+        <li><b>Secure the installer and the license.</b> Save the installation files of your HoleBASE version and its extensions now. Without a contract, Bentley gives out <a href="https://www.bentley.com/en/support/bentley-lifecycle-policy/" rel="noopener">only the last version that your contract covered</a>, if it is still available. Its general rule for a license without a contract is <a href="https://bentleysystems.service-now.com/community?id=kb_article_view&amp;sysparm_article=KB0018826" rel="noopener">one user on one machine</a>. The first computers that start the program are registered until the licenses run out, and each stays locked until the end of the quarter. If your contract ends on December 31, the first computers that start HoleBASE in January keep the licenses until March 31, 2027. So register the right computer first, in Bentley's license portal. Older installations have a license tied to the hardware, and <a href="https://bentleysystems.service-now.com/community?id=kb_article_view&amp;sysparm_article=KB0056240" rel="noopener">a new computer needs a file from support</a>. If you plan to change that computer, ask before December 31, 2026. Keep the old one, and write down who can still open the program. Ask Bentley in writing if its online license check for HoleBASE goes on after 2026. We found no public answer.</li>
+        <li><b>Set your own end date.</b> The maker's <a href="https://bentleysystems.service-now.com/community?id=kb_article_view&amp;sysparm_article=KB0056048" rel="noopener">platform list of June 2025</a> names Windows 10 and 11, and only SQL Server 2016 and 2017. Microsoft <a href="https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016" rel="noopener">ended support for 2016</a> in July 2026, except for paid security updates, and <a href="https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2017" rel="noopener">2017 follows</a> on October 12, 2027. Keep this server inside your own network, and plan to leave it before then.</li>
+      </ol>
+      <p>The maker's query for step 3 counts your holes:</p>
+<pre class="code"><code>Select count(project)
+  as Number_of_Locations
+from COR_LocationDetails
+where sysaction != 'delete'</code></pre>
+      <p>Keep the number for step 5. It also decides the price of OpenGround: above 5,000 holes, the next price band starts.</p>
+      <p class="caption">The maker last changed most of these guides in 2024, so menu names may differ. Save the ones that you need as PDF, because the self-help pages are promised only until December 31, 2027. We tested the query on a small made-up table, not on HoleBASE.</p>
+
+      <h2>What gets lost in an AGS export?</h2>
+      <p>AGS was made to send data from one firm to another, not to archive a program. The <a href="https://www.ags.org.uk/content/uploads/2026/01/AGS-v-4-2-December-2025.pdf" rel="noopener">standard</a> itself leaves out report texts and page design.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>In HoleBASE</th><th>In the AGS file</th></tr></thead>
+        <tbody>
+          <tr><th>Holes, layers, samples, tests</th><td>Yes, unless you deselect them, and only what the export mapping covers</td></tr>
+          <tr><th>HoleBASE's own fields</th><td>Under <a href="https://bentleysystems.service-now.com/community?id=kb_article_view&amp;sysparm_article=KB0056682" rel="noopener">more than 100 headings</a> that the maker added to AGS 4. Another program may not know them</td></tr>
+          <tr><th>The exact text of a value</th><td>Can change. In one of the maker's examples, the mapping <a href="https://bentleysystems.service-now.com/community?id=kb_article_view&amp;sys_kb_id=050f875d473c0a109091861f536d436b" rel="noopener">removes the # sign</a> that marks an assumed particle density</td></tr>
+          <tr><th>Photos and documents</th><td>Not inside it. The standard allows separate files in a folder named FILE, but we found no guide that says HoleBASE writes them. Look in your export, and copy the originals yourself</td></tr>
+          <tr><th>Log layouts, logos, styles</th><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <p>So keep both: the AGS files to work with, and the database backups as the full record.</p>
+
+      <h2>What are the HoleBASE alternatives?</h2>
+      <p>It depends on how you use HoleBASE today:</p>
+      <ul>
+        <li><b>It is only your archive.</b> Backups, AGS files and PDFs may be enough, with your own database for searching.</li>
+        <li><b>You make logs with it every week.</b> With a perpetual license you can stay for some months. Test two programs with the same three projects, and start new work in the one you choose.</li>
+        <li><b>Your access ended with the contract.</b> You have no bridge, so choose the new program first.</li>
+      </ul>
+      <p><b>OpenGround.</b> The maker says that it moves a whole database, with configuration and reports, usually in 24 to 48 hours. An AGS file cannot carry those. In a <a href="https://www.ltrc.la.gov/pdf/2025/FR_714.pdf" rel="noopener">2025 report from Louisiana</a>, engineers who moved their own HoleBASE projects found few errors, if any. Our <a href="/blog/gint-vs-openground/">gINT vs OpenGround</a> page has the sums for 1, 5 and 20 people. In Hong Kong, New Zealand and Ireland, ask where the data will sit: the maker's cloud regions include none of the three, but it says that firms elsewhere can use OpenGround if it meets their needs for speed and data location.</p>
+      <p><b>Another program that reads AGS.</b> These makers publish both import and export:</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article table--stack">
+        <thead><tr><th>Program</th><th>What the maker says</th><th>Price on its site</th></tr></thead>
+        <tbody>
+          <tr><th><a href="https://geroc.biz/" rel="noopener">CORE-GS</a></th><td>Windows and mobile, with your own SQL Server. AGS 3 and 4</td><td>On request, yearly</td></tr>
+          <tr><th><a href="https://www.geodasy.co.uk/background/" rel="noopener">GEODASY</a></th><td>Windows. AGS import and export is <a href="https://www.geodasy.co.uk/module-list/" rel="noopener">an extra module</a>. AGS 3 and 4 are named for output</td><td>Not published</td></tr>
+          <tr><th><a href="https://www.geodin.com/pricing" rel="noopener">GeoDin</a></th><td>Windows. AGS 4.0.4 and 4.1.1</td><td>&euro;2,394.70 or &euro;3,395 a year</td></tr>
+          <tr><th><a href="https://www.gimlabs.io/pricing" rel="noopener">GIMLabs</a></th><td>Web and mobile. AGS 4, only in the Pro plan</td><td>&pound;468 a year per license (&pound;39 a month)</td></tr>
+          <tr><th><a href="https://www.seequent.com/products-solutions/openground/product-plans/" rel="noopener">OpenGround</a></th><td>Cloud, Windows and mobile. AGS 3.1 and 4</td><td>US$3,130 for one person and up to 5,000 holes. The page names no period</td></tr>
+          <tr><th><a href="https://www.rocscience.com/plans-pricing/price-list" rel="noopener">RSLog</a></th><td>Web and mobile. AGS 4.1. No cross-sections in AGS projects</td><td>US$999 or US$2,299 a year</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p class="caption">Alphabetical, before tax, read on December 29, 2026 on the makers' pages. We have not tested or ranked them. The AGS keeps a <a href="https://www.ags.org.uk/data-format/software/" rel="noopener">longer list</a>, which it does not check.</p>
+      <p><b>Your own database.</b> AGS files are plain text tables, so they fit into an ordinary database. The AGS offers a free <a href="https://ags-data-format-wg.gitlab.io/ags-python-library/" rel="noopener">Python library</a> that reads AGS 4. There is no license fee, but somebody must build it and look after it, and drawing logs is a separate job. It suits firms that mostly search old holes.</p>
+
+      <h2>Does KeyLAB end too?</h2>
+      <p>No. KeyLAB, the maker's program for geotechnical labs, <b>continues to be supported</b>. A <a href="https://bentleysystems.service-now.com/community?id=kb_article_view&amp;sys_kb_id=b1830b7487b8d7505d587556cebb3521" rel="noopener">new version</a> came out in November 2026. If it feeds results into HoleBASE today, plan a new route. The maker calls <a href="https://bentleysystems.service-now.com/community?id=kb_article_view&amp;sysparm_article=KB0056062" rel="noopener">AGS mapping</a> the main way from KeyLAB to other systems.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+      <details class="faq"><summary>HoleBASE cannot find its database server. What now? {{icon:plus}}</summary><div class="faq__a"><p>The database service may <a href="https://bentleysystems.service-now.com/community?id=kb_article_view&amp;sysparm_article=KB0056568" rel="noopener">have stopped</a>. On the computer that holds the databases, open Services, right-click the service from step 1 and choose Start.</p></div></details>
+      <details class="faq"><summary>Can we keep HoleBASE on a remote desktop server? {{icon:plus}}</summary><div class="faq__a"><p>Ask Bentley first. Its published <a href="https://www.bentley.com/en/legal/select-program-agreements/" rel="noopener">SELECT contracts</a> end the right to use its programs on a remote access system when the contract ends, even for perpetual licenses.</p></div></details>
+      <details class="faq"><summary>Can somebody read the databases without HoleBASE? {{icon:plus}}</summary><div class="faq__a"><p>Yes. It is a normal SQL Server database, and the maker itself publishes the query above. Work on a restored copy, never on the live database, and check your license terms first.</p></div></details>
+      <details class="faq"><summary>What should firms in Hong Kong check? {{icon:plus}}</summary><div class="faq__a"><p>That the new program writes AGS with the local additions. <a href="https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP049.pdf" rel="noopener">Practice note APP-49</a> of the Buildings Department asks for reports as PDF and as AGS data with the changes published by CEDD, the civil engineering department.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>One place for every old hole</h2>
+      <p>We put HoleBASE exports, AGS files, spreadsheets and scanned logs into one checked database that you own, and list what is missing.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="/for/geotechnical-firms/">See how it works {{icon:arrow}}</a><a class="btn btn--ghost" href="/blog/gint-vs-openground/">Read: gINT vs OpenGround</a></div>
+    </div>
+  </div>
+</section>

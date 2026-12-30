@@ -128,7 +128,7 @@
     $('qc-out').innerHTML = '<div class="dc__map">' + svg + '</div>' + html + read(p); $('qc-save').hidden = false;
   }
   function show(m) { mode = m; ['std', 'blk', 'dup'].forEach(function (k) { $('qc-f-' + k).hidden = k !== m; }); $('qc-data').value = kept[m]; $('qc-hint').textContent = m === 'dup' ? '(one pair per line: original, duplicate)' : '(one per line: sample, result, in time order)'; $('qc-name').value = m === 'std' ? 'Standard A' : m === 'blk' ? 'Coarse blanks' : 'Pulp duplicates'; run(); }
-  box.addEventListener('input', function (e) { if (e.target.id !== 'qc-mode') run(); });
+  box.addEventListener('input', function (e) { if (e.target.id !== 'qc-mode') run(); if (e.target.id === 'qc-data' && $('qc-next')) $('qc-next').hidden = false; });   // our made-up example needs no advice
   $('qc-mode').addEventListener('change', function () { show(this.value); });
   function save(url, ext) { var a = document.createElement('a'); a.href = url; a.download = ($('qc-name').value.trim() || 'control-chart').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.' + ext; a.click(); }
   $('qc-png').addEventListener('click', function () {

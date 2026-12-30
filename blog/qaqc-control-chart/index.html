@@ -27,8 +27,9 @@
 <link rel="alternate" type="application/rss+xml" title="GeoMind AI Insights" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/styles/site.css?v=655fbdfb">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="/styles/site.css?v=7d77086d">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://geomindai.com/#organization","name":"GeoMind AI","legalName":"GEOMINDAI","url":"https://geomindai.com/","logo":"https://geomindai.com/assets/images/logo-512.png","foundingDate":"2025-01-29","description":"Geoscience data and AI practice: drill database health checks, QA/QC management, historic data recovery, mineral prospectivity mapping and AI setup for exploration teams.","founder":{"@id":"https://geomindai.com/about/#rami-haider"}},{"@type":"WebPage","@id":"https://geomindai.com/blog/qaqc-control-chart/#webpage","url":"https://geomindai.com/blog/qaqc-control-chart/","name":"QA/QC Control Chart Maker for Assays, Free | GeoMind AI","description":"Free QA/QC control chart maker for assay standards, blanks and duplicates. Paste results, see failures at 2 and 3 SD, bias, HARD and CV, and save the chart as PNG.","isPartOf":{"@id":"https://geomindai.com/#website"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://geomindai.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://geomindai.com/blog/"},{"@type":"ListItem","position":3,"name":"QA/QC control chart maker","item":"https://geomindai.com/blog/qaqc-control-chart/"}]},{"@type":"Person","@id":"https://geomindai.com/about/#rami-haider","name":"Rami Haider","alternateName":"Rami Abou-Shamalah","honorificSuffix":"P.Geo.","jobTitle":"Founder","worksFor":{"@id":"https://geomindai.com/#organization"},"url":"https://geomindai.com/about/","sameAs":["https://www.linkedin.com/in/ramihaider/","https://ramihaider.me"]},{"@type":"BlogPosting","headline":"QA/QC Control Chart Maker for Assays, Free","description":"Free QA/QC control chart maker for assay standards, blanks and duplicates. Paste results, see failures at 2 and 3 SD, bias, HARD and CV, and save the chart as PNG.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@id":"https://geomindai.com/about/#rami-haider"},"publisher":{"@id":"https://geomindai.com/#organization"},"mainEntityOfPage":{"@id":"https://geomindai.com/blog/qaqc-control-chart/#webpage"},"image":"https://geomindai.com/assets/images/og-card.jpg","inLanguage":"en"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I paste straight from Excel?","acceptedAnswer":{"@type":"Answer","text":"Yes. Copy the sample number and the result, or two columns of duplicate results, and paste. The tool reads the last number on each line, or the last two for duplicates. Headings are skipped, and lines without a result are listed so you can see what was left out. A decimal comma such as 1,60 works too. A result exactly on a limit counts as inside it."}},{"@type":"Question","name":"Should each standard have its own chart?","acceptedAnswer":{"@type":"Answer","text":"Yes, one chart for each standard, element, method and laboratory. Mixed together, a problem in one hides behind the others."}},{"@type":"Question","name":"What HARD limit should I use for duplicates?","acceptedAnswer":{"@type":"Answer","text":"It depends on the type of duplicate and the metal. Pulps should repeat better than field duplicates, and fine gold better than coarse gold. A common target for pulps is 90% of pairs within 10%. Set the limits before the results arrive."}},{"@type":"Question","name":"Why leave out low grades?","acceptedAnswer":{"@type":"Answer","text":"Near the detection limit, a tiny difference is a large percentage: 0.006 against 0.009 is 20% HARD and means nothing. Many people start at about ten times the detection limit."}}]}]}</script>
 </head>
@@ -131,6 +132,11 @@
       <div class="btn-row dc__save" id="qc-save" hidden>
         <button class="btn btn--primary" type="button" id="qc-png">Save as PNG</button>
         <button class="btn btn--ghost" type="button" id="qc-svg">Save as SVG</button>
+      </div>
+      <div class="note bv__next" id="qc-next" hidden>
+        <h3>One chart done, the whole database to go?</h3>
+        <p>We chart every standard, blank and duplicate you have, name the batches that need a second assay, and keep the record your technical report asks for.</p>
+        <p><a class="link-arrow" href="/services/database-qaqc-management/">See how it works</a> &nbsp; <a class="link-arrow" href="/contact/?service=management">Ask about your data</a></p>
       </div>
     </div>
     <div class="prose">
@@ -256,6 +262,6 @@ HARD of a pair   =ABS(F2-G2)/(F2+G2)*100</code></pre>
 </footer>
 
 <script src="/js/site.js?v=97da82e9" defer onerror="document.documentElement.classList.remove('js')"></script>
-<script src="/js/qc-chart.js?v=b8df04bf" defer></script>
+<script src="/js/qc-chart.js?v=30a68987" defer></script>
 </body>
 </html>
