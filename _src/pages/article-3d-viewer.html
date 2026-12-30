@@ -1,0 +1,216 @@
+---
+url: /blog/3d-drill-hole-viewer/
+title: 3D Drill Hole Viewer, Free, Saves One HTML File | GeoMind AI
+description: See your drill holes in 3D from Excel or CSV tables, free and in your browser. Then save the whole view as one HTML file that opens in any browser.
+crumb: 3D drill hole viewer
+nav: blog
+schema: article
+topic: tools
+order: 8
+card: Free 3D Drill Hole Viewer
+short: Drop in your tables, turn the holes in 3D, and save the view as one file that opens in a browser.
+next: drill-hole-database-checker,downhole-survey-minimum-curvature,drill-intercept-calculator
+published: 2026-12-30
+updated: 2026-12-30
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Free tool</p>
+    <h1>3D drill hole viewer: <em>send the model, not a screenshot</em></h1>
+    <p class="lead">Drop in your collars, surveys, assays and geology. You see the holes in 3D in your browser. Then save the whole view as one HTML file. The person you send it to opens it like a web page and turns the model. No program to install, no account.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 30, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc calc--wide hv" id="hv" data-models="{{asset:/js/model-files.js}}">
+      <h2>See your drill holes in 3D</h2>
+      <div class="dc__drop hv__drop" id="hv-drop">
+        <input type="file" id="hv-input" multiple accept=".csv,.txt,.tsv,.dat,.asc,.xlsx,.xlsm,.xls,.omf,.dxf,.obj,.mtl,.stl,.ply,.ts,.pl,.vs,.gp">
+        <label class="btn btn--primary btn--sm" for="hv-input">Choose files</label>
+        <p>or drop them here: collars, surveys, assays, geology. One Excel workbook or separate CSV files. <b>They stay on your computer.</b></p>
+      </div>
+      <p class="hv__now" id="hv-now" role="status">Drawing the example...</p>
+      <div id="hv-out">
+        <div class="hv__stage">
+          <div class="hv__view" id="hv-view"></div>
+          <details class="hv__set" id="hv-set" open><summary>Settings: colours, slices, size</summary><div class="hv__side" id="hv-side"></div></details>
+        </div>
+      </div>
+      <div id="hv-notes" hidden></div>
+      <details class="hv__fold" id="hv-read" hidden>
+        <summary>Your tables and how we read them</summary>
+        <div class="dc__files" id="hv-files"></div>
+        <h3>How we read the angles</h3>
+        <div id="hv-angles"></div>
+      </details>
+      <details class="hv__fold" id="hv-rocks"><summary>Rock colours</summary><div id="hv-rocklist"></div></details>
+      <div class="hv__share" id="hv-share">
+        <h3>Send it to somebody</h3>
+        <div class="hv__two">
+          <div>
+            <div class="field"><label for="hv-title">Title</label><input id="hv-title" type="text" maxlength="90" placeholder="For example: North zone"></div>
+            <div class="field"><label for="hv-note">One line about it</label><input id="hv-note" type="text" maxlength="200" placeholder="For example: Red is above 3 g/t gold"></div>
+            <fieldset class="hv__pick"><legend>Leave out</legend>
+              <label class="hv__tick"><input type="checkbox" id="hv-nocoord"> The real coordinates (distances stay)</label>
+              <label class="hv__tick"><input type="checkbox" id="hv-noname"> The hole names</label>
+            </fieldset>
+            <fieldset class="hv__pick" id="hv-partsbox"><legend>Put in</legend><div id="hv-parts"></div></fieldset>
+            <fieldset class="hv__pick"><legend>Extras</legend>
+              <label class="hv__tick"><input type="checkbox" id="hv-stills" checked> Still pictures, for apps that do not run the 3D view</label>
+              <label class="hv__tick"><input type="checkbox" id="hv-spin"> Turn slowly when it opens</label>
+              <label class="hv__tick"><input type="checkbox" id="hv-credit" checked> The line "Made with the free viewer at geomindai.com"</label>
+            </fieldset>
+          </div>
+          <div class="hv__has">
+            <h4>The file will hold</h4>
+            <ul id="hv-has"></ul>
+            <p class="hv__size"><b id="hv-size">Working out the size...</b></p>
+            <p class="hv__care">Drill results can move the share price of a listed company. Share only what is already public, or what you have permission to share.</p>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="button" id="hv-save">Save as one HTML file</button>
+              <button class="btn btn--ghost" type="button" id="hv-try">Try it in a new tab</button>
+              <button class="btn btn--ghost" type="button" id="hv-png">Save a picture (PNG)</button>
+            </div>
+            <div id="hv-done" hidden>
+              <p id="hv-said"></p>
+              <div class="field"><label for="hv-code">To show it on a website, upload the file next to your page and paste these two lines</label><textarea id="hv-code" readonly rows="3"></textarea></div>
+              <button class="btn btn--ghost btn--sm" type="button" id="hv-copy">Copy the two lines</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row hv__end">
+        <button class="btn btn--ghost btn--sm" type="button" id="hv-again" hidden>Back to the example</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="hv-sheets">Get the example tables in Excel</button>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="caption">The example is made up. The view draws the numbers in your tables. The notes under it say what was left out, joined or assumed. It is not a geological model or a resource estimate, and it does not replace the work of a Qualified Person.</p>
+
+      <h2>The short answer</h2>
+      <p>To see drill holes in 3D for free, you need a table of collars and, better, a table of downhole surveys. Export them to Excel or CSV and drop them on this page. Add assays to colour the holes by grade, or a geology log to colour them by rock. Everything is drawn inside your browser, so confidential results do not leave your computer.</p>
+
+      <h2>Which files do you need?</h2>
+      <p>Four plain tables. Only the first one is required. The columns can be in any order, and we know many of the usual names. Under "Your tables and how we read them" you see which columns we took and how many rows were used. If we guessed wrong, choose another column there.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Table</th><th>Columns</th><th>One row is</th></tr></thead>
+        <tbody>
+          <tr><th>Collars</th><td>Hole ID, east, north, elevation, total depth. Dip and azimuth if you have no surveys</td><td>One&nbsp;hole</td></tr>
+          <tr><th>Surveys</th><td>Hole ID, depth, dip, azimuth, read down the hole</td><td>One&nbsp;reading</td></tr>
+          <tr><th>Assays</th><td>Hole ID, from, to, one column for each metal</td><td>One&nbsp;sample</td></tr>
+          <tr><th>Geology log</th><td>Hole ID, from, to, rock code</td><td>One&nbsp;interval</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p>The hole ID joins the tables, so DH-001 must mean the same hole in each of them. We join DH-1 and dh001 to it and tell you, unless your collar table has both. A result such as &lt;0.01 counts as half the limit, and we tell you that too. Hidden rows and hidden sheets in Excel are read as well. The button under the tool saves the example as an Excel workbook.</p>
+
+      <h2>How do you send a 3D model to somebody without Leapfrog?</h2>
+      <p>A geologist has the model open, and a manager, an investor or a landowner wants to look at it. The usual answers are a screenshot, which cannot be turned, or a viewer program that the other person must install first.</p>
+      <p>Seequent has a free one: <a href="https://www.seequent.com/products-solutions/leapfrog-viewer/" rel="noopener">Leapfrog Viewer</a> is a desktop application that opens files made by the Leapfrog programs. If you work in Leapfrog and the other person can install programs, it shows much more than drill holes, and we would use it.</p>
+      <p>The file from this page is for everyone else. It is one HTML file. The holes, the colours and the program that draws them are all inside it. It asks for nothing from the internet, so it also works in a camp without a connection. The example above makes a file of just under 1 MB. In our test, 2,000 holes with 200,000 samples made 2 MB.</p>
+      <ol>
+        <li>Set the view as you want them to see it first.</li>
+        <li>Give it a title, and decide what to leave out.</li>
+        <li>Save it, open it once yourself, then send it.</li>
+      </ol>
+
+      <h3>What the other person has to do</h3>
+      <ul>
+        <li><b>On a computer:</b> save the attachment, then double-click it. It opens in the web browser. Do not judge it by the preview inside the mail program: Gmail, for example, <a href="https://teamdynamix.umich.edu/TDClient/30/Portal/KB/ArticleDet?ID=12404" rel="noopener">shows the code instead of the page</a>.</li>
+        <li><b>On an Android phone:</b> save it and open it with Chrome or another browser. The simple HTML viewer that comes with Android <a href="https://android.googlesource.com/platform/packages/apps/HTMLViewer/+/refs/heads/main/src/com/android/htmlviewer/HTMLViewerActivity.java" rel="noopener">has scripts switched off</a>, so it shows only the still pictures.</li>
+        <li><b>On an iPhone or iPad:</b> a saved file only gives the still pictures. Apple's Mail and Files previews <a href="https://hostsmith.net/blog/open-html-file-on-iphone/" rel="noopener">do not run the code in an HTML file</a>. Send a web link instead, as below. The link works in Safari.</li>
+      </ul>
+      <p>If a company's mail filter stops HTML attachments, put the file in a zip or send a link.</p>
+
+      <h2>How do you put drill holes in 3D on a website?</h2>
+      <p>Upload the saved file to your website, next to your page. Then paste two lines where the view should appear. We write them for you after you save. The first line shows the view in a frame, the second is a link for people who want it on the full screen. If your website system refuses HTML files, ask the person who looks after the site to upload it.</p>
+
+      <h2>What can you do in the view?</h2>
+      <ul>
+        <li><b>Colour</b> the holes by grade, by rock or not at all. The cut-offs come from your data. Type over them, and yours stay when you add a file.</li>
+        <li><b>Show both at once:</b> rock on the hole, and the grade beside it as bars or discs.</li>
+        <li><b>Cut a slice.</b> See only what lies within so many metres of a section or a level, and slide it through the model.</li>
+        <li><b>Hide</b> a rock or a grade class with one click in the legend.</li>
+        <li><b>Click a hole</b> for its depth, direction and best intervals. Double-click to go to it.</li>
+        <li><b>Save a picture</b> for a report or a slide, with title, legend, scale bar and north arrow in it. Coordinates and hole names that you leave out of the file are left out of the picture too.</li>
+      </ul>
+
+      <h2>How are the hole paths calculated?</h2>
+      <p>With minimum curvature, the usual method: between two surveys, the hole is a smooth arc that fits both directions. The first survey also counts for the metres above it, and the last one for the metres below it. We explain the method, with a worked example, in our <a href="/blog/downhole-survey-minimum-curvature/">guide to downhole surveys</a>.</p>
+      <p>We compared the paths with a second calculation, written separately, on 500 random holes. The two agreed to far less than a millimetre. In the saved file the path is stored to the nearest five centimetres or better.</p>
+      <p>A hole without surveys is drawn straight, at the dip and azimuth of the collar. A hole with neither is drawn straight down, and we say so. Positions are only as good as your surveys: a small error in azimuth moves the bottom of a deep hole by many metres.</p>
+
+      <h3>Check the sign of the dip</h3>
+      <p>Some tables write a hole that goes down at 60 degrees as -60, others as 60. Get it wrong and the holes stick up into the sky. We look at the whole table and choose the sign that sends most holes down. The notes name the holes that still go up. "How we read the angles" says what we took for each table, and you can change it there. Leapfrog Geo, for example, <a href="https://help.seequent.com/Geo/2025.3/en-GB/Content/drilling/import-drilling.htm" rel="noopener">has its own setting for it</a>.</p>
+
+      <h2>What it does not do</h2>
+      <ul>
+        <li>It does not build geological shapes or block models, and it does not estimate anything.</li>
+        <li>It does not open project files such as .lfview, .lfproj or .aproj. Export the tables from that program instead. In Leapfrog Geo, <a href="https://help.seequent.com/Geo/2025.1/en-GB/Content/drilling/drilling-data.htm" rel="noopener">right-click the drilling data and choose Export</a>.</li>
+        <li>It does not show air photos. For terrain, wireframes and block models, drop an OMF, DXF or similar file here with your tables. Our <a href="/blog/omf-dxf-model-viewer/">model viewer page</a> lists the formats.</li>
+        <li>It does not repair your data. It says how many rows it could not use, and why. For a full list of errors, use the <a href="/blog/drill-hole-database-checker/">drill hole database checker</a>.</li>
+      </ul>
+      <p>There are other free viewers, and some of them do things that this one does not. Leapfrog is a trademark of its owner. Rami has <a href="/about/">worked at Seequent</a>, but this tool has nothing to do with the company.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <h2 style="font-size:clamp(1.7rem,3.2vw,2.3rem)">Questions people ask</h2>
+    <div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+      <details class="faq">
+        <summary>Is this drillhole viewer free? {{icon:plus}}</summary>
+        <div class="faq__a"><p>Yes. There is no account, no trial and no limit on the number of files you save. The saved file carries one small line with our address. Untick it and it is gone.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Are my drill results uploaded? {{icon:plus}}</summary>
+        <div class="faq__a"><p>No. The page reads the files inside your browser and sends nothing. You can test it: open the page, switch off your internet connection, then drop in your files. It still works.</p></div>
+      </details>
+      <details class="faq">
+        <summary>How many holes can it show? {{icon:plus}}</summary>
+        <div class="faq__a"><p>We tested it with 3,000 holes, and with 2,000 holes and 200,000 samples together. On a laptop with built-in graphics both turned smoothly. Phones have less memory, so for a phone, send a smaller part of a very large project.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Is there a Leapfrog viewer online? {{icon:plus}}</summary>
+        <div class="faq__a"><p>Leapfrog Viewer is a desktop application. Seequent also had a web viewer, Seequent View, and <a href="https://www.seequent.com/help-support/seequent-view-has-evolved/" rel="noopener">retired it in 2021</a>. Companies that use Seequent Central can show models in the browser. This page does not open Leapfrog files. It shows the drill holes online from their tables, whichever program the tables come from.</p></div>
+      </details>
+      <details class="faq">
+        <summary>My coordinates are latitude and longitude. Does that work? {{icon:plus}}</summary>
+        <div class="faq__a"><p>Yes. We turn them into UTM metres on WGS 84 before drawing, and say which zone we used. If your table has metres as well, we use the metres: they match your maps.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Can I use it for boreholes and water wells? {{icon:plus}}</summary>
+        <div class="faq__a"><p>Yes. One table with a position, a depth and the layers of each borehole is enough. Without dip and azimuth the holes are drawn straight down, which is right for most of them. Shallow holes spread over a wide area are easier to read with the height setting turned up.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Can the other person see more than I meant to share? {{icon:plus}}</summary>
+        <div class="faq__a"><p>They can read everything that is in the file, also with the view switched off. That is why we list the contents before you save. What you leave out is not in the file at all, not only hidden. That goes for columns, coordinates and hole names. Distances and directions stay.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Want this on top of your own database?</h2>
+      <p>We can build a viewer like this one around a company's own drill hole database, so the view is always up to date and everyone sees the same holes. We check the data first. Tell us what you have and who needs to see it.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact/?service=custom">Tell us about your data {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/services/custom-software/">Custom software for field data</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/geo-files.js}}" defer></script>
+<script src="{{asset:/js/hand-over.js}}" defer></script>
+<script src="{{asset:/js/hole-3d.js}}" defer></script>
+<script src="{{asset:/js/hole-viewer.js}}" defer></script>

@@ -1,0 +1,138 @@
+---
+url: /blog/las-file-viewer/
+title: LAS File Viewer: Free, Online, With Error Check | GeoMind AI
+description: Open a LAS well log in your browser. See the curves by depth, compare wells, find mistakes in the file, and save PDF, Excel or a clean LAS 2.0. Free, no upload.
+crumb: LAS file viewer
+nav: blog
+schema: article
+topic: tools
+order: 11
+card: Free LAS Well Log Viewer
+short: See the curves of a LAS file, find its mistakes, and save it as PDF, Excel or a clean LAS.
+next: geology-file-types,3d-drill-hole-viewer,downhole-survey-minimum-curvature
+published: 2026-12-30
+updated: 2026-12-30
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Free tool</p>
+    <h1>LAS file viewer: <em>see the log, and what is wrong with the file</em></h1>
+    <p class="lead">Drop in a .las well log. See the curves by depth in tracks, put several wells side by side, and get a list of mistakes in the file. Then save it as PDF, Excel, CSV or a clean LAS 2.0. It runs in your browser. Your file is not uploaded.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 30, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc calc--wide" id="lv">
+      <h2>Open your log</h2>
+      <div class="dc__drop" id="lv-drop">
+        <input type="file" id="lv-input" multiple accept=".las,.LAS,.txt,.asc">
+        <label class="btn btn--primary" for="lv-input">Choose files</label>
+        <p>or drop them here. One well, or up to 100 at once.</p>
+        <p><button type="button" class="bv__link" id="lv-example">Show me an example</button></p>
+        <p><b>Your files stay on your computer.</b> Nothing is uploaded. No account.</p>
+      </div>
+      <div class="calc__out" id="lv-msg" aria-live="polite" style="margin-top:0"></div>
+      <div id="lv-app" hidden></div>
+    </div>
+    <div class="prose">
+      <p class="caption">The example well is made up. We planted three mistakes in it. The page calls two of them a problem and one "Look at this".</p>
+
+      <h2>The short answer</h2>
+      <p>A .las file from a borehole is plain text. It starts with a heading: the well, the first and last depth, the step, the list of curves. After that come the numbers, one column for each curve. You can read it in any text editor, but you cannot see a log there. This page draws it.</p>
+      <p>Careful: laser scans use the same ending. A .las from a drone or a survey aircraft is a point cloud, a different format. This page tells you when you have one of those.</p>
+
+      <h2>What can you do with the log here?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Part</th><th>What you get</th></tr></thead>
+        <tbody>
+          <tr><th>Log</th><td>Gamma, caliper and SP in one track, resistivity on a logarithmic scale, density with neutron, sonic, and the rest by unit. Each curve gets a scale that fits its values. Point at the log to read the values of that row, or go there with the Tab key and use the arrow keys</td></tr>
+          <tr><th>Side by side</th><td>The same curve from up to 12 wells on one depth scale. Feet and metres are converted. So are g/cm&sup3; and kg/m&sup3;, fractions and percent, &micro;s/ft and &micro;s/m, inches and millimetres, and the heading of the track says so. A curve in any other unit gets a scale of its own</td></tr>
+          <tr><th>Curves and scales</th><td>Choose which curves are drawn, in which track, from which value to which, linear or logarithmic, as a line or as points, in which colour</td></tr>
+          <tr><th>Problems</th><td>What in the file would trip up another program, and what looks wrong in the numbers</td></tr>
+          <tr><th>Heading</th><td>The well, the company, the dates and the notes in the file. Old files do not say which letters they use. If a name looks wrong, choose other letters there</td></tr>
+          <tr><th>Numbers</th><td>Every row of every table in the file. Type a depth to go there</td></tr>
+          <tr><th>Save</th><td>PDF at a true scale such as 1:200 or 1:500, a picture, Excel, CSV, or a clean LAS 2.0 file. The whole log, or the part that you chose</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <h3>When a curve leaves its scale</h3>
+      <p>A curve can go beyond the scale of its track. The page then draws that piece as a pale line, moved by one track width, as many printed logs do. What lies even farther out gets a bar at the edge. The heading of the track gives the range of the pale line. You can type another scale at any time.</p>
+      <h3>Elevations and depths below sea level</h3>
+      <p>Elevations, and depths below sea level with a minus sign, stand the right way up: the high number is on top. The page decides this from the name of the depth and from the numbers. If it is wrong, turn the log with "On top".</p>
+
+      <h2>Which mistakes does it look for?</h2>
+      <p>The format looks simple, so many different programs write it, and small errors travel from file to file. The page compares the heading with the numbers and reports:</p>
+      <ul>
+        <li><b>Start, stop and step</b> that do not agree with the depths in the file. The <a href="https://github.com/kinverarity1/lasio/tree/main/standards" rel="noopener">LAS 2.0 standard</a> asks for the exact first and last value, and for a step of 0 when the steps are not all the same. A small error counts too: with 0.15 in the heading of a log that has a step of 0.1524 m, a program that trusts the heading is almost 16 m off after 1,000 m.</li>
+        <li><b>Depths</b> that turn back, appear twice, leave gaps or look rounded.</li>
+        <li><b>Empty values</b> that the heading does not name: the file says &minus;999.25, but &minus;9999 stands in the data. In another program those would be drawn as real numbers.</li>
+        <li><b>Units that do not fit the numbers:</b> a neutron log in "V/V" with values around 30 is in percent. A density of 2,650 is not in g/cm&sup3;.</li>
+        <li><b>Lines and columns:</b> too few or too many values in a line, two numbers without a space between them, a column without a name, lines that are broken although the heading says they are not, a file that ends in the middle.</li>
+        <li><b>A value that never changes</b> over a long stretch (5 m or more, and at least 10 rows), in a curve that changes all the time elsewhere. That can be a stuck tool, a gap that somebody filled, or the limit of the tool. In a curve with few digits a value can repeat by chance. There the stretch has to be about three times longer than usual in that curve.</li>
+        <li><b>Names</b> used twice, missing heading lines, a decimal comma, words where a number should stand, letters outside plain ASCII.</li>
+      </ul>
+      <p>There are two levels. "Problem" is a mistake in the file. "Look at this" can be a mistake or can be right, and you decide.</p>
+      <p>It checks the file, not the measurement. Whether a gamma log was calibrated, or whether the depth is measured from the kelly bushing or from the ground, no program can see in the numbers. Look for that in the Heading tab.</p>
+
+      <h2>What does "a clean LAS 2.0" change?</h2>
+      <p>It writes the numbers again, with the digits that they have in your file, and with a correct heading:</p>
+      <ul>
+        <li>The first depth, the last depth and the step come from the data. The step is 0 when the steps are not all the same.</li>
+        <li>Every step of the log stands on one line. An empty place gets the empty value.</li>
+        <li>Curves with the same name get a number.</li>
+        <li>Letters outside plain ASCII become plain ones: &eacute; becomes e, &oslash; becomes o, &micro;s/m becomes us/m. A letter of another alphabet becomes a question mark.</li>
+        <li>Curves that hold text are left out, and so are the other tables of a 3.0 file, because 2.0 holds one table of numbers. The Excel file has them.</li>
+      </ul>
+      <p>The page lists what is different from your file, and the same list stands in the new file under ~Other. If the page sees that it would have to guess, it says why and saves nothing. The hardest case is a file whose steps are broken into several lines, with values missing between them. When the page reports that, ask for the file again and do not rely on a repair. Files of version 1.2 and 3.0 become 2.0, which most programs read. Keep the original.</p>
+
+      <h2>LAS 1.2, 2.0 and 3.0: what is the difference?</h2>
+      <ul>
+        <li><b>1.2</b> (1989) puts the name of a thing before the colon and its value after it, from the company name on. Programs that expect 2.0 then show "WELL" as the name of the well.</li>
+        <li><b>2.0</b> (1992) turned that around. By its own update of 2014 it is still the one that most people use. It holds one pass of one well, and only numbers.</li>
+        <li><b>3.0</b> (1999) can also hold text, dates, tops, core descriptions and tests, each in a table of its own. It did not replace 2.0. This page draws the log first. The other tables stand under Numbers, and you can draw those that hold numbers by depth or time.</li>
+      </ul>
+
+      <h2>Other ways to open a .las well log</h2>
+      <ul>
+        <li><b>A text editor</b> shows the heading. That is enough to see the well, the curves and the units.</li>
+        <li><b>Excel</b> opens it as text. Choose "Delimited" with spaces, and treat several spaces as one. Remember that &minus;999.25 is an empty value before you make a chart or an average.</li>
+        <li><b>Python:</b> the free library <a href="https://lasio.readthedocs.io/" rel="noopener">lasio</a> reads and writes LAS files, and can hand the data to pandas. More about that way of working in <a href="/blog/python-for-geologists/">Python for geologists</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>Is my file uploaded anywhere? {{icon:plus}}</summary><div class="faq__a"><p>No. The code that reads the file runs in your browser. Open this page, switch off your internet connection, then choose a file: it still works.</p></div></details>
+<details class="faq"><summary>Can it open DLIS or LIS files? {{icon:plus}}</summary><div class="faq__a"><p>No. Those are binary formats from the logging companies. Ask the company for a LAS copy, or use the free Python library dlisio. Our page on <a href="/blog/geology-file-types/">geology file types</a> tells you what else you may have in front of you.</p></div></details>
+<details class="faq"><summary>How large can a file be? {{icon:plus}}</summary><div class="faq__a"><p>Up to 400 MB. In our test, a made-up log of 30 MB with 87,000 depth steps and 30 curves was drawn in less than a second, one of 150 MB in about two seconds, and one of 399 MB with 1.2 million depth steps in about seven. That was on a laptop with 64 GB of memory. The largest one needed about 4 GB of memory while its files were saved, so a phone or an old computer may stop earlier. Files whose steps are broken over several lines take longer. A log that does not fit on one Excel sheet goes on in the next sheet.</p></div></details>
+<details class="faq"><summary>How was it tested? {{icon:plus}}</summary><div class="faq__a"><p>With files that we made ourselves, because then every right value is known: 900 normal logs with random curves, units and steps, and 77 files with one mistake planted in each. Every value was read correctly, no normal log got a "Problem", and every planted mistake was found. We have not tested it with public logs of real wells yet. If a file looks wrong here, <a href="/contact/">tell us</a>.</p></div></details>
+<details class="faq"><summary>Does it work for water wells and mineral drill holes? {{icon:plus}}</summary><div class="faq__a"><p>Yes. Any hole with a downhole log in LAS works, whatever it was drilled for. Curves with names that the page does not know are grouped by their unit and get a scale from their values.</p></div></details>
+<details class="faq"><summary>Can I correct depths or edge effects here? {{icon:plus}}</summary><div class="faq__a"><p>No. The page shows, checks and converts. Depth shifts and corrections are a decision for the person who interprets the log.</p></div></details>
+<details class="faq"><summary>Why is a curve missing from the drawing? {{icon:plus}}</summary><div class="faq__a"><p>The first five tracks are drawn at the start. Tick the others above the log. A curve that is empty or holds text cannot be drawn. The page lists those under "Curves and scales".</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Logs in boxes, folders and old formats?</h2>
+      <p>We read them, correct names, units and depths by rules that you agree to, and put them in one database beside your drill holes. You get a list of every change.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/historic-data-recovery/">See historic data recovery {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/contact/?service=historic">Tell us what you have</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/geo-files.js}}" defer></script>
+<script src="{{asset:/js/borehole-log.js}}" defer></script>
+<script src="{{asset:/js/las-read.js}}" defer></script>
+<script src="{{asset:/js/las-view.js}}" defer></script>
+<script src="{{asset:/js/hand-over.js}}" defer></script>
