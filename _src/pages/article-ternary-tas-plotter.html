@@ -1,0 +1,207 @@
+---
+url: /blog/ternary-diagram-tas-plotter/
+title: Ternary Diagram Plotter and TAS Diagram, Free | GeoMind AI
+description: Free ternary diagram plotter for geology. Paste a table or open a CSV, draw a ternary, AFM or TAS diagram, name volcanic rocks, and save SVG, PNG or CSV.
+crumb: Ternary and TAS diagram plotter
+nav: blog
+schema: article
+topic: tools
+order: 17
+card: Free Ternary and TAS Diagram Plotter
+short: Paste your analyses. Get a ternary, AFM or TAS diagram and a name for each rock.
+next: portable-xrf-exploration,free-geology-software,python-for-geologists
+published: 2026-12-31
+updated: 2026-12-31
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Free tool</p>
+    <h1>Ternary diagram plotter <em>and TAS diagram for volcanic rocks</em></h1>
+    <p class="lead">Paste a table or open a CSV file. This ternary diagram plotter draws any three columns, the AFM diagram, or the TAS diagram with a name for each sample.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 31, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc calc--wide" id="gp">
+      <h2>Draw your diagram</h2>
+      <div class="field"><label for="gp-data">Your table <span>(first line: column names. One sample per line)</span></label><textarea id="gp-data" spellcheck="false" wrap="off" style="min-height:10rem;font-size:1rem"></textarea></div>
+      <div class="btn-row" style="margin:0.9rem 0 1.2rem">
+        <label class="btn btn--ghost" for="gp-file">Open a CSV file</label>
+        <button class="btn btn--ghost" type="button" id="gp-example">Show the example</button>
+      </div>
+      <input type="file" id="gp-file" accept=".csv,.txt,.tsv" style="position:absolute;width:1px;height:1px;opacity:0" aria-label="Open a CSV file">
+      <div class="form__two">
+        <div class="field"><label for="gp-kind">Diagram</label><select id="gp-kind"><option value="tas">TAS diagram</option><option value="ter">Ternary</option><option value="afm">AFM diagram</option></select></div>
+        <div class="field"><label for="gp-title">Title <span>(optional)</span></label><input id="gp-title" type="text" maxlength="90"></div>
+        <div class="field"><label for="gp-theme">Background</label><select id="gp-theme"><option value="dark">Dark</option><option value="light">White</option></select></div>
+      </div>
+      <div id="gp-cols">
+        <div class="form__two">
+          <div class="field"><label for="gp-sample">Sample name</label><select id="gp-sample"></select></div>
+          <div class="field"><label for="gp-group">Group by</label><select id="gp-group"></select></div>
+        </div>
+        <div id="gp-f-tas">
+          <div class="form__two">
+            <div class="field"><label for="gp-si">SiO<sub>2</sub></label><select id="gp-si"></select></div>
+            <div class="field"><label for="gp-na">Na<sub>2</sub>O</label><select id="gp-na"></select></div>
+            <div class="field"><label for="gp-k">K<sub>2</sub>O</label><select id="gp-k"></select></div>
+          </div>
+          <div class="form__two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))">
+            <div class="field"><label for="gp-norm">Water and LOI</label><select id="gp-norm"><option value="dry">Leave out, sum to 100%</option><option value="raw">Use the numbers as they are</option></select></div>
+            <div class="field"><label for="gp-iron">Iron in the 100%</label><select id="gp-iron"><option value="as">As reported</option><option value="feo">All as FeO</option></select></div>
+            <div class="field"><label for="gp-line">Alkaline line</label><select id="gp-line"><option value="ib">Irvine and Baragar 1971</option><option value="mk">Macdonald and Katsura 1964</option><option value="">None</option></select></div>
+          </div>
+        </div>
+        <div id="gp-f-ter" hidden>
+          <div class="form__two">
+            <div class="field"><label for="gp-a">Top corner</label><select id="gp-a"></select></div>
+            <div class="field"><label for="gp-la">Label <span>(optional)</span></label><input id="gp-la" type="text" maxlength="40"></div>
+            <div class="field"><label for="gp-ma">Multiply by</label><input id="gp-ma" type="text" inputmode="decimal" value="1"></div>
+          </div>
+          <div class="form__two">
+            <div class="field"><label for="gp-b">Left corner</label><select id="gp-b"></select></div>
+            <div class="field"><label for="gp-lb">Label <span>(optional)</span></label><input id="gp-lb" type="text" maxlength="40"></div>
+            <div class="field"><label for="gp-mb">Multiply by</label><input id="gp-mb" type="text" inputmode="decimal" value="1"></div>
+          </div>
+          <div class="form__two">
+            <div class="field"><label for="gp-c">Right corner</label><select id="gp-c"></select></div>
+            <div class="field"><label for="gp-lc">Label <span>(optional)</span></label><input id="gp-lc" type="text" maxlength="40"></div>
+            <div class="field"><label for="gp-mc">Multiply by</label><input id="gp-mc" type="text" inputmode="decimal" value="1"></div>
+          </div>
+        </div>
+        <div class="form__two" id="gp-f-afm" hidden>
+          <div class="field"><label for="gp-afm">Dividing line</label><select id="gp-afm"><option value="ib">Irvine and Baragar 1971</option><option value="">None</option></select></div>
+        </div>
+      </div>
+      <div class="dc__map" id="gp-fig" style="touch-action:pan-y pinch-zoom"></div>
+      <p class="caption" id="gp-tip" style="min-height:1.6em;margin:0.5rem 0 0"></p>
+      <p class="caption" id="gp-key" hidden>Pc picrobasalt, B basalt, O1 basaltic andesite, O2 andesite, O3 dacite, R rhyolite, S1 trachybasalt, S2 basaltic trachyandesite, S3 trachyandesite, T trachyte or trachydacite, U1 tephrite or basanite, U2 phonotephrite, U3 tephriphonolite, Ph phonolite, F foidite. The saved picture has the full names.</p>
+      <div class="calc__out" aria-live="polite"><div id="gp-sum"></div><div id="gp-msg"></div></div>
+      <div class="btn-row dc__save" id="gp-save" hidden>
+        <button class="btn btn--primary" type="button" id="gp-png">Save as PNG</button>
+        <button class="btn btn--ghost" type="button" id="gp-svg">Save as SVG</button>
+        <button class="btn btn--ghost" type="button" id="gp-csv">Save the table as CSV</button>
+      </div>
+      <div id="gp-list" style="margin-top:1.3rem" hidden></div>
+      <div class="note bv__next" id="gp-next" style="margin-top:1.3rem" hidden>
+        <h3>Do you make the same diagrams for every batch?</h3>
+        <p>We build small tools that read your database and draw your own diagrams, with your own fields and rock codes.</p>
+        <p><a class="link-arrow" href="/services/custom-software/">See how it works</a></p>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="caption">The example is made up and describes no real place. Everything is drawn in your browser. Your data is not sent to us.</p>
+
+      <h2>The short answer</h2>
+      <p>A ternary diagram shows how three parts share 100%, such as CaO, Na<sub>2</sub>O and K<sub>2</sub>O. A TAS diagram (total alkali and silica) plots Na<sub>2</sub>O + K<sub>2</sub>O against SiO<sub>2</sub> and gives a volcanic rock its name. Paste your table above, choose the diagram, and save it as SVG, PNG or CSV. No account is needed.</p>
+
+      <h2>How do I read a ternary diagram?</h2>
+      <p>Each corner is 100% of one part. The side opposite that corner is 0% of it. The closer a point is to a corner, the more of that part it holds.</p>
+      <p>Example: a rock has CaO 6, Na<sub>2</sub>O 3 and K<sub>2</sub>O 1. The sum is 10, so the point is at 60%, 30% and 10%. A rock with 3, 1.5 and 0.5 falls on the <b>same</b> point. The diagram shows proportions only, never amounts.</p>
+      <p>On this page the numbers on the left side belong to the top corner, those along the bottom to the left corner, and those on the right side to the right corner.</p>
+      <p><b>Multipliers</b> help when one part is tiny. With Zr in ppm and TiO<sub>2</sub> in percent, the points sit on one edge until you scale a column. The factor is written into the label. If you type your own label, put the factor in it.</p>
+
+      <h2>How do I read a TAS diagram?</h2>
+      <p>Silica rises to the right and alkalis rise upward. The tool finds the field for each sample. The corner points come from the <a href="https://nora.nerc.ac.uk/id/eprint/3223/" rel="noopener">rock classification scheme of the British Geological Survey</a>, which prints them after <a href="https://doi.org/10.1093/petrology/27.3.745" rel="noopener">Le Bas and others (1986)</a>.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Field</th><th>Corners: SiO<sub>2</sub>, alkalis</th></tr></thead>
+        <tbody>
+          <tr><th>Pc, picrobasalt</th><td>(41, 0) (41, 3) (45, 3) (45, 0)</td></tr>
+          <tr><th>B, basalt</th><td>(45, 0) (45, 5) (52, 5) (52, 0)</td></tr>
+          <tr><th>O1, basaltic andesite</th><td>(52, 0) (52, 5) (57, 5.9) (57, 0)</td></tr>
+          <tr><th>O2, andesite</th><td>(57, 0) (57, 5.9) (63, 7) (63, 0)</td></tr>
+          <tr><th>O3, dacite</th><td>(63, 0) (63, 7) (69, 8) (77, 0)</td></tr>
+          <tr><th>R, rhyolite</th><td>right of (77, 0) (69, 8) and up</td></tr>
+          <tr><th>S1, trachybasalt</th><td>(45, 5) (49.4, 7.3) (52, 5)</td></tr>
+          <tr><th>S2, basaltic trachyandesite</th><td>(52, 5) (49.4, 7.3) (53, 9.3) (57, 5.9)</td></tr>
+          <tr><th>S3, trachyandesite</th><td>(57, 5.9) (53, 9.3) (57.6, 11.7) (63, 7)</td></tr>
+          <tr><th>T, trachyte or trachydacite</th><td>(63, 7) (57.6, 11.7) (61, 13.5), open above, (69, 8)</td></tr>
+          <tr><th>U1, tephrite or basanite</th><td>(41, 3) (41, 7) (45, 9.4) (49.4, 7.3) (45, 5) (45, 3)</td></tr>
+          <tr><th>U2, phonotephrite</th><td>(49.4, 7.3) (45, 9.4) (48.4, 11.5) (53, 9.3)</td></tr>
+          <tr><th>U3, tephriphonolite</th><td>(53, 9.3) (48.4, 11.5) (52.5, 14) (57.6, 11.7)</td></tr>
+          <tr><th>Ph, phonolite</th><td>above (52.5, 14) (57.6, 11.7) (61, 13.5)</td></tr>
+          <tr><th>F, foidite</th><td>left of (41, 3) (41, 7) (45, 9.4) (52.5, 14)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <p>The foot of the dacite line, (77, 0), comes from the <a href="https://muse.union.edu/hollochk/?p=2272" rel="noopener">coordinate files of Kurt Hollocher, Union College</a>. A point exactly on a line goes to the field with more silica or less alkali. That is our rule, so that each sample gets one name.</p>
+      <p>Three fields split by sodium. If Na<sub>2</sub>O minus 2 is at least K<sub>2</sub>O, a trachybasalt is a hawaiite, a basaltic trachyandesite a mugearite, and a trachyandesite a benmoreite. If not, they are potassic trachybasalt, shoshonite and latite.</p>
+      <p>Two fields keep a double name, because the choice needs a calculated mineral content (a CIPW norm), which this page does not do. In the T field, more than 20% normative quartz, as a share of quartz and feldspar, means trachydacite.</p>
+
+      <h3>Why recalculate to 100% without water?</h3>
+      <p>The scheme asks for it. In a <a href="https://pubs.usgs.gov/of/1996/0016/report.pdf" rel="noopener">US Geological Survey table</a>, sample 93-006 has 48.1% SiO<sub>2</sub> and 7.45% LOI. Without the water it has 52.63%, so it moves from basalt to basaltic andesite. That report also turns all iron into FeO first. Choose "All as FeO" to do the same.</p>
+
+      <h3>What is the dashed alkaline line?</h3>
+      <p>Rocks above it are called alkaline, rocks below it subalkaline. The usual one is from <a href="https://doi.org/10.1139/e71-055" rel="noopener">Irvine and Baragar (1971)</a>. It is a guide, not a law: in a <a href="https://rosa.uniroma1.it/rosa04/periodico_di_mineralogia/article/download/15877/15252/30689" rel="noopener">2016 test</a> about 15% of the alkali basalts fell on the wrong side. The straight line of Macdonald and Katsura is for basalts, up to 52.5% SiO<sub>2</sub>.</p>
+
+      <h2>What does the AFM diagram show?</h2>
+      <p>A is Na<sub>2</sub>O + K<sub>2</sub>O, F is all iron as FeO, and M is MgO. Fe<sub>2</sub>O<sub>3</sub> is multiplied by 0.8998 to become FeO. In a tholeiitic series iron rises first, so the points bend up toward F. A calc-alkaline series runs straighter toward A. The dividing line is for subalkaline rocks, so look at the TAS diagram first. Judge the trend of a whole group, not one point.</p>
+
+      <h2>Which traps give a wrong rock name?</h2>
+      <ul>
+        <li><b>Altered rocks.</b> Sodium and potassium move easily in fluids. In the example, EX-06 comes from the lower lavas but plots as trachybasalt, because it gained sodium. Its LOI is 5.1%. The British scheme advises using only analyses with less than 2% H<sub>2</sub>O+ and less than 0.5% CO<sub>2</sub>. LOI is not the same as either, but above 2% the tool warns you. For altered rocks, compare with elements that move less, such as Zr, Ti, Nb and Y.</li>
+        <li><b>Coarse-grained rocks.</b> The names here are for volcanic rocks. A granite plots as rhyolite. Name plutonic rocks from their minerals where you can.</li>
+        <li><b>Crystals that piled up.</b> A lava rich in olivine crystals is not the composition of the melt.</li>
+        <li><b>Very magnesian rocks.</b> Picrite, komatiite and boninite are sorted out by MgO and TiO<sub>2</sub> before TAS is used. The tool marks samples to check.</li>
+        <li><b>Portable XRF.</b> TAS needs sodium. A <a href="/blog/portable-xrf-exploration/">handheld XRF</a> cannot measure it, so do not type a zero.</li>
+        <li><b>Points near a line.</b> Half a percent of silica can change the name. The table lists the neighbour.</li>
+      </ul>
+
+      <h2>How do I make a ternary or TAS diagram in Excel?</h2>
+      <p>Excel has no ternary chart, but a scatter chart works. With the three parts in B, C and D (top, left, right), put these in E and F and plot F against E:</p>
+    </div>
+    <pre class="code"><code>across   =(D2+B2/2)/SUM(B2:D2)
+up       =B2/SUM(B2:D2)*SQRT(3)/2</code></pre>
+    <div class="prose">
+      <p>For 60, 30 and 10 this gives 0.40 and 0.52. Draw the triangle through (0, 0), (1, 0), (0.5, 0.866) and (0, 0), and make both axes the same length.</p>
+      <p>A TAS diagram in Excel is a scatter chart of SiO<sub>2</sub> and alkalis. Add each row of the corner table above as a line. There is also a ready spreadsheet in the list below.</p>
+
+      <h2>Which other geochemistry software is free?</h2>
+      <p>We read these pages on December 30, 2026. We did not test the programs.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Tool</th><th>What its page says</th></tr></thead>
+        <tbody>
+          <tr><th><a href="https://www.gcdkit.org/" rel="noopener">GCDkit</a></th><td>Free, written in R. Binary, ternary and spider diagrams, TAS and many more. Version 6.3.0, July 2025. Made for Windows; the Mac and Linux versions are called experimental</td></tr>
+          <tr><th><a href="https://pyrolite.readthedocs.io/en/main/" rel="noopener">pyrolite</a></th><td>Free Python package under the MIT license, with ternary and TAS plots. You write code</td></tr>
+          <tr><th><a href="https://www.kaylaiacovino.com/tools-for-petrologists/" rel="noopener">TAS Diagram Plotter</a></th><td>Free Excel file by K. Iacovino and C. Gouard. A second file is for plutonic rocks</td></tr>
+          <tr><th><a href="https://marfin-website.pages.dev/tools/tas-plot/" rel="noopener">TAS Plot by A. Marfin</a></th><td>In the browser. You type SiO<sub>2</sub> and total alkalis. Saves JPG and PDF</td></tr>
+          <tr><th><a href="https://ternaryplot.com/faq" rel="noopener">ternaryplot.com</a></th><td>Free part: PNG with a watermark, 3 downloads a week. SVG needs a paid pass</td></tr>
+          <tr><th><a href="https://www.imdex.com/software/iogas" rel="noopener">ioGAS</a></th><td>Commercial, needs a license. Trial on request. No price on the page</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <p>This page is for a quick, clean figure. For spider diagrams, norms or tectonic diagrams, use GCDkit. More programs are in our list of <a href="/blog/free-geology-software/">free geology software</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>Which column names does the plotter know? {{icon:plus}}</summary><div class="faq__a"><p>The usual oxides, with or without a unit: SiO2, SiO2 (wt%), SiO2_pct. Total iron can be Fe2O3T, Fe2O3(T), Fe2O3*, FeOT or FeO*. If a column is not found, choose it from the list. A table with one sample per column, as many papers print it, is turned round for you.</p></div></details>
+<details class="faq"><summary>What happens to results below detection? {{icon:plus}}</summary><div class="faq__a"><p>A result such as &lt;0.01 counts as half that value, and the page tells you how many samples that touches. Empty cells and negative numbers such as -9999 are never used as values. If a main oxide is missing, the sample is left out and named.</p></div></details>
+<details class="faq"><summary>Should I use weight percent or moles in a ternary diagram? {{icon:plus}}</summary><div class="faq__a"><p>Use what the published diagram uses. TAS and AFM use weight percent. Many mineral diagrams use moles or atoms. To turn weight percent into moles, set each multiplier to 1 divided by the molar mass.</p></div></details>
+<details class="faq"><summary>Can I use the picture in a report or a paper? {{icon:plus}}</summary><div class="faq__a"><p>Yes. Choose the white background and save the SVG, which stays sharp at any size and can be edited. Name the source of the fields in the caption, for example Le Bas and others (1986), and say if you recalculated without water.</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Want your own diagrams, drawn from your own database?</h2>
+      <p>Tell us which diagrams your team makes by hand. We reply with a written scope and a fixed price.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/custom-software/">See custom tools {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/qaqc-control-chart/">Next: check the assays first</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/geochem-plot.js}}" defer></script>
