@@ -1,0 +1,204 @@
+---
+url: /blog/excel-to-web-app-mining-exploration/
+title: Convert an Excel Spreadsheet to a Web Application | GeoMind AI
+description: How to convert an Excel spreadsheet to a web application for a drill, camp or field team: try a demo, when to stay in Excel, no-code options, and what to ask.
+crumb: Excel to web app
+nav: blog
+schema: article
+topic: software
+order: 40
+card: Convert an Excel Spreadsheet to a Web Application
+short: For drill, camp and field teams: a working demo, the options, and what to prepare.
+next: mining-dashboard-template,daily-drilling-report-template,geological-database-software
+published: 2026-12-31
+updated: 2026-12-31
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">For drill, camp and field teams</p>
+    <h1>Convert an Excel spreadsheet <em>to a web application</em></h1>
+    <p class="lead">To convert an Excel spreadsheet to a web application, you move the rows into a database, turn the unwritten rules into checks, and give people a form in place of cells. Below, one small sample list is shown both ways. Try to break each of them.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 31, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc calc--full ea" id="ea">
+      <h2>The same list, twice</h2>
+      <div class="ea__two">
+        <div class="ea__side">
+          <h3>1. As a spreadsheet</h3>
+          <p>Ten core samples from two holes, all made up. Six lines have a mistake. You can change any cell. <span class="ea__slide">Slide the sheet sideways to see all columns.</span></p>
+          <div class="table-wrap"><table class="table table--fit ea__sheet"><thead><tr><th><span class="ea__sr">Line</span></th><th>Sample</th><th>Hole</th><th>From</th><th>To</th><th>Date</th></tr></thead><tbody id="ea-sheet"></tbody></table></div>
+          <p id="ea-sum" class="ea__sum"></p>
+          <div class="btn-row"><button class="btn btn--primary" type="button" id="ea-move">Move it into the app</button><button class="btn btn--ghost" type="button" id="ea-reset">Start again</button></div>
+        </div>
+        <div class="ea__side" id="ea-app">
+          <h3>2. As an app</h3>
+          <p>The app knows two holes: EX-DD-01 is 60 m deep and EX-DD-02 is 48 m deep.</p>
+          <div class="ea__tiles"><p><b id="ea-n">0</b> saved</p><p><b id="ea-m">0</b> sampled</p><p><b id="ea-r">0</b> refused</p><p><b id="ea-q">0</b> not sent yet</p></div>
+          <form id="ea-form" novalidate>
+            <h4 id="ea-head">New sample</h4>
+            <div class="form__two">
+              <div class="field"><label for="ea-hole">Hole</label><select id="ea-hole"><option value="">Choose</option></select></div>
+              <div class="field"><label for="ea-id">Sample number</label><input id="ea-id" type="text" autocomplete="off"></div>
+              <div class="field"><label for="ea-from">From (m)</label><input id="ea-from" type="text" inputmode="decimal" autocomplete="off"></div>
+              <div class="field"><label for="ea-to">To (m)</label><input id="ea-to" type="text" inputmode="decimal" autocomplete="off"></div>
+              <div class="field"><label for="ea-date">Date</label><input id="ea-date" type="date"></div>
+            </div>
+            <p id="ea-why" role="status"></p>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Save sample</button><button class="btn btn--ghost" type="button" id="ea-cancel" hidden>Cancel</button></div>
+            <label class="ea__off"><input type="checkbox" id="ea-off"> Pretend there is no signal</label>
+          </form>
+          <div id="ea-ref-box"><h4>Refused, with the reason</h4><ul id="ea-refused" class="ea__refused"></ul></div>
+          <details><summary>Saved samples</summary><div class="table-wrap"><table class="table table--fit"><thead><tr><th>Sample</th><th>Hole</th><th>Depth</th><th>State</th></tr></thead><tbody id="ea-list"></tbody></table></div></details>
+          <details open><summary>Record of changes</summary><ul id="ea-log" class="ea__log"></ul></details>
+        </div>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="caption">This is a demonstration. It forgets everything when you close the page, nothing is sent, and "no signal" is only acted out. A real app would keep the samples in a database.</p>
+
+      <h2>What does the demo show?</h2>
+      <p>The spreadsheet adds up 13.5 m of samples and looks fine. The app accepts 4 of the 10 lines, 6.0 m, and says what is wrong with the other six: a date that can be read two ways, a sample number used twice, a hole name spelled differently, a depth typed backwards, a sample deeper than the hole, and two samples that overlap. Fixed one way, the ten samples add up to 14.0 m. Nobody would have seen the half metre.</p>
+      <p>Three things changed, and none of them is about looks:</p>
+      <ul>
+        <li><b>The check comes before saving</b>, while the person who knows the answer is still at the core box.</li>
+        <li><b>The app fills what it already knows.</b> The next sample number and the next "from" depth are there before you type.</li>
+        <li><b>Every change is written down</b>, with the old value.</li>
+      </ul>
+      <p>Excel can do part of this with data validation, and you should use it. But <a href="https://support.microsoft.com/en-us/office/more-on-data-validation-f38dee73-9900-4ca6-9301-8a5f6e1f0c4c" rel="noopener">its messages do not appear</a> when data is copied or filled into a cell, and field data is often pasted in.</p>
+
+      <h2>When should you stay in Excel?</h2>
+      <p>Often. An app costs money to build and needs somebody to look after it. Stay in Excel when:</p>
+      <ul>
+        <li>one or two people type, and they talk to each other every day;</li>
+        <li>the list still changes its columns every week;</li>
+        <li>the job ends with the season;</li>
+        <li>the work is calculation or trying out ideas, not collecting records;</li>
+        <li>a finished product already does the job, for example a <a href="/blog/geological-database-software/">geological database</a> for logs and assays.</li>
+      </ul>
+      <p>Also try the cheap repair first. Keep one file on SharePoint or OneDrive so that <a href="https://support.microsoft.com/en-us/office/document-collaboration-and-co-authoring-ee1509b4-1f6e-401e-b04a-782d26f564a4" rel="noopener">several people can work in it at once</a>, with drop-down lists and check columns. Our free <a href="/blog/daily-drilling-report-template/">daily drilling report</a> and <a href="/blog/core-logging-template/">core logging template</a> are built that way.</p>
+      <p>It is time for an app when you see two or more of these: the same number is typed twice in two files, people ask which file is the latest, somebody must "clean" the file before each report, the form is filled on paper because the sheet does not work on a phone, or one person is the only one who dares to touch it.</p>
+
+      <h2>Which spreadsheets in a camp are good candidates?</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="table table--fit table--article table--stack">
+        <thead><tr><th>Spreadsheet</th><th>What goes wrong</th><th>What the app must check or do</th></tr></thead>
+        <tbody>
+          <tr><th>Drill shift reports</th><td data-h="What goes wrong:">Typed days later, metres typed again for the invoice</td><td data-h="What the app must check or do:">The shift starts where the last one ended, hours add up, works without a signal</td></tr>
+          <tr><th>Sample and dispatch list</th><td data-h="What goes wrong:">Numbers used twice, nobody knows what is still at the laboratory</td><td data-h="What the app must check or do:">Unique numbers, no overlaps, a list of what is waiting and for how long</td></tr>
+          <tr><th>Camp beds and crew changes</th><td data-h="What goes wrong:">Two people in one bed on change day</td><td data-h="What the app must check or do:">One person per bed per night, arrivals and departures by date</td></tr>
+          <tr><th>Core boxes and storage</th><td data-h="What goes wrong:">A box is moved and the list is not</td><td data-h="What the app must check or do:">One place per box, a photo, a record of who moved it</td></tr>
+          <tr><th>Fuel, water and supplies</th><td data-h="What goes wrong:">Known only when it runs out</td><td data-h="What the app must check or do:">A lowest level for each item, and a message when it is reached</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.6rem">
+      <h2>What are the options for turning Excel into a web app?</h2>
+      <p>There are three ways: a no-code tool, a program that shows your workbook as a web page, or a custom build. No-code tools are the place to start for a simple list. For field work, test one thing before all others: what happens without a signal. We read these facts on the makers' own pages on December 30, 2026.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="table table--fit table--article table--stack">
+        <thead><tr><th>Tool</th><th>Without a signal</th><th>Good to know</th></tr></thead>
+        <tbody>
+          <tr><th>Microsoft Power Apps</th><td data-h="Without a signal:"><a href="https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/offline-apps" rel="noopener">Works in the Power Apps mobile program</a> on iOS, Android and Windows. Canvas apps in a web browser cannot run offline</td><td data-h="Good to know:"><a href="https://learn.microsoft.com/en-us/power-platform/admin/pricing-billing-skus" rel="noopener">Some Microsoft 365 licences</a> include limited rights with standard connectors. The Dataverse database needs its own licence for custom apps</td></tr>
+          <tr><th>Google AppSheet</th><td data-h="Without a signal:"><a href="https://support.google.com/appsheet/answer/10107724?hl=en" rel="noopener">Works, after settings</a>. The app must be opened once with a connection, and starting offline must be switched on</td><td data-h="Good to know:">Changes wait in a queue. Google warns that a late sync can write over newer changes by others</td></tr>
+          <tr><th>Airtable</th><td data-h="Without a signal:"><a href="https://support.airtable.com/articles/5016991853-airtable-technical-requirements" rel="noopener">Not supported</a></td><td data-h="Good to know:">The number of records in one base <a href="https://support.airtable.com/articles/9157745778-airtable-workspace-settings-overview" rel="noopener">depends on the plan</a>: 1,000 on Free, 50,000 on Team, over all its tables</td></tr>
+          <tr><th>Custom build</th><td data-h="Without a signal:">Works if it is planned from the start</td><td data-h="Good to know:">Fits the job exactly. Someone must host it, back it up and repair it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.6rem">
+      <p>A program that shows the workbook as a web page helps with a calculator, such as a price or volume sheet. It is less help for a list that many people fill, because the cells and their problems move with it.</p>
+      <p>No-code gets hard when a rule looks at other rows, such as "this sample must not overlap another in the same hole", when hundreds of lines come from a laboratory file, or when the price for each user grows with a crew that changes every two weeks. Test your hardest rule in the trial, not your easiest screen.</p>
+
+      <h2>How do you convert an Access database to a web app?</h2>
+      <p>There is no button that does it. Microsoft once had Access web apps, but <a href="https://support.microsoft.com/en-us/office/access-services-in-sharepoint-roadmap-497fd86b-e982-43c4-8318-81e6d3e711e8" rel="noopener">closed them in Microsoft 365</a> by April 2018 and now points to Power Apps. The tables can move. The forms, reports and code have to be made again.</p>
+      <ul>
+        <li><b>To Power Apps:</b> Access can <a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/migrate-access-to-dataverse" rel="noopener">export its tables to Dataverse</a>, and people can keep working in Access while the new screens are built. Not every data type is supported, and unique indexes do not come along. In a drill database those guard your hole and sample numbers, so set them again.</li>
+        <li><b>To SQL Server:</b> Microsoft's <a href="https://learn.microsoft.com/en-us/sql/ssma/access/sql-server-migration-assistant-for-access-accesstosql" rel="noopener">Migration Assistant for Access</a> moves the database to SQL Server or Azure SQL. A web app can then be built on top.</li>
+      </ul>
+      <p>First count what is really used. An old database can have forty forms, of which the team opens five.</p>
+
+      <h2>What does a custom build involve?</h2>
+      <ol>
+        <li><b>Scope, on one page.</b> Who types, who reads, what is checked, where the data goes next.</li>
+        <li><b>The tables.</b> One sheet often hides three: holes, samples and dispatches. This step decides if the app is still good in two years.</li>
+        <li><b>The checks.</b> Each rule becomes a sentence with a reason, as in the demo.</li>
+        <li><b>The screens.</b> A form for the phone, a list for the office. Large buttons, because people wear gloves.</li>
+        <li><b>Working without a signal.</b> The app saves on the device and sends later. Someone must decide what happens when two people change the same line.</li>
+        <li><b>Moving the old rows.</b> All go through the same checks, and a person decides on those that are refused. This can take longer than the screens.</li>
+        <li><b>A trial beside the spreadsheet</b>, for a week or two, with one crew. Then the spreadsheet is locked, not deleted.</li>
+      </ol>
+      <p>One detail on phones: Safari on an iPhone can <a href="https://webkit.org/tracking-prevention/" rel="noopener">delete what a website has stored</a> after seven days without a visit. Websites added to the home screen are exempt. A crew on a two-week break can lose unsent work this way, so ask how the app deals with it.</p>
+
+      <h2>What should you prepare?</h2>
+      <ul>
+        <li>The real file, with its mess. A tidy sample hides the problems.</li>
+        <li>Three filled paper forms, if there is paper.</li>
+        <li>The rules nobody wrote down. Ask the person who cleans the file: "What do you look for?"</li>
+        <li>One spelling for each hole, rig, person and laboratory.</li>
+        <li>Dates written as 2026-07-03, units in the heading, one value in each cell. Colours need a column of their own, because an app cannot read what yellow means.</li>
+        <li>A list of who may see, add, change and delete.</li>
+        <li>What must come out: the report, the invoice check, the file for the database.</li>
+        <li>One person who decides when the crew and the office disagree.</li>
+      </ul>
+
+      <h2>What should you ask any developer, us included?</h2>
+      <ol>
+        <li>Who owns the code and the data, and is that in the contract?</li>
+        <li>Whose account does it run on? It should be yours, not the developer's.</li>
+        <li>Can we take out all the data as CSV at any time, without asking?</li>
+        <li>Show me the app with the phone in flight mode. What happens to a line saved now?</li>
+        <li>What happens when two people change the same line?</li>
+        <li>Where are the backups, and when did you last restore one?</li>
+        <li>Can we see who changed a value, and what it was before?</li>
+        <li>What does it cost each month after it is finished, and who else could maintain it?</li>
+        <li>What would you leave out of the first version?</li>
+        <li>Is there a finished product that would do this?</li>
+      </ol>
+      <p>If your crew works without a signal, number 4 is the one to insist on. How we work, and what you own at the end, is on our page about <a href="/services/custom-software/">custom software for exploration teams</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem; margin-top:1.4rem">
+      <details class="faq"><summary>Can people still get the data in Excel? {{icon:plus}}</summary><div class="faq__a"><p>Yes, and they should. The app is where data goes in. A button that saves the list as CSV or Excel lets everyone calculate as before, without changing the original.</p></div></details>
+      <details class="faq"><summary>Can AI turn my spreadsheet into an app? {{icon:plus}}</summary><div class="faq__a"><p>AI tools can write a first version quickly, and we use them. They do not know that a sample may not be deeper than its hole unless you say so. They also do not decide who may see the data, make the backups or answer the phone. Do not give confidential drill data to a tool before you have read its terms.</p></div></details>
+      <details class="faq"><summary>Do we need an app from the app store? {{icon:plus}}</summary><div class="faq__a"><p>Often not. A web app opens in the browser, can be added to the home screen, and <a href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation" rel="noopener">can be built to work offline</a>. A store app makes sense when you need the device itself, for example a Bluetooth instrument.</p></div></details>
+      <details class="faq"><summary>How many rows are too many for Excel? {{icon:plus}}</summary><div class="faq__a"><p>One sheet holds <a href="https://support.microsoft.com/en-us/office/specify-field-names-to-create-a-csv-file-for-import-into-outlook-or-excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3" rel="noopener">1,048,576 rows</a>. Few drill programs reach that. Trouble starts with the number of people, not the number of rows.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Have a spreadsheet that everyone is afraid of?</h2>
+      <p>Tell us what it does and who uses it. We tell you if it should become an app, or if a tidier spreadsheet is enough.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/custom-software/">See custom tools {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/mining-dashboard-template/">Next: drilling dashboard</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@head-->
+<style>
+.ea__two{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem}@media(min-width:1000px){.ea__two{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2rem}}.ea__side{min-width:0}.ea h3{margin:0 0 .5rem;font-size:1.15rem}.ea h4{margin:1.3rem 0 .7rem;font-size:1rem;color:var(--text)}.ea__side>p{color:var(--muted);font-size:.95rem}.ea .btn-row{margin-top:1rem}.ea input[type=date]{color-scheme:dark;min-width:0}
+.ea .ea__sheet{min-width:29rem;margin:0;background:#f7f8f8}.ea__sheet th,.ea__sheet td{padding:0;border:1px solid #cfd6d8}.ea__sheet thead th,.ea .ea__sheet tbody th{padding:.35rem .5rem;background:#e6eaeb;color:#38444a;font:600 .875rem/1.3 var(--sans);letter-spacing:0;text-transform:none}.ea__sheet input{display:block;width:100%;min-height:2.6rem;padding:.3rem .45rem;border:0;border-radius:0;background:none;color:#14191b;font:inherit;font-size:.94rem}.ea__sheet input:focus{outline:2px solid #1f7a4d;outline-offset:-2px;background:#fff}.ea__sheet td:nth-child(4),.ea__sheet td:nth-child(5){width:4.3rem}
+.ea__side>.ea__sum{margin-top:.8rem;color:var(--text)}.ea__slide{display:none}@media(max-width:560px){.ea__slide{display:inline}.ea input[type=date]{padding-left:.7rem;padding-right:.4rem}}.ea__tiles{margin-top:.8rem}.ea__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ea__tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}.ea__tiles p{margin:0;padding:.7rem;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:.875rem;line-height:1.3}.ea__tiles b{display:block;color:var(--text);font-size:1.35rem;font-weight:600}@media(max-width:480px){.ea__tiles{grid-template-columns:1fr 1fr}}
+.ea .form__two{margin-bottom:.6rem}.ea__ok{color:var(--green)}#ea-why{margin:.6rem 0 0;font-size:.94rem}#ea-why:empty{display:none}.ea__off{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;margin-top:.6rem;color:var(--muted);font-size:.94rem;cursor:pointer}.ea__off input{width:1.2rem;height:1.2rem;accent-color:#7cc4a3}
+.ea__refused{list-style:none;margin:0;padding:0}.ea__refused li{display:flex;gap:.8rem;align-items:center;justify-content:space-between;padding:.65rem 0;border-top:1px solid var(--line)}.ea__refused div{min-width:0;overflow-wrap:anywhere}.ea__refused b,.ea__refused span{display:block;font-size:.94rem}.ea__refused b{color:var(--coral);font-weight:600}.ea__refused span{color:var(--muted)}.ea .ea__refused .btn{width:auto;min-height:2.75rem;flex:none}
+.ea details{margin-top:.8rem}.ea summary{cursor:pointer;padding:.5rem 0;font-weight:600}.ea__side .table:not(.ea__sheet) th,.ea__side .table:not(.ea__sheet) td{padding:.5rem .55rem;font-size:.875rem;text-transform:none;letter-spacing:0}.ea__log{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.9rem}.ea__log li{overflow-wrap:anywhere}
+</style>
+<!--@scripts-->
+<script src="{{asset:/js/excel-app-demo.js}}" defer></script>
