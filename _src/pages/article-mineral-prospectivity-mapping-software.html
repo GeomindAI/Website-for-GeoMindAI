@@ -1,0 +1,150 @@
+---
+url: /blog/mineral-prospectivity-mapping-software/
+title: Mineral Prospectivity Mapping Software Compared | GeoMind AI
+description: Mineral prospectivity mapping software, free and paid, compared from the makers' own pages: what each one needs, its licence, last release and how it tests a map.
+crumb: Prospectivity mapping software
+nav: blog
+schema: article
+topic: ai
+order: 3
+card: Mineral Prospectivity Mapping Software, Free and Paid
+short: Twelve tools: what each needs, its licence, its last release, and when to use none.
+next: weights-of-evidence-calculator,mineral-prospectivity-mapping-machine-learning,ai-consultants-mineral-exploration
+published: 2026-12-31
+updated: 2026-12-31
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Choosing software</p>
+    <h1>Mineral prospectivity mapping software: <em>free and paid, compared</em></h1>
+    <p class="lead">Twelve tools from their makers' own pages: what each one does, what you must already have, the licence, the last release, and whether it can test a map on new ground.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 31, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose">
+      <h2>Which mineral prospectivity mapping software should I use?</h2>
+      <p>If you work in QGIS, the mineral prospectivity mapping software made for you is the free EIS QGIS Plugin with the EIS Toolkit. If you have ArcGIS Pro, it is the free ArcSDM 6 toolbox. If you write Python, scikit-learn is enough. The paid platforms add a map in the browser and people who help with your data.</p>
+      <p>The program matters less than two other things: enough known deposits to learn from, and a test on ground the model has not seen. No program on this page can fix the first. Some of the free ones leave the second to you.</p>
+      <p class="note">We read every page and code repository named here on December 31, 2026. We did not install or test the programs for this comparison, and nobody paid for a place. We sell <a href="/services/mineral-prospectivity-mapping/">prospectivity maps as a service</a>, so we compete with some of the paid ones.</p>
+
+      <h2>What free software is there?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:64rem">
+      <table class="table table--article table--wide" style="min-width:52rem">
+        <thead><tr><th>Tool</th><th>What it does</th><th>What you need first</th><th>Licence</th><th>Last release</th></tr></thead>
+        <tbody>
+          <tr><th><a href="https://plugins.qgis.org/plugins/eis_qgis_plugin/" rel="noopener">EIS QGIS Plugin</a></th><td>Guided steps with buttons: choose a mineral system, prepare layers, train and apply a model</td><td>QGIS 3.16 to 3.99, and the EIS Toolkit in its own Python</td><td>GPL 2</td><td>1.0.6, July 2025</td></tr>
+          <tr><th><a href="https://github.com/GispoCoding/eis_toolkit" rel="noopener">EIS Toolkit</a></th><td>The engine behind the plugin, also usable alone: weights of evidence, fuzzy overlay, logistic regression, random forest, boosting, neural network</td><td>Python 3.9 or 3.10, not newer</td><td>EUPL 1.2</td><td>1.1.6, July 2025</td></tr>
+          <tr><th><a href="https://github.com/gtkfi/ArcSDM" rel="noopener">ArcSDM 6</a></th><td>Spatial Data Modeller, kept up by the Geological Survey of Finland: weights of evidence, the independence test, neural networks, ROC curves</td><td>ArcGIS Pro 3.0 or later (paid). The weights tools also use the Spatial Analyst extension</td><td>EUPL 1.2</td><td>6.00.00, December 18, 2026</td></tr>
+          <tr><th><a href="https://plugins.qgis.org/plugins/wofe_module/" rel="noopener">WofE plugin for QGIS</a></th><td>Weights of evidence only, with a manual and sample data</td><td>QGIS 3.0 to 3.99. Marked experimental</td><td>We saw none in the repository</td><td>0.1, August 2021</td></tr>
+          <tr><th><a href="https://plugins.qgis.org/plugins/sz_module/" rel="noopener">SZ plugin for QGIS</a></th><td>Made for landslides, usable for other events: random forest, support vectors, additive models, neural network, with a spatial test</td><td>QGIS 3.28 to 3.99. A polygon layer with your clues as columns</td><td>GPL 3 or later</td><td>2.0.2, August 2025</td></tr>
+          <tr><th><a href="https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html" rel="noopener">QGIS on its own</a></th><td>"Fuzzify raster" tools and the raster calculator. Enough for a map from geologists' judgement</td><td>Nothing else</td><td>Free, open source</td><td>4.4.0 and long-term 3.44, November 2026</td></tr>
+          <tr><th><a href="https://scikit-learn.org/stable/" rel="noopener">scikit-learn</a></th><td>General machine learning in Python. GroupKFold holds back whole blocks</td><td>Python 3.12 or later, and you write the code</td><td>BSD 3-Clause</td><td>1.10.0, December 2026</td></tr>
+          <tr><th><a href="https://github.com/SamerMashhour/mpm-workflow" rel="noopener">mpm-workflow</a></th><td>Small package with made-up data, for learning the steps. Its quick test is random, and it says so</td><td>Python, one table with a row per cell</td><td>MIT</td><td>No release. Last change June 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <h2>Three traps before you install</h2>
+      <ul>
+        <li><b>QGIS 4.</b> All three plugins list QGIS 3.99 as their highest version. QGIS 4.4 is out, so for these plugins install the long-term 3.44 instead.</li>
+        <li><b>Python versions.</b> The EIS Toolkit asks for Python 3.9 or 3.10. Both have <a href="https://devguide.python.org/versions/" rel="noopener">reached their end of life</a>: no more security fixes. The newest scikit-learn needs 3.12. Give the toolkit its own environment, and do not mix the two.</li>
+        <li><b>Old tutorials.</b> Many guides show ArcSDM in ArcMap. Version 5.03.01 (December 2023) was <a href="https://github.com/gtkfi/ArcSDM/releases" rel="noopener">the last for ArcMap</a>. Version 6 runs only in ArcGIS Pro. Its ReadMe still lists TensorFlow, while the release notes say it is no longer needed.</li>
+      </ul>
+
+      <h2>What paid software is there?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:64rem">
+      <table class="table table--article table--wide" style="min-width:48rem">
+        <thead><tr><th>Tool</th><th>What it does</th><th>How you buy it</th><th>Price in print</th></tr></thead>
+        <tbody>
+          <tr><th>ArcGIS Pro</th><td><a href="https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-analyst/how-fuzzy-overlay-works.html" rel="noopener">Fuzzy Overlay</a>, <a href="https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-statistics/forestbasedclassificationregression.html" rel="noopener">forest and boosted trees</a>, and <a href="https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-statistics/presence-only-prediction.html" rel="noopener">MaxEnt</a>, which needs "yes" points only</td><td>Annual licence. Fuzzy Overlay needs the Spatial Analyst extension, and so do grids in the forest tool</td><td>Ask Esri. We did not find one figure that covers the set</td></tr>
+          <tr><th><a href="https://vrify.com/product/predict" rel="noopener">VRIFY Predict (DORA)</a></th><td>Web program: joins your layers, trains a model, and lets your geologists change settings and run it again</td><td>Subscription, with help to start</td><td>None on its <a href="https://vrify.com/pricing" rel="noopener">pricing page</a></td></tr>
+          <tr><th><a href="https://www.minersai.com/minersai-for-mineral-exploration" rel="noopener">MinersAI</a></th><td>Platform that puts old and public data in order, with prospectivity maps among its tools and its own team beside yours</td><td>By project or by use</td><td>None</td></tr>
+          <tr><th><a href="https://www.esri.com/partners/beak-consultants-gmb-a2T70000000TNLJEA4/advangeo-predicion-s-a2d70000000gzLJAAY" rel="noopener">advangeo prediction</a> (Beak, Germany)</th><td>Neural networks inside ArcGIS, with an extra module for minerals</td><td>From the maker</td><td>None. The listing gives no version or date either, so ask which ArcGIS it runs in</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p>Many more companies sell the finished targets and not the program. We list them, with the few printed prices, in <a href="/blog/ai-consultants-mineral-exploration/">AI consultants in mineral exploration</a>.</p>
+
+      <h2>Can it test the map on new ground?</h2>
+      <p>This is the question to ask first. If test points are picked at random, they sit beside points the model already knows, and the score comes out too kind. In our Quebec test, the best-scored tenth of the samples held 56% of the gold-rich ones in a random test. On 50 km blocks the model had never seen, it held 15%. Blind luck is 10%. The <a href="/blog/mineral-prospectivity-mapping-machine-learning/">full test, with code,</a> is in our guide.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Tool</th><th>Test on separate ground</th></tr></thead>
+        <tbody>
+          <tr><th>scikit-learn</th><td>Yes, with GroupKFold. You make the blocks</td></tr>
+          <tr><th>SZ plugin</th><td>Yes, <a href="https://sz-docs.readthedocs.io/en/latest/" rel="noopener">"Spatial CV"</a> is in its list of tests</td></tr>
+          <tr><th>ArcGIS Pro</th><td>Yes, <a href="https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-statistics/evaluate-predictions-with-cross-validation.html" rel="noopener">"Spatial k-fold"</a>, for the forest and MaxEnt tools. It is a separate step after the model</td></tr>
+          <tr><th>EIS Toolkit</th><td>Not built in. The code has a single split, two k-fold options and leave-one-out</td></tr>
+          <tr><th>ArcSDM 6</th><td>Not found. Its tool for splitting the deposits picks them at random</td></tr>
+          <tr><th>VRIFY (DORA)</th><td>Yes, by its own help page: known points are <a href="https://help.vrify.com/en/articles/15142196-train-test-clusters-in-dora" rel="noopener">grouped into clusters on the map</a>, and each cluster is held out in turn</td></tr>
+          <tr><th>MinersAI</th><td>Yes in one published case: <a href="https://www.minersai.com/publication/case-study-copper-prospectivity---southern-arizona" rel="noopener">four groups with a gap of about 60 km</a>. Ask if every project gets it</td></tr>
+          <tr><th>advangeo</th><td>Not stated on the page we read. Ask</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p>Ask how large the held-back pieces are. A cluster of a few hundred metres is not new ground. Where the test is missing, you can still do it by hand. Hide all known deposits in one part of your area, build the map without them, and count how many fall in the best tenth. Then hide another part.</p>
+
+      <h2>Which tool fits your case?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>You have</th><th>Start with</th></tr></thead>
+        <tbody>
+          <tr><th>No known deposits of your type</th><td>QGIS alone: fuzzify each clue, then combine. No learning is possible</td></tr>
+          <tr><th>One clue to check, such as distance to a fault</th><td>Our <a href="/blog/weights-of-evidence-calculator/">weights of evidence calculator</a>, in the browser</td></tr>
+          <tr><th>A dozen or more deposits, and QGIS</th><td>EIS QGIS Plugin and Toolkit</td></tr>
+          <tr><th>A dozen or more deposits, and ArcGIS Pro</th><td>ArcSDM 6, or MaxEnt if you have no real "no" points</td></tr>
+          <tr><th>Hundreds of examples and someone who codes</th><td>scikit-learn, with blocks</td></tr>
+          <tr><th>A team, a budget and nobody who codes</th><td>A paid platform, after a trial on ground you know</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <h2>How do I try a paid platform fairly?</h2>
+      <ol>
+        <li>Pick an area where you know the answer, and hide part of it. Tell the seller what you hid only after the map is made.</li>
+        <li>Make a simple map of the same area, such as distance to a known fault. The platform should beat it clearly.</li>
+        <li>Count the hidden deposits in the best tenth of the ground, not only the overall score.</li>
+        <li>Ask for the scores as a grid file that opens in your GIS, and check that you keep it when the subscription ends.</li>
+        <li>Ask in writing whether your data trains models for other customers.</li>
+      </ol>
+
+      <h2>When should I use none of them?</h2>
+      <ul>
+        <li><b>Your property is small</b> and the public maps show one or two rock units on it. Every cell gets nearly the same score.</li>
+        <li><b>You have a handful of deposits.</b> A program will still draw a map. It will be mostly noise with good colours.</li>
+        <li><b>The data is not clean.</b> Wrong coordinates, mixed units and "not analysed" stored as 0 all become patterns.</li>
+        <li><b>You already know where to go next.</b> Spend the money on mapping and samples.</li>
+      </ul>
+      <p>No software on this page finds a deposit. Each one ranks ground by its likeness to places already found. What you do with the first ten places on the list decides if it was worth it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>Can I do prospectivity mapping in Leapfrog or another 3D package? {{icon:plus}}</summary><div class="faq__a"><p>Those packages model what is under ground you have drilled. Prospectivity mapping ranks ground you have not drilled, usually on a flat map of a district.</p></div></details>
+<details class="faq"><summary>Does the licence of a free tool let me use it for paid work? {{icon:plus}}</summary><div class="faq__a"><p>Yes for GPL, EUPL, MIT and BSD. All four are open source licences, and such a licence <a href="https://opensource.org/osd" rel="noopener">may not forbid use in a business</a>. GPL and EUPL add duties when you pass on the program itself or a changed version of it. A map you make with the program is not the program. Where no licence is shown, ask the author before you build on the code.</p></div></details>
+<details class="faq"><summary>How long does it take to learn? {{icon:plus}}</summary><div class="faq__a"><p>The buttons are the short part. Most of the work is choosing layers, cleaning them and putting them on one grid. MinersAI puts <a href="https://www.minersai.com/" rel="noopener">data preparation at up to 80%</a> of the job. Start with two or three layers on ground you know.</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Rather have the map than the software?</h2>
+      <p>We build it for your ground, test it on blocks it never saw, and hand you the GIS files, the method and the result of the test, good or bad.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/mineral-prospectivity-mapping/">See our mapping service {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/mineral-prospectivity-mapping-machine-learning/">Do it yourself: the guide</a>
+      </div>
+    </div>
+  </div>
+</section>

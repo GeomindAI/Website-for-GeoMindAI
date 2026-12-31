@@ -179,6 +179,7 @@
       </table>
     </div>
     <div class="prose" style="margin-top:2.6rem">
+      <p>To try the first method on your own counts, use our <a href="/blog/weights-of-evidence-calculator/">weights of evidence calculator</a>.</p>
       <h2>Step 5: how do I test the map honestly?</h2>
       <p>Hold back whole blocks of ground, not random points. Here is why, on our own map.</p>
       <p>Our <a href="/products/mineral-prospectivity/">free Quebec map</a> is made with gradient-boosted trees. (Until December 2026 it also used a neural network, which scored lower.) In 2025 the trees were tested on a random fifth of the rock samples. On December 30, 2026 we tested the method again for five metals, each time on the samples analysed for that metal (194,771 for gold). "Anomalous" means above 100 ppb gold, 1 ppm silver, 500 ppm copper, 100 ppm cobalt or 300 ppm nickel. We used scikit-learn's HistGradientBoostingClassifier with settings close to the published trees. The inputs were rock type, rock unit, distance to a fault, distance to a contact, and the coordinates. First we split the samples at random into five parts. Then we cut Quebec into 50 km blocks, shared them among five groups, and held back one group at a time. For gold, 495 blocks hold samples.</p>
@@ -363,6 +364,7 @@ print(len(grid), "cells saved")</code></pre>
       </table>
     </div>
     <div class="prose" style="margin-top:1.2rem">
+      <p>For the paid tools, the QGIS 4 limits and which tool fits your case, see <a href="/blog/mineral-prospectivity-mapping-software/">mineral prospectivity mapping software compared</a>.</p>
       <p>Watch the testing step. The validation options in the EIS Toolkit code are a single split, two kinds of k-fold, and leave-one-out. We found no block option, so add GroupKFold yourself. The mpm-workflow page says that its own quick test is random, and tells you to use blocks for real data.</p>
 
       <h2>What do I do with the map in the field?</h2>

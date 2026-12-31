@@ -1,0 +1,214 @@
+---
+url: /blog/weights-of-evidence-calculator/
+title: Weights of Evidence Calculator, Free | GeoMind AI
+description: Free weights of evidence calculator for mineral exploration. Type areas and deposit counts: get W+, W-, contrast, posterior chance and a double-counting check.
+crumb: Weights of evidence calculator
+nav: blog
+schema: article
+topic: tools
+order: 25
+card: Weights of Evidence Calculator
+short: Type areas and deposit counts. Get the weights, the odds and a warning.
+next: mineral-prospectivity-mapping-machine-learning,mineral-prospectivity-mapping-software,quebec-prospectivity-model
+published: 2026-12-31
+updated: 2026-12-31
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Free tool</p>
+    <h1>Weights of evidence calculator: <em>which clue really points to deposits?</em></h1>
+    <p class="lead">Count the known deposits on your clue and off it, and type the areas. You get W+, W-, the contrast, the chance per cell, and a warning when two clues say the same thing.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 31, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc calc--wide" id="woe">
+      <h2>Weights of evidence calculator</h2>
+      <p class="caption" style="margin-bottom:1rem">The numbers below are made up. Type over them.</p>
+      <div class="form__two">
+        <div class="field"><label for="woe-area">Study area <span>(km&sup2;)</span></label><input id="woe-area" type="text" inputmode="decimal" value="2000"></div>
+        <div class="field"><label for="woe-unit">One cell <span>(km&sup2;)</span></label><input id="woe-unit" type="text" inputmode="decimal" value="1"></div>
+        <div class="field"><label for="woe-dep">Known deposits</label><input id="woe-dep" type="text" inputmode="numeric" value="40"></div>
+      </div>
+      <div id="woe-clues">
+        <fieldset class="woe__clue" style="border:0;border-top:1px solid var(--line);padding:1rem 0 0;margin:0;min-width:0">
+          <legend style="float:left;width:100%;font-weight:600;margin-bottom:.6rem">Clue 1</legend>
+          <div class="form__two" style="clear:both">
+            <div class="field"><label for="woe-name-1">Name</label><input id="woe-name-1" data-k="name" type="text" value="Near a fault"></div>
+            <div class="field"><label for="woe-area-1">Area with it <span>(km&sup2;)</span></label><input id="woe-area-1" data-k="area" type="text" inputmode="decimal" value="400"></div>
+            <div class="field"><label for="woe-dep-1">Deposits on it</label><input id="woe-dep-1" data-k="dep" type="text" inputmode="numeric" value="22"></div>
+            <div class="field"><label for="woe-state-1">In my cell it is</label><select id="woe-state-1" data-k="state"><option value="p" selected>present</option><option value="a">absent</option><option value="u">not known</option></select></div>
+          </div>
+        </fieldset>
+        <fieldset class="woe__clue" style="border:0;border-top:1px solid var(--line);padding:1rem 0 0;margin:0;min-width:0">
+          <legend style="float:left;width:100%;font-weight:600;margin-bottom:.6rem">Clue 2</legend>
+          <div class="form__two" style="clear:both">
+            <div class="field"><label for="woe-name-2">Name</label><input id="woe-name-2" data-k="name" type="text" value="High arsenic"></div>
+            <div class="field"><label for="woe-area-2">Area with it <span>(km&sup2;)</span></label><input id="woe-area-2" data-k="area" type="text" inputmode="decimal" value="250"></div>
+            <div class="field"><label for="woe-dep-2">Deposits on it</label><input id="woe-dep-2" data-k="dep" type="text" inputmode="numeric" value="18"></div>
+            <div class="field"><label for="woe-state-2">In my cell it is</label><select id="woe-state-2" data-k="state"><option value="p" selected>present</option><option value="a">absent</option><option value="u">not known</option></select></div>
+          </div>
+        </fieldset>
+        <fieldset class="woe__clue" style="border:0;border-top:1px solid var(--line);padding:1rem 0 0;margin:0;min-width:0">
+          <legend style="float:left;width:100%;font-weight:600;margin-bottom:.6rem">Clue 3</legend>
+          <div class="form__two" style="clear:both">
+            <div class="field"><label for="woe-name-3">Name</label><input id="woe-name-3" data-k="name" type="text" value="Magnetic edge"></div>
+            <div class="field"><label for="woe-area-3">Area with it <span>(km&sup2;)</span></label><input id="woe-area-3" data-k="area" type="text" inputmode="decimal" value="600"></div>
+            <div class="field"><label for="woe-dep-3">Deposits on it</label><input id="woe-dep-3" data-k="dep" type="text" inputmode="numeric" value="17"></div>
+            <div class="field"><label for="woe-state-3">In my cell it is</label><select id="woe-state-3" data-k="state"><option value="p">present</option><option value="a">absent</option><option value="u" selected>not known</option></select></div>
+          </div>
+        </fieldset>
+      </div>
+      <div class="btn-row"><button class="btn btn--ghost btn--sm" type="button" id="woe-add">Add a clue</button><button class="btn btn--ghost btn--sm" type="button" id="woe-less">Remove the last</button></div>
+      <div class="calc__out" id="woe-out" aria-live="polite"></div>
+      <noscript><p>The calculator needs JavaScript. The formulas are below.</p></noscript>
+      <div id="woe-pair" style="border-top:1px solid var(--line);margin-top:1.6rem;padding-top:1.3rem" hidden>
+        <h3 style="margin-bottom:.8rem">Do two clues say the same thing?</h3>
+        <div class="form__two">
+          <div class="field"><label for="woe-p1">First clue</label><select id="woe-p1"></select></div>
+          <div class="field"><label for="woe-p2">Second clue</label><select id="woe-p2"></select></div>
+          <div class="field"><label for="woe-parea">Area with both <span>(km&sup2;)</span></label><input id="woe-parea" type="text" inputmode="decimal" value="120"></div>
+          <div class="field"><label for="woe-pdep">Deposits on both</label><input id="woe-pdep" type="text" inputmode="numeric" value="15"></div>
+        </div>
+        <div class="calc__out" id="woe-pout" aria-live="polite"></div>
+      </div>
+      <details class="faq" id="woe-details" style="margin-top:1.6rem" hidden><summary>All combinations, and the formula for QGIS {{icon:plus}}</summary><div class="faq__a">
+        <div id="woe-more"></div>
+        <p style="margin-top:1.2rem">For the QGIS raster calculator. Each layer holds 1 where the clue is present and 0 where it is absent. Change the names to those of your layers.</p>
+        <pre class="code"><code id="woe-formula" style="white-space:pre-wrap;overflow-wrap:anywhere"></code></pre>
+        <button class="btn btn--ghost btn--sm" type="button" id="woe-copy">Copy the formula</button>
+      </div></details>
+      <div class="btn-row dc__save" id="woe-save" hidden><button class="btn btn--primary btn--sm" type="button" id="woe-csv">Save as CSV</button></div>
+    </div>
+
+    <div class="calc calc--wide" id="woc" style="margin-top:2rem">
+      <h2>How close is close? Find the best cut-off</h2>
+      <p class="caption" style="margin-bottom:1rem">Is "near a fault" 250 m or 2 km? Paste one line for each distance: name, area, deposits. The example is real: gold deposits in Nova Scotia and the distance in km to a fold axis, the first 12 lines of a <a href="https://www.ige.unicamp.br/wofe/documentation/wofeintr.htm" rel="noopener">published table</a>.</p>
+      <div class="form__two">
+        <div class="field"><label for="woc-area">Study area <span>(km&sup2;)</span></label><input id="woc-area" type="text" inputmode="decimal" value="2942"></div>
+        <div class="field"><label for="woc-unit">One cell <span>(km&sup2;)</span></label><input id="woc-unit" type="text" inputmode="decimal" value="1"></div>
+        <div class="field"><label for="woc-dep">Known deposits</label><input id="woc-dep" type="text" inputmode="numeric" value="68"></div>
+        <div class="field"><label for="woc-how">Each line is</label><select id="woc-how"><option value="sum">a running total</option><option value="each">a separate class</option></select></div>
+      </div>
+      <div class="field"><label for="woc-data">Name, area in km&sup2;, deposits</label><textarea id="woc-data" spellcheck="false" style="min-height:11rem">&lt;0.25, 260, 15
+0.50, 617, 30
+0.75, 813, 37
+1.00, 998, 43
+1.25, 1280, 51
+1.50, 1497, 54
+1.75, 1643, 55
+2.00, 1848, 57
+2.25, 2009, 59
+2.50, 2133, 60
+2.75, 2229, 61
+3.00, 2343, 61</textarea></div>
+      <div class="btn-row"><button class="btn btn--ghost btn--sm" type="button" id="woc-ns">Nova Scotia example</button><button class="btn btn--ghost btn--sm" type="button" id="woc-qc">Quebec example</button></div>
+      <div class="calc__fig" id="woc-plot" style="max-width:47.5rem"></div>
+      <div class="calc__out" id="woc-out" aria-live="polite"></div>
+      <div class="btn-row dc__save" id="woc-save" hidden><button class="btn btn--primary btn--sm" type="button" id="woc-png">Save PNG</button><button class="btn btn--ghost btn--sm" type="button" id="woc-svg">Save SVG</button><button class="btn btn--ghost btn--sm" type="button" id="woc-csv">Save as CSV</button></div>
+    </div>
+    <div class="prose">
+      <p class="caption">Everything is calculated in your browser. Nothing you type or paste is sent to us.</p>
+
+      <h2>What is weights of evidence?</h2>
+      <p>Weights of evidence is a way to measure how strongly a map clue, such as "within 1 km of a fault", goes together with known deposits, and to add several clues into one map. Each clue gets two numbers: a positive weight (W+) for ground that has it, and a negative weight (W-) for ground that does not. The method came from medical diagnosis, where the clues were symptoms, and was <a href="https://www.ige.unicamp.br/wofe/documentation/wofeintr.htm" rel="noopener">moved to mineral maps in the late 1980s</a>.</p>
+      <p>It is one of the simplest forms of <a href="/services/mineral-prospectivity-mapping/">mineral prospectivity mapping</a>. You can check every step by hand, and it needs only four counts for each clue.</p>
+
+      <h2>What is the weights of evidence formula?</h2>
+      <p>Cut the study area into cells. Count the cells that hold a known deposit, then count again on the clue and off it.</p>
+    </div>
+    <pre class="code"><code>W+ = ln( share of deposit cells on the clue / share of other cells on the clue )
+W- = ln( share of deposit cells off the clue / share of other cells off the clue )
+
+contrast   C    = W+ - W-
+its error  s(C) = sqrt( 1/a + 1/b + 1/c + 1/d )
+     a, b = cells on the clue, with and without a deposit
+     c, d = cells off the clue, with and without a deposit
+
+prior      P    = deposit cells / all cells
+           logit = ln( P / (1 - P) ) + W+ or W- of every clue
+chance          = 1 / (1 + e^-logit)</code></pre>
+    <div class="table-wrap" style="max-width:52rem;margin-top:1.4rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Number</th><th>How to read it</th></tr></thead>
+        <tbody>
+          <tr><th>W+</th><td>Above 0: more deposits on the clue than chance would put there</td></tr>
+          <tr><th>W-</th><td>Below 0: fewer deposits off the clue than chance. Strongly negative means that ground without the clue is poor ground</td></tr>
+          <tr><th>Contrast C</th><td>Both together. 0 means no link. A <a href="https://gq.mines.gouv.qc.ca/documents/examine/EP200602/EP200602.pdf" rel="noopener">Quebec gold study</a> calls 1 or more a stronger link</td></tr>
+          <tr><th>C / s(C)</th><td>The studentized contrast: is the link more than luck? <a href="https://arxiv.org/pdf/1910.08162" rel="noopener">Above 2, or even 1.5,</a> is the usual line. It is a guide, not a strict test</td></tr>
+          <tr><th>Prior</th><td>The chance per cell before you look at any clue</td></tr>
+          <tr><th>Posterior</th><td>The chance per cell after the clues. It depends on your cell size, so use it to rank ground</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <h2>A worked example: gold in Nova Scotia</h2>
+      <p>The second tool opens with a table from Bonham-Carter's 1994 textbook. The area is the Meguma gold district, described in an <a href="https://www.ige.unicamp.br/sdm/ArcSDM31/documentation/WofE2.pdf" rel="noopener">earlier paper by the same group</a>. It has 2,942 cells of 1 km&sup2;, and 68 of them hold a gold deposit. The clue is the distance to the axis of an anticline, an upward fold.</p>
+      <ol>
+        <li>Within 1.25 km of an axis there are 1,280 cells and 51 deposits. Contrast is highest there, at 1.39. That is the cut-off.</li>
+        <li>W+ = ln( (51/68) / (1,229/2,874) ) = <b>0.562</b>. W- = ln( (17/68) / (1,645/2,874) ) = <b>-0.828</b>.</li>
+        <li>C / s(C) = 1.390 / 0.283 = <b>4.9</b>. That is far above the usual line of 2.</li>
+        <li>Before the clue, 1 cell in 43 holds a deposit. Near an axis it is 1 in 25. Far from one, 1 in 98.</li>
+      </ol>
+      <p>Now look at what that means. The clue is real, and it still leaves 44% of the area as "good ground". A cell there is only 1.7 times better than the average cell. <b>A clear link is not the same as a useful map.</b> You need several clues that each say something different.</p>
+
+      <h2>Why does it matter if two clues are alike?</h2>
+      <p>The method adds the weights as if each clue were separate news. This is called conditional independence. If arsenic and antimony are high in the same places, you hear one witness twice, and the chance comes out too high. The Quebec study above says that gold clues are usually linked. So it used the weights to judge its clues one by one, and joined them with another method.</p>
+      <p>Our calculator makes three checks on a pair of clues:</p>
+      <ul>
+        <li><b>Total.</b> It adds up the chances over all cells. The sum should be close to the number of deposits you started with. A common limit is 15% too many.</li>
+        <li><b>Test of the total.</b> A <a href="https://www.ige.unicamp.br/sdm/ArcSDM31/documentation/CI_Agterberg.pdf" rel="noopener">2002 paper by Agterberg and Cheng</a> compares the surplus with its own error. A result above 1.645 fails at 95%.</li>
+        <li><b>Chi-square on the deposits.</b> Do the two clues share more deposits than they should? It is weak when an expected count is below 5, which is often the case, and the tool tells you.</li>
+      </ul>
+      <p>In the made-up example, the first two clues share 15 deposits where about 10 would be expected. The weights promise 18% per cell where both are present. The plain count says 13%. The fix is to keep the better clue, join the two into one, or use logistic regression, where the total comes out right by itself.</p>
+      <p>If each pair passes, all your clues together can still fail. For a full map, run the test on the finished map, as <a href="/blog/mineral-prospectivity-mapping-software/">ArcSDM and the EIS Toolkit</a> do.</p>
+
+      <h2>Where do I get the areas and counts?</h2>
+      <ol>
+        <li>In <a href="/blog/qgis-for-geologists/">QGIS</a>, put every layer in one projected coordinate system, in metres.</li>
+        <li>Draw the study area. Leave out ground that cannot host your deposit type, or every weight looks better than it is.</li>
+        <li>Make the clue a polygon layer: buffer the faults, or outline the high values. Merge overlaps (Dissolve), then clip it to the study area.</li>
+        <li>Read the area with <code>$area / 1000000</code> in the field calculator.</li>
+        <li>Count deposits with "Count points in polygon". Use one deposit type, and count two pits on one orebody once.</li>
+      </ol>
+      <p>How big should a cell be? Small enough that no cell holds two deposits. In the Nova Scotia example, a cell 100 times smaller changes the contrast from 1.39 to 1.36, but it divides every chance by 100. So keep the ranking and distrust the percentage.</p>
+
+      <h2>What can this calculator not tell you?</h2>
+      <ul>
+        <li><b>Where a deposit is.</b> It ranks ground by its likeness to places already found.</li>
+        <li><b>Whether it works on new ground.</b> The weights come from the same deposits they describe. Hold back whole blocks of ground and test there. In our own Quebec test, made with another method, the best-scored tenth of the samples held 56% of the gold-rich ones in the easy test and <a href="/blog/mineral-prospectivity-mapping-machine-learning/">15% on blocks the model had never seen</a>. Blind luck is 10%.</li>
+        <li><b>Whether people looked everywhere.</b> Deposits are found near roads and old camps. A clue that follows roads gets a fine weight too.</li>
+        <li><b>Anything from five deposits.</b> With few deposits, s(C) is large and one new find changes the answer.</li>
+        <li><b>Gaps in a survey.</b> The tool assumes each clue was mapped over the whole area. If not, calculate its weight on the surveyed part only. Where it is missing, choose "not known": it then counts as 0.</li>
+      </ul>
+
+      <h2>How did we check the tool?</h2>
+      <p>We ran it against four published sources. It gives the same digits as Table 6 of the Quebec study (four classes, up to four decimals). It matches all 24 lines of the Nova Scotia table to within 0.01, and it finds the same cut-off. It also repeats seven clues and a posterior from the 1990 Nova Scotia paper, and the prior, two posteriors and the test total printed by Agterberg and Cheng. If you find a case where it is wrong, <a href="/contact/">tell us</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>What if all my deposits are on the clue? {{icon:plus}}</summary><div class="faq__a"><p>Then W- is minus infinity, and the tool says so instead of printing a number. Some programs put in a small stand-in value: the EIS Toolkit code uses 0.99 of a deposit. That gives an answer, but the answer rests on the stand-in. Make the clue narrower, or say in words that every known deposit lies on it.</p></div></details>
+<details class="faq"><summary>How many deposits do I need? {{icon:plus}}</summary><div class="faq__a"><p>There is no official minimum. Look at C / s(C): it already includes the number of deposits. If most of your clues stay below 1.5, you have too few, and a map built from geologists' judgement is the more honest choice.</p></div></details>
+<details class="faq"><summary>Is this the same as the WoE used in credit scoring? {{icon:plus}}</summary><div class="faq__a"><p>The idea is the same: the logarithm of one share divided by another. In credit scoring each class gets one value. Here each clue gets W+ and W-, their difference is the contrast, and the unit is a cell of ground.</p></div></details>
+<details class="faq"><summary>Can I use it for landslides or groundwater? {{icon:plus}}</summary><div class="faq__a"><p>Yes. Put landslides or springs in place of deposits. The arithmetic does not change, and neither do the limits.</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Want the whole map, not one clue?</h2>
+      <p>We choose the clues with your geologist, build the map, and test it on blocks of ground it never saw. If your data cannot carry a map, we say so first.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/mineral-prospectivity-mapping/">See our mapping service {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/products/mineral-prospectivity/">Try the Quebec map</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/weights-of-evidence.js}}" defer></script>
