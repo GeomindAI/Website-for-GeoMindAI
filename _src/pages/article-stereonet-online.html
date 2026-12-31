@@ -1,0 +1,222 @@
+---
+url: /blog/stereonet-online/
+title: Stereonet Online, Free: Planes, Lines, Contours | GeoMind AI
+description: Free stereonet online plotter. Paste strike and dip or trend and plunge, get great circles, poles, contours, mean plane and fold axis. Save SVG, PNG or CSV.
+crumb: Stereonet online
+nav: blog
+schema: article
+topic: tools
+order: 24
+card: Stereonet Online, Free
+short: Paste planes and lines. Get poles, contours, the mean plane and the fold axis.
+next: core-orientation-alpha-beta,drill-intercept-calculator,free-geology-software
+published: 2026-12-30
+updated: 2026-12-30
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Free tool</p>
+    <h1>Stereonet online: <em>plot planes, lines and contours, free</em></h1>
+    <p class="lead">Paste your strike and dip, or trend and plunge. You get the stereonet, the mean plane, the fold axis and the statistics, and a picture for your report. No download and no account.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 30, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc calc--wide" id="sn">
+      <h2>Stereonet plotter</h2>
+      <div class="sn__two">
+        <div>
+          <div class="field"><label for="sn-pform">Planes are written as</label><select id="sn-pform"><option value="sd">Strike, dip (right-hand rule)</option><option value="dd">Dip, dip direction</option><option value="dda">Dip direction, dip</option></select></div>
+          <div class="field"><label for="sn-planes">Planes <span>(one per line, then a group name if you like)</span></label><textarea id="sn-planes" spellcheck="false">26, 60, Limb A
+14, 41, Limb A
+23, 53, Limb A
+22, 55, Limb A
+12, 46, Limb A
+20, 50, Limb A
+17, 56, Limb A
+21, 55, Limb A
+10, 47, Limb A
+18, 54, Limb A
+18, 47, Limb A
+356, 33, Limb A
+228, 74, Limb B
+242, 58, Limb B
+226, 55, Limb B
+245, 47, Limb B
+231, 63, Limb B
+241, 51, Limb B
+253, 40, Limb B
+250, 43, Limb B
+235, 51, Limb B
+234, 52, Limb B
+257, 31, Limb B
+238, 51, Limb B</textarea></div>
+          <p class="caption">Oriented core? First turn alpha and beta into strike and dip with the <a href="/blog/core-orientation-alpha-beta/">alpha beta calculator</a>.</p>
+          <div class="field"><label for="sn-lform">Lines are written as</label><select id="sn-lform"><option value="tp">Trend, plunge</option><option value="pt">Plunge, trend</option></select></div>
+          <div class="field"><label for="sn-lines">Lines <span>(same way)</span></label><textarea id="sn-lines" spellcheck="false" style="min-height:6.5rem">43, 29, Small folds
+49, 31, Small folds
+36, 16, Small folds
+40, 23, Small folds
+34, 23, Small folds</textarea></div>
+          <div class="btn-row sn__files"><input type="file" id="sn-file" accept=".csv,.txt,.tsv,.dat"><label class="btn btn--ghost btn--sm" for="sn-file">Open a CSV file</label><button class="btn btn--ghost btn--sm" type="button" id="sn-clear">Clear</button></div>
+        </div>
+        <div>
+          <div id="sn-plot"></div>
+          <p class="caption sn__tip" id="sn-tip" aria-live="polite"></p>
+          <div class="sn__checks" role="group" aria-label="What to draw">
+            <label><input type="checkbox" id="sn-c-gc" checked> Great circles</label>
+            <label><input type="checkbox" id="sn-c-poles" checked> Poles</label>
+            <label><input type="checkbox" id="sn-c-lines" checked> Lines</label>
+            <label><input type="checkbox" id="sn-c-mean"> Mean plane</label>
+            <label><input type="checkbox" id="sn-c-axis" checked> Fold axis</label>
+            <label><input type="checkbox" id="sn-c-net" checked> Net</label>
+          </div>
+          <div class="form__two">
+            <div class="field"><label for="sn-proj">Projection</label><select id="sn-proj"><option value="area">Equal area</option><option value="angle">Equal angle</option></select></div>
+            <div class="field"><label for="sn-group">Show</label><select id="sn-group"><option value="">All groups</option></select></div>
+            <div class="field"><label for="sn-cont">Contours of</label><select id="sn-cont"><option value="poles">Poles</option><option value="lines">Lines</option><option value="none">None</option></select></div>
+            <div class="field"><label for="sn-unit">Contour unit</label><select id="sn-unit"><option value="mud">Times even</option><option value="sigma">Kamb SD</option></select></div>
+            <div class="field"><label for="sn-theme">Background</label><select id="sn-theme"><option value="dark">Dark</option><option value="white">White</option></select></div>
+          </div>
+          <div class="btn-row dc__save" id="sn-save">
+            <button class="btn btn--primary btn--sm" type="button" id="sn-png">Save PNG</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="sn-svg">Save SVG</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="sn-csv">Data as CSV</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="sn-scsv">Statistics as CSV</button>
+          </div>
+        </div>
+      </div>
+      <div class="calc__out" id="sn-out" aria-live="polite"></div>
+      <div class="note bv__next" id="sn-next" hidden>
+        <h3>Structure data spread over logs, maps and old files?</h3>
+        <p>We bring it into one table, with one convention and a note on what each number means, so you can plot any hole or area at once.</p>
+        <p><a class="link-arrow" href="/services/historic-data-recovery/">See how it works</a></p>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="caption">The measurements shown are made up: a fold with two limbs. The plot is drawn in your browser, and nothing you paste or open is sent to us.</p>
+
+      <h2>The short answer</h2>
+      <p>To plot a stereonet online, paste one measurement per line, such as <b>120, 45, Bedding</b>, and choose how your planes are written. Each plane becomes a great circle and a pole. Each line becomes a point. Everything is on the lower hemisphere. Poles that crowd together form a set. Poles that lie along a belt show a fold, and the axis of the fold is at right angles to that belt.</p>
+
+      <h2>How should I write my measurements?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Format</th><th>Same plane</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><th>Strike, dip</th><td>120, 45</td><td>Look along 120. The plane dips 45 to your right.</td></tr>
+          <tr><th>Dip, dip direction</th><td>45, 210</td><td>It dips 45 toward 210.</td></tr>
+          <tr><th>Dip direction, dip</th><td>210, 45</td><td>The same two numbers, turned round.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2rem">
+      <p>Commas, tabs, spaces, semicolons and 120/45 all work, so you can paste from Excel. A line that cannot be right, such as a dip of 95, is left out and named.</p>
+      <p>Be careful with "right-hand rule". Two opposite rules carry that name. In the American one, used here, the plane dips to the right of the strike. In a British one it dips to the left, as the <a href="https://www.frederickvollmer.com/orient/download/Orient_User_Manual.pdf" rel="noopener">manual of the program Orient</a> explains. If your notes use the second, add 180 to each strike. Dip direction has no such trap.</p>
+      <p>In a CSV file, name the columns <b>strike</b> and <b>dip</b>, or <b>dip direction</b> and <b>dip</b>, or <b>trend</b> and <b>plunge</b>. A column called group, set or type gives the colours. Other columns are ignored, and one file can hold planes and lines. "Azimuth" is not guessed, because it can mean three different things.</p>
+
+      <h2>Equal area or equal angle?</h2>
+      <p>Use <b>equal area</b> (Schmidt net) whenever you look at how measurements crowd together. It keeps areas true, so a cluster looks equally dense in the middle and near the edge. Use <b>equal angle</b> (Wulff net) for constructions with angles, where circles must stay circles. A line that plunges 30 degrees plots at 0.71 of the radius in equal area, and at 0.58 in equal angle, so never lay one plot over the other. Write the type and the hemisphere under every figure. The files saved here do that.</p>
+
+      <h2>What do the contours mean?</h2>
+      <p>The contours use the modified Kamb method with an exponential weight, published by Vollmer in 1995. Each pole adds a smooth bump on the sphere itself, not on the flat drawing. The bump is narrower when you have more data. With n measurements and x the angle to a pole:</p>
+    </div>
+    <pre class="code"><code>f        = 2 (1 + n / 9)
+sum      = total over all poles of exp( f (|cos x| - 1) )
+
+times an even spread = sum f / ( n (1 - exp(-f)) )
+Kamb SD              = sum 3 f / n</code></pre>
+    <div class="prose">
+      <p>"Times an even spread" is the easy unit: 1 is what you would get if the same measurements were spread evenly in all directions, and 5 is five times denser. It is also called multiples of uniform density. "Kamb SD" gives the count in standard deviations. With this method an even spread is 3 there, not 0, so the two pictures have the same shape and only the numbers change. Some programs also subtract a half from the sum, so their values can be slightly lower.</p>
+      <p>With 10 or 15 measurements, contours look convincing and mean little. Show the poles as well.</p>
+
+      <h2>How is the fold axis found?</h2>
+      <p>The tool finds three directions at right angles to each other, the eigenvectors of the poles. The first points at the thickest part of the cloud. The third points where there are fewest poles. For bedding in a simple fold, the third is the fold axis. The eigenvalues S1, S2 and S3 say how strong each direction is, and they add up to 1. From them come three numbers, defined by Vollmer in 1990:</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Number</th><th>Formula</th><th>Near 1 means</th></tr></thead>
+        <tbody>
+          <tr><th>Point</th><td>S1 - S2</td><td>One tight set. Use the mean plane.</td></tr>
+          <tr><th>Girdle</th><td>2 (S2 - S3)</td><td>A belt. Use the fold axis.</td></tr>
+          <tr><th>Random</th><td>3 S3</td><td>No pattern, or several sets mixed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2rem">
+      <p>Here is one to try. One limb of a fold has strike 205 and dip 50, the other 336 and 70. The tool gives an axis of 350/34: it plunges 34 degrees toward 350. That is also the answer in the <a href="https://ocw.mit.edu/courses/12-113-structural-geology-fall-2005/1246763749eeebea5362f8ff54f9e43d_l3_solution.pdf" rel="noopener">solutions to an MIT course</a>, which add a good warning: two limbs alone do not say if the fold is an anticline or a syncline.</p>
+      <p>The mean plane comes from the average of the poles. Before averaging, all poles are turned to the same side, so that steep planes do not cancel each other. Fisher's k and the 95% cone are made for one round cluster. On a fold they mean nothing useful, and the tool says so.</p>
+
+      <h2>What goes wrong with stereonets from drill core?</h2>
+      <ul>
+        <li><b>The hole chooses what you see.</b> A hole rarely cuts structures that run along it. Few poles of that set do not mean few structures. The Terzaghi correction gives such measurements more weight. This page does not apply it, and Orient and OpenStereo do.</li>
+        <li><b>Beta was read with the wrong convention.</b> The plot then looks tidy and is wrong. Check one hole by hand with the <a href="/blog/core-orientation-alpha-beta/">alpha and beta page</a>.</li>
+        <li><b>Everything is on one plot.</b> Veins, bedding and joints hide each other. Give each a group and look at one at a time.</li>
+        <li><b>True and magnetic north are mixed.</b> The plot then shows two sets that are really one, turned by the declination.</li>
+      </ul>
+
+      <h2>Which free stereonet software can I download instead?</h2>
+      <p>This page is for a quick, clean plot. For more than that, look at these. All are free, one of them not for every company. We read their pages on December 30, 2026, and did not test them.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article table--stack">
+        <thead><tr><th>Program</th><th>Runs on</th><th>Use it instead when</th></tr></thead>
+        <tbody>
+          <tr><th><a href="https://www.rickallmendinger.net/stereonet" rel="noopener">Stereonet</a> (Allmendinger)</th><td>Mac, Windows; Linux with known problems</td><td>You need cone fits, a 3D view or a map view (Mac). Version 11.7.0 is from November 2026. The <a href="https://community.chocolatey.org/packages/stereonet11" rel="noopener">page of an older package</a> says free for academic, government and non-profit work. Companies should ask the author. There is an <a href="https://apps.apple.com/us/app/stereonet-mobile/id1194772610" rel="noopener">iPhone app</a> that also measures.</td></tr>
+          <tr><th><a href="https://vollmerf.github.io/orient/" rel="noopener">Orient</a> (Vollmer)</th><td>Mac, Windows, Linux</td><td>You need bootstrap cones, cluster analysis, fault data or fold domains on a map. Free, and you must name it in your report.</td></tr>
+          <tr><th><a href="https://spamlab.iag.usp.br/pages/grants/openstereo/" rel="noopener">OpenStereo</a></th><td>Mac, Windows, Linux</td><td>You need rock slope checks, stress from faults or automatic sets. Open source. Version 3 is still marked alpha.</td></tr>
+          <tr><th><a href="https://www.holcombe.net.au/software/georient.html" rel="noopener">GEOrient</a></th><td>Windows</td><td>You want rose diagrams beside the stereonet. Version 10 is free.</td></tr>
+          <tr><th><a href="https://plugins.qgis.org/plugins/stereonet_studio/" rel="noopener">StereonetStudio</a></th><td>QGIS 4</td><td>Your measurements are already points on a map.</td></tr>
+          <tr><th><a href="https://endarthur.github.io/bearing.js/" rel="noopener">bearing.js</a></th><td>Browser</td><td>You write code, or want more statistics in the browser. Open source.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2rem">
+      <p>To learn how folds and faults look in 3D, Seequent's <a href="https://www.visiblegeology.com/" rel="noopener">Visible Geology</a> also runs in the browser. For other tasks, see our list of <a href="/blog/free-geology-software/">free geology software</a>.</p>
+
+      <h2>How did we check it?</h2>
+      <p>With answers that are not ours. Three problems from the MIT course agree within a degree or so, which is how well they can be read from a hand plot. The mean direction, k and 95% cone match the example in the <a href="https://pmagpy.github.io/PmagPy_calculations.html" rel="noopener">PmagPy documentation</a>. For 12 random data sets, the poles, eigenvalues, fold axes and Kamb densities match the open-source Python package <a href="https://github.com/joferkington/mplstereonet" rel="noopener">mplstereonet</a>, before it subtracts its half.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>What is the pole of a plane? {{icon:plus}}</summary><div class="faq__a"><p>The line at right angles to it. A plane with strike 120 and dip 45 has a pole that trends 30 and plunges 45. One point is easier to compare than a whole curve, so sets and contours are always read from poles.</p></div></details>
+<details class="faq"><summary>How many measurements can I plot? {{icon:plus}}</summary><div class="faq__a"><p>Up to 5,000 planes and 5,000 lines. Above 600 planes only the poles are drawn, because great circles would fill the net.</p></div></details>
+<details class="faq"><summary>Can I open an Excel file? {{icon:plus}}</summary><div class="faq__a"><p>Not directly. Copy the columns in Excel and paste them, or save the sheet as CSV and open that.</p></div></details>
+<details class="faq"><summary>Can I edit the picture afterwards? {{icon:plus}}</summary><div class="faq__a"><p>Yes. Save it as SVG and open it in Inkscape or Illustrator, where every symbol and label is a separate object. For Word or PowerPoint, the PNG with a white background is easier.</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Want every hole on a stereonet, always up to date?</h2>
+      <p>We build small tools that read your own database and draw the plots your team uses each week.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/custom-software/">See custom tools {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/core-orientation-alpha-beta/">Next: alpha and beta angles</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@head-->
+<style>
+.sn__two { display: grid; gap: 1.6rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .sn__two { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+#sn .field { margin-bottom: 1rem; }
+#sn .form__two .field { margin-bottom: 0; }
+#sn-plot svg { display: block; margin: 0 auto; border-radius: var(--radius-sm); border: 1px solid var(--line); cursor: crosshair; }
+.sn__tip { min-height: 4.6em; margin: 0.7rem 0 0; font-size: 0.92rem; }
+.sn__checks { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; margin: 0.6rem 0 1.1rem; }
+.sn__checks label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.4rem; cursor: pointer; }
+.sn__checks input { width: 1.15rem; height: 1.15rem; accent-color: var(--green); }
+.sn__files { margin-top: 0.4rem; }
+#sn-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#sn-file:focus-visible + label { outline: 2px solid var(--green); outline-offset: 3px; }
+</style>
+<!--@scripts-->
+<script src="{{asset:/js/stereonet.js}}" defer></script>

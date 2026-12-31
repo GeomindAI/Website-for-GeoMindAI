@@ -1,0 +1,158 @@
+---
+url: /blog/daily-drilling-report-template/
+title: Daily Drilling Report Template: Free Excel | GeoMind AI
+description: A free daily drilling report template in Excel for diamond and RC exploration drilling: shift form, metres, downtime chart, consumables and season totals.
+crumb: Daily drilling report template
+nav: blog
+schema: article
+topic: tools
+order: 36
+short: Free Excel for diamond and RC rigs: metres, downtime, consumables, season totals.
+next: core-logging-template,rqd-calculation,drill-hole-database-checker
+published: 2026-12-30
+updated: 2026-12-30
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Diamond and RC drilling</p>
+    <h1>Daily drilling report template <em>for Excel, free</em></h1>
+    <p class="lead">A daily drilling report template for mineral exploration, diamond core and reverse circulation (RC). Type each shift once. The workbook adds up metres, hours, downtime and consumables, and prints the report. No sign-up, no email address.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 30, 2026</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/assets/downloads/daily-drilling-report-template.xlsx" download>Download the template (.xlsx) {{icon:arrow}}</a>
+      <a class="btn btn--ghost" href="#sample">See a filled-in sample</a>
+    </div>
+    <p class="caption">Not for oil and gas wells. Those reports follow mud weight, well control and other things that are not here.</p>
+  </div>
+</section>
+
+<section class="section section--tight" id="inside">
+  <div class="wrap">
+    <div class="prose">
+      <h2>What is in the daily drilling report Excel file?</h2>
+      <p>One workbook, ten sheets. You type in four logs. Three pages fill themselves.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Sheet</th><th>What it is for</th></tr></thead>
+        <tbody>
+          <tr><th>Paper form</th><td>A blank shift form on one page, to print and fill in at the rig</td></tr>
+          <tr><th>Holes</th><td>Each hole once, with its planned depth. Shows metres, % of plan, hours, recovery and dates</td></tr>
+          <tr><th>Shifts</th><td>One row for each report: rig, hole, crew, depths, core recovered or RC samples, survey, safety, remarks</td></tr>
+          <tr><th>Time</th><td>Start, end, activity and charge type. Works out the hours, also past midnight</td></tr>
+          <tr><th>Consumables</th><td>Bits, casing, mud, fuel, core boxes, sample bags</td></tr>
+          <tr><th>Shift report</th><td>Pick a report number and the page fills itself, ready to print or save as a PDF</td></tr>
+          <tr><th>Season summary</th><td>Totals by month, rig, activity and charge type, and consumables for every 100 m</td></tr>
+          <tr><th>Downtime</th><td>Lost hours by cause, largest first, with a chart</td></tr>
+          <tr><th>Lists</th><td>Your rigs, activities and consumables. The drop-down lists read from here</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p class="caption">The tenth sheet, "Read me", holds the instructions. The green rows are a made-up example. There is room for 399 reports, 2,999 lines of time and 1,499 lines of consumables.</p>
+      <p>Check columns turn orange when something is wrong: a shift that does not start where the last one ended, hours that do not add up to the shift, a gap or overlap in the times, more core than metres, or a report number used twice.</p>
+
+      <h2>What should a daily drilling report record?</h2>
+      <p>A daily drilling report says what one rig did in one shift: where it drilled, how far, how the hours were spent, what was used, and what went wrong. In Australia it is often called a <b>plod</b>. Other names are shift report, DSR and DDR. A <a href="https://www.kruxanalytics.com/blog/what-is-a-plod-and-is-it-the-same-as-a-dsr" rel="noopener">drilling software company's list</a> names the rig, hours with start and end times, reasons for downtime, crew, depth, consumables, fluids and safety notes.</p>
+      <p>For exploration we add what the geologist needs later:</p>
+      <ul>
+        <li><b>From and to depth</b>, not only metres. The next shift must start where this one ended.</li>
+        <li><b>Diamond:</b> core recovered, and metres drilled without core, such as casing through overburden.</li>
+        <li><b>RC:</b> how many samples, how many of them wet, and the depth where water came in.</li>
+        <li><b>The last downhole survey depth</b>, so a missed survey is seen the next morning, not at the end of the hole.</li>
+      </ul>
+      <p>The <a href="https://mrmr.cim.org/media/1163/cim-mineral-exploration-best-practice-guidelines-2018.pdf" rel="noopener">CIM exploration guidelines (2018)</a>, section 2.6.6, ask for a record of equipment, method, location, dates and people for all data collection. For drilling, a good shift report covers most of that.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="sample">
+  <div class="wrap">
+    <div class="prose">
+      <h2>Daily drilling report sample</h2>
+      <p>This is report R-003 from the example rows. Everything in it is made up. A diamond rig, day shift, 12 hours, from 76.5 m to 97.5 m.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="table table--article table--wide">
+        <thead><tr><th>Start</th><th>End</th><th>Hours</th><th>Activity</th><th>Class</th><th>Charge type</th></tr></thead>
+        <tbody>
+          <tr><td>07:00</td><td>07:30</td><td>0.5</td><td>Safety meeting and pre-start</td><td>Other work</td><td>Hourly</td></tr>
+          <tr><td>07:30</td><td>11:30</td><td>4.0</td><td>Drilling</td><td>Drilling</td><td>Metre rate</td></tr>
+          <tr><td>11:30</td><td>15:30</td><td>4.0</td><td>Breakdown: rig (hydraulic hose)</td><td>Downtime</td><td>Not charged</td></tr>
+          <tr><td>15:30</td><td>17:30</td><td>2.0</td><td>Waiting: fuel or parts</td><td>Downtime</td><td>Not charged</td></tr>
+          <tr><td>17:30</td><td>19:00</td><td>1.5</td><td>Drilling</td><td>Drilling</td><td>Metre rate</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p>The workbook gives: 21.0 m drilled, 20.2 m of core, 96% recovery, 5.5 drilling hours, 6 hours of downtime, 3.8 m per drilling hour. The hours add up to 12, so the check says OK.</p>
+
+      <h2>How do you work out metres per shift, downtime and recovery?</h2>
+      <p>The eight example reports together have 408 m, 96 hours logged, 59 drilling hours and 14 hours of downtime.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Figure</th><th>How</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><th>Metres per 12 hours</th><td>Metres &divide; all hours logged &times; 12</td><td>408 &divide; 96 &times; 12 = 51.0</td></tr>
+          <tr><th>Metres per drilling hour</th><td>Metres &divide; drilling hours only</td><td>408 &divide; 59 = 6.9</td></tr>
+          <tr><th>Downtime</th><td>Downtime hours &divide; all hours logged</td><td>14 &divide; 96 = 14.6%</td></tr>
+          <tr><th>Core recovery</th><td>Core recovered &divide; metres drilled for core</td><td>167.7 &divide; 171 = 98.1%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.2rem">
+      <p>Three traps:</p>
+      <ul>
+        <li><b>Two rates, one name.</b> "Metres per hour" can mean either of the first two rows. A rig that drills fast but waits a lot looks good in one and poor in the other. Say which you use.</li>
+        <li><b>Casing counted as lost core.</b> The first example hole has 9 m drilled without core. Leave them in, and recovery falls from 98.1% to 93.2%, although no core was lost there.</li>
+        <li><b>Averages of averages.</b> Do not average the percentages of each shift. Add up the metres first, then divide.</li>
+      </ul>
+
+      <h2>What counts as standby and downtime?</h2>
+      <p>Your drilling contract decides what is paid. For your own numbers, choose the classes once and keep them. The template uses three: drilling, other work that the hole needs, and downtime. You can change the class of any activity on the Lists sheet.</p>
+      <p>One public example: the Western Australian government, in the <a href="https://wa.gov.au/system/files/2025-01/direct_drilling_costs.pdf" rel="noopener">cost rules of its co-funded drilling program</a>, splits standby in two. In active standby the crew works but does not make core or chips: running rods to change a bit, surveying, reaming, wedging, safety meetings. In non-active standby nothing is happening: waiting for instructions, parts, fuel or water, or for the weather. The program accepts only the first as a direct drilling cost.</p>
+      <p>Write the cause, not only "standby". "Waiting: water, pump line empty" can be fixed tomorrow. In the made-up example, three causes make up 75% of the lost hours: a rig breakdown, weather, and a pad that was not ready.</p>
+
+      <h2>A ten-minute routine for each morning</h2>
+      <ol>
+        <li>Enter last night's form while the crew is still there to ask.</li>
+        <li>Look at the check columns and fix what is orange.</li>
+        <li>Compare the end depth with the last block in the core box, or with the last RC sample bag.</li>
+        <li>Check that surveys were taken as often as planned. See our page on <a href="/blog/downhole-survey-minimum-curvature/">downhole surveys</a>.</li>
+        <li>Print the shift report, get both signatures, and keep it.</li>
+      </ol>
+      <p>When the invoice comes, compare its metres and hours with the Season summary. The table of hours by charge type is made for this. The depths and dates also help later, when someone <a href="/blog/drill-hole-database-audit/">audits the drill hole database</a>.</p>
+
+      <h2>When should this become an app?</h2>
+      <p>Excel is enough for one or two rigs and one person who types. It gets hard when several people enter shifts at the same time, when forms wait days for someone to type them, or when metres are typed again for the invoice and again for the database. A small form on a phone or tablet, which also works without a signal and feeds one database, removes the second typing. That is one of the things we build: see <a href="/services/custom-software/">custom software for exploration teams</a>. If you start with this template, its lists and checks can serve as the first draft of the app.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="prose"><h2>Questions people ask</h2></div>
+    <div class="faqs" style="max-width:52rem; margin-top:1.4rem">
+      <details class="faq"><summary>What if the rig finishes one hole and starts another in the same shift? {{icon:plus}}</summary><div class="faq__a"><p>Make two reports, one for each hole, and split the hours. For example 7 hours on the first and 5 on the second. Then metres and hours stay with the right hole.</p></div></details>
+      <details class="faq"><summary>Which date does a night shift get? {{icon:plus}}</summary><div class="faq__a"><p>In this template, the date on which it started. The times may pass midnight. The month totals use the start date too, so a night shift on June 30 counts in June.</p></div></details>
+      <details class="faq"><summary>Is this the same as a drill log? {{icon:plus}}</summary><div class="faq__a"><p>No. The daily report is about the rig and the shift. The log is about the rock. For the rock, use our free <a href="/blog/core-logging-template/">core logging template</a>.</p></div></details>
+      <details class="faq"><summary>Does it work in Google Sheets or LibreOffice? {{icon:plus}}</summary><div class="faq__a"><p>We tested it only in Excel for Windows. It has no macros. In another program, look at the example first: the season summary should show 408.0 m and 96.0 hours.</p></div></details>
+      <details class="faq"><summary>May I change it and use it at work? {{icon:plus}}</summary><div class="faq__a"><p>Yes. Use it, change it and pass it on. It does not replace the safety records that the law or your site requires.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Want this as an app for your rigs?</h2>
+      <p>We build shift reports, logging tools and drill databases around the way your team already works, and you own the result.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/custom-software/">See custom tools {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/core-logging-template/">Next: core logging template</a>
+      </div>
+    </div>
+  </div>
+</section>

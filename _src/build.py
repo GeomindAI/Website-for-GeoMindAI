@@ -175,7 +175,7 @@ def jsonld(page: dict, crumbs: list[tuple[str, str]], content_html: str) -> str:
     }
     canonical = SITE + page["url"]
     graph: list[dict] = [org]
-    if page["url"] in ("/", "/about/", "/services/mineral-prospectivity-mapping/"):
+    if page["url"] in ("/", "/about/", "/services/mineral-prospectivity-mapping/", "/services/database-qaqc-management/", "/services/historic-data-recovery/", "/services/ai-for-exploration-teams/", "/services/custom-software/", "/services/drill-database-health-check/"):
         graph.append(person)
     if page["url"] == "/":
         graph.append({"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": SITE_NAME,

@@ -1,0 +1,245 @@
+---
+url: /blog/ppm-to-g-t-grade-converter/
+title: ppm to g/t Converter, oz per Ton and Cut-off | GeoMind AI
+description: Free ppm to g/t converter for ppb, %, kg/t and troy ounces per ton, for one value or a pasted column. With metal equivalent and cut-off grade calculators.
+crumb: ppm to g/t converter
+nav: blog
+schema: article
+topic: tools
+order: 16
+card: Grade Converter: ppm, g/t, oz per Ton
+short: Convert one grade or a whole column. Work out gold equivalent and cut-off grade.
+next: drill-intercept-calculator,qaqc-mineral-exploration,historic-drill-holes
+published: 2026-12-30
+updated: 2026-12-30
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Free tool</p>
+    <h1>ppm to g/t converter: <em>ounces per ton, equivalents, cut-off</em></h1>
+    <p class="lead">To go from ppm to g/t, change nothing: 1 ppm is 1 g/t, for gold and every other metal. One troy ounce per short ton is 34.2857 g/t. Convert one grade or a pasted column below.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 30, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc" id="gc-one">
+      <h2>Convert one grade</h2>
+      <div class="form__two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))">
+        <div class="field"><label for="gc-value">Grade</label><input id="gc-value" type="text" inputmode="decimal" autocomplete="off" value="1.5"></div>
+        <div class="field"><label for="gc-unit">Unit</label><select id="gc-unit"></select></div>
+      </div>
+      <div class="calc__out" id="gc-out" aria-live="polite"></div>
+    </div>
+
+    <div class="calc" id="gc-many" style="margin-top:1.6rem">
+      <h2>Convert a column</h2>
+      <div class="field" style="margin-bottom:1.1rem"><label for="gc-data">Results <span>(one per line, or sample and result, pasted from Excel)</span></label><textarea id="gc-data" spellcheck="false" style="min-height:11rem">Sample	Au_opt
+A-101	0.045
+A-102	&lt;0.005
+A-103	0.21
+A-104	-0.005
+A-105	NSS
+A-106	1.35</textarea></div>
+      <div class="form__two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))">
+        <div class="field"><label for="gc-from">From</label><select id="gc-from"></select></div>
+        <div class="field"><label for="gc-to">To</label><select id="gc-to"></select></div>
+        <div class="field"><label for="gc-neg">Negative numbers</label><select id="gc-neg"><option value="flag">Leave blank and mark</option><option value="limit">Mean "below": -5 is &lt;5</option></select></div>
+      </div>
+      <div class="calc__out" id="gc-list" aria-live="polite"></div>
+      <div class="btn-row dc__save" id="gc-save" hidden>
+        <button class="btn btn--primary" type="button" id="gc-copy">Copy new column</button>
+        <button class="btn btn--ghost" type="button" id="gc-csv">Save as CSV</button>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="caption">All samples, prices and costs in the boxes on this page are made up. Everything runs in your browser, and nothing you type or paste is sent to us.</p>
+
+      <h2>Common grade conversions</h2>
+      <p>A gram is one millionth of a tonne, so grams per tonne and parts per million are the same number. The ton factors come from the <a href="https://doi.org/10.6028/NIST.HB.44-2023" rel="noopener">NIST tables of units</a>: a troy ounce is 31.1034768 g, a short ton (2,000 lb) is 907.18474 kg and a long ton (2,240 lb) is 1,016.0469 kg.</p>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Unit</th><th>In g/t (= ppm)</th><th>1 g/t in this unit</th></tr></thead>
+        <tbody>
+          <tr><th>1 ppm</th><td>1</td><td>1</td></tr>
+          <tr><th>1 ppb</th><td>0.001</td><td>1,000</td></tr>
+          <tr><th>1%</th><td>10,000</td><td>0.0001</td></tr>
+          <tr><th>1 kg/t</th><td>1,000</td><td>0.001</td></tr>
+          <tr><th>1 troy oz per short ton</th><td>34.2857</td><td>0.029167</td></tr>
+          <tr><th>1 troy oz per long ton</th><td>30.6122</td><td>0.032667</td></tr>
+          <tr><th>1 troy oz per tonne</th><td>31.1035</td><td>0.032151</td></tr>
+          <tr><th>1 pennyweight per short ton</th><td>1.7143</td><td>0.58333</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose" style="margin-top:1.6rem">
+      <h2>How do you convert ounces per ton to grams per tonne?</h2>
+      <p>First find out which ton. Then divide the grams in a troy ounce by the tonnes in that ton:</p>
+    </div>
+    <pre class="code"><code>short ton: 31.1034768 / 0.90718474   = 34.2857 g/t
+long ton:  31.1034768 / 1.0160469088 = 30.6122 g/t</code></pre>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Troy oz per ton</th><th>Short ton, g/t</th><th>Long ton, g/t</th></tr></thead>
+        <tbody>
+          <tr><th>0.01</th><td>0.34</td><td>0.31</td></tr>
+          <tr><th>0.05</th><td>1.71</td><td>1.53</td></tr>
+          <tr><th>0.10</th><td>3.43</td><td>3.06</td></tr>
+          <tr><th>0.25</th><td>8.57</td><td>7.65</td></tr>
+          <tr><th>0.50</th><td>17.14</td><td>15.31</td></tr>
+          <tr><th>1.00</th><td>34.29</td><td>30.61</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:1.6rem">
+      <h2>Traps in old assay data</h2>
+      <ul>
+        <li><b>Which ton?</b> "oz/ton" and "oz/t" do not tell you. Reading a long ton as a short ton makes every grade 12% too high. Look for the ton on the certificate, or for another table in the same report that gives both units.</li>
+        <li><b>Which ounce?</b> Gold and silver use the troy ounce. A general converter may use the everyday ounce of 28.35 g, which makes the result 9% too low.</li>
+        <li><b>ppb read as ppm.</b> A soil sample of 40 ppb becomes 40 g/t. One file can hold both: a <a href="https://dggs.alaska.gov/webpubs/metadata/RDF2015-7.faq.html" rel="noopener">data release from Alaska's survey</a>, for example, gives gold in ppb and calcium in percent. Keep the unit in the column name. The converter warns you when the heading and your chosen unit disagree.</li>
+        <li><b>Below detection.</b> "&lt;5 ppb" means the lab could not measure it. It is not 5 and not zero. The converter keeps the sign: &lt;5 ppb becomes &lt;0.005 g/t.</li>
+        <li><b>Negative numbers.</b> In <a href="https://pubs.usgs.gov/of/2016/1191/ofr20161191_meta/Geochemistry/Geochemistry.faq.html" rel="noopener">a USGS data set</a>, a negative number is the detection limit with a minus sign, so -0.005 means "below 0.005". In the Alaska release, -1 means only "below detection", and the limits stand elsewhere. In the <a href="http://www.ntlis.nt.gov.au/metadata/export_data?metadata_id=2DBCB771208E06B6E040CD9B0F274EFE&amp;type=html" rel="noopener">Northern Territory survey's data</a>, -9999 means not analysed. Read the notes of the file before you choose the second setting.</li>
+        <li><b>Rounding.</b> A log kept to 0.01 oz per short ton moves in steps of 0.34 g/t. More decimals after conversion do not make it more exact.</li>
+        <li><b>Converted twice.</b> A factor of 34.2857 between two versions of one table is a sign. Keep the original number, its unit and the factor in their own columns.</li>
+      </ul>
+      <p>We check all of this against the certificates in <a href="/services/historic-data-recovery/">historic data recovery</a>.</p>
+    </div>
+
+    <div class="calc" id="me">
+      <h2>Gold equivalent calculator, or any metal</h2>
+      <p class="caption" style="margin:0 0 1rem">The prices are round, made-up numbers, not market prices. Type your own, all in one currency.</p>
+      <div class="calc__res">
+      <p class="calc__line" style="margin-bottom:.8rem">Metal 1: the answer is given in this one</p>
+      <div class="form__two" style="grid-template-columns:repeat(auto-fit,minmax(max(8.5rem,30%),1fr))">
+        <div class="field"><label for="me-n1">Name</label><input id="me-n1" type="text" inputmode="text" autocomplete="off" value="Gold"></div>
+        <div class="field"><label for="me-g1">Grade</label><input id="me-g1" type="text" inputmode="decimal" autocomplete="off" value="1.2"></div>
+        <div class="field"><label for="me-u1">Grade unit</label><select id="me-u1"></select></div>
+        <div class="field"><label for="me-p1">Price</label><input id="me-p1" type="text" inputmode="decimal" autocomplete="off" value="1000"></div>
+        <div class="field"><label for="me-w1">Price is</label><select id="me-w1"></select></div>
+        <div class="field"><label for="me-r1">Recovery <span>(%)</span></label><input id="me-r1" type="text" inputmode="decimal" autocomplete="off" value="90"></div>
+      </div>
+      </div>
+      <div class="calc__res">
+      <p class="calc__line" style="margin-bottom:.8rem">Metal 2</p>
+      <div class="form__two" style="grid-template-columns:repeat(auto-fit,minmax(max(8.5rem,30%),1fr))">
+        <div class="field"><label for="me-n2">Name</label><input id="me-n2" type="text" inputmode="text" autocomplete="off" value="Copper"></div>
+        <div class="field"><label for="me-g2">Grade</label><input id="me-g2" type="text" inputmode="decimal" autocomplete="off" value="0.4"></div>
+        <div class="field"><label for="me-u2">Grade unit</label><select id="me-u2"></select></div>
+        <div class="field"><label for="me-p2">Price</label><input id="me-p2" type="text" inputmode="decimal" autocomplete="off" value="5000"></div>
+        <div class="field"><label for="me-w2">Price is</label><select id="me-w2"></select></div>
+        <div class="field"><label for="me-r2">Recovery <span>(%)</span></label><input id="me-r2" type="text" inputmode="decimal" autocomplete="off" value="80"></div>
+      </div>
+      </div>
+      <div class="calc__res">
+      <p class="calc__line" style="margin-bottom:.8rem">Metal 3</p>
+      <div class="form__two" style="grid-template-columns:repeat(auto-fit,minmax(max(8.5rem,30%),1fr))">
+        <div class="field"><label for="me-n3">Name</label><input id="me-n3" type="text" inputmode="text" autocomplete="off" value="Silver"></div>
+        <div class="field"><label for="me-g3">Grade</label><input id="me-g3" type="text" inputmode="decimal" autocomplete="off" value="15"></div>
+        <div class="field"><label for="me-u3">Grade unit</label><select id="me-u3"></select></div>
+        <div class="field"><label for="me-p3">Price</label><input id="me-p3" type="text" inputmode="decimal" autocomplete="off" value="10"></div>
+        <div class="field"><label for="me-w3">Price is</label><select id="me-w3"></select></div>
+        <div class="field"><label for="me-r3">Recovery <span>(%)</span></label><input id="me-r3" type="text" inputmode="decimal" autocomplete="off" value="60"></div>
+      </div>
+      </div>
+      <div class="calc__res">
+      <p class="calc__line" style="margin-bottom:.8rem">Metal 4</p>
+      <div class="form__two" style="grid-template-columns:repeat(auto-fit,minmax(max(8.5rem,30%),1fr))">
+        <div class="field"><label for="me-n4">Name</label><input id="me-n4" type="text" inputmode="text" autocomplete="off" value=""></div>
+        <div class="field"><label for="me-g4">Grade</label><input id="me-g4" type="text" inputmode="decimal" autocomplete="off" value=""></div>
+        <div class="field"><label for="me-u4">Grade unit</label><select id="me-u4"></select></div>
+        <div class="field"><label for="me-p4">Price</label><input id="me-p4" type="text" inputmode="decimal" autocomplete="off" value=""></div>
+        <div class="field"><label for="me-w4">Price is</label><select id="me-w4"></select></div>
+        <div class="field"><label for="me-r4">Recovery <span>(%)</span></label><input id="me-r4" type="text" inputmode="decimal" autocomplete="off" value=""></div>
+      </div>
+      </div>
+      <div class="calc__out" id="me-out" aria-live="polite"></div>
+      <div class="btn-row dc__save"><button class="btn btn--primary" type="button" id="me-copy" hidden>Copy the text</button>
+        <button class="btn btn--ghost" type="button" id="me-clear">Clear the example</button></div>
+    </div>
+    <div class="prose">
+      <h2>How is a gold equivalent grade calculated?</h2>
+      <p>Each metal is turned into the amount of gold that would bring in the same money after recovery. Recovery is the share of the metal that the plant gets out of the rock.</p>
+    </div>
+    <pre class="code"><code>AuEq = Au + Cu x (Cu value x Cu recovery)
+               / (Au value x Au recovery)
+
+value = money in one unit of grade,
+        per tonne of rock</code></pre>
+    <div class="prose">
+      <p>In the example, 1% copper is 10 kg per tonne, worth 50 at 5,000 per tonne. After 80% recovery that is 40. One g/t of gold is worth 1,000 / 31.1035 = 32.15, or 28.94 after 90% recovery. So 1% copper counts as 40 / 28.94 = 1.382 g/t gold, and 0.4% adds 0.553 g/t. With the silver, the total is <b>1.853 g/t</b>.</p>
+      <p>The formula leaves out smelter charges, penalties and the payable share. Where those matter, the <a href="https://mrmr.cim.org/media/1146/cim-mrmr-bp-guidelines_2019_may2022.pdf" rel="noopener">CIM guidelines</a> describe the net smelter return, a value in money, as the other common method.</p>
+
+      <h2>What must be disclosed with a metal equivalent?</h2>
+      <ul>
+        <li><b>Canada.</b> Section 2.3(1)(d) of <a href="https://www.asc.ca/-/media/ASC-Documents-part-1/Regulatory-Instruments/2023/09/6100531--43-101-NI-Consolidation-Eff-June-9-2023.pdf" rel="noopener">NI 43-101</a> does not allow an equivalent grade for a deposit, sample interval or drill intersection unless the grade of each metal in it is also given. For resources and reserves in a technical report, items 14 and 15 of <a href="https://www.asc.ca/-/media/ASC-Documents-part-1/Regulatory-Instruments/2018/10/3764981-New-43-101F1-Repeal-and-Replacement-of-NI-43-101.pdf" rel="noopener">Form 43-101F1</a> also ask for the metal prices, recoveries and other conversion factors.</li>
+        <li><b>JORC.</b> Clause 50 of the <a href="https://www.jorc.org/docs/JORC_code_2012.pdf" rel="noopener">2012 Code</a> asks for the grade of each metal, the assumed prices, the assumed recoveries and their basis, the formula, and a statement that the company believes every metal included can reasonably be recovered and sold. If recovery is not known with reasonable confidence, the Code says equivalents are not appropriate.</li>
+      </ul>
+      <p>Section 2.3(1)(c) of NI 43-101 also forbids giving the gross value of the metal in a deposit or interval, so the calculator does not show one. Both sets of rules are under review: we read them on December 30, 2026, and the <a href="https://www.bcsc.bc.ca/securities-law/law-and-policy/instruments-and-policies/4-distribution-requirements/current/43-101" rel="noopener">regulator's page</a> and <a href="https://www.jorc.org/code-update/" rel="noopener">JORC's page</a> showed no new version in force. This is information, not legal advice. A <a href="/blog/ni-43-101-qualified-person/">Qualified Person</a> decides what can be published.</p>
+    </div>
+
+    <div class="calc" id="co">
+      <h2>Break-even cut-off grade calculator</h2>
+      <p class="caption" style="margin:0 0 1rem">Made-up numbers again. Use one currency for all of them, and give the selling cost in the same unit as the price.</p>
+      <div class="form__two">
+        <div class="field"><label for="co-price">Metal price</label><input id="co-price" type="text" inputmode="decimal" autocomplete="off" value="1000"></div>
+        <div class="field"><label for="co-per">Price is</label><select id="co-per"></select></div>
+        <div class="field"><label for="co-sell">Selling cost</label><input id="co-sell" type="text" inputmode="decimal" autocomplete="off" value="10"></div>
+        <div class="field"><label for="co-roy">Royalty <span>(%)</span></label><input id="co-roy" type="text" inputmode="decimal" autocomplete="off" value="2"></div>
+        <div class="field"><label for="co-rec">Recovery <span>(%)</span></label><input id="co-rec" type="text" inputmode="decimal" autocomplete="off" value="90"></div>
+        <div class="field"><label for="co-ton">Costs are</label><select id="co-ton"><option value="t">per tonne</option><option value="st">per short ton</option></select></div>
+        <div class="field"><label for="co-mine">Mining cost</label><input id="co-mine" type="text" inputmode="decimal" autocomplete="off" value="3"></div>
+        <div class="field"><label for="co-proc">Processing cost</label><input id="co-proc" type="text" inputmode="decimal" autocomplete="off" value="12"></div>
+        <div class="field"><label for="co-adm">Site overhead</label><input id="co-adm" type="text" inputmode="decimal" autocomplete="off" value="3"></div>
+      </div>
+      <div class="calc__out" id="co-out" aria-live="polite"></div>
+    </div>
+    <div class="prose">
+      <h2>What is the cut-off grade formula?</h2>
+      <p>The break-even cut-off grade is the grade at which a tonne of rock just pays for its own costs:</p>
+    </div>
+    <pre class="code"><code>cut-off = costs per tonne / net value
+
+net value = (price - selling cost)
+            x (1 - royalty) x recovery</code></pre>
+    <div class="prose">
+      <p>In the example, (1,000 - 10) x 0.98 = 970.2 per ounce, or 31.19 per gram. After 90% recovery, each g/t brings in 28.07 per tonne. The costs are 3 + 12 + 3 = 18, so the cut-off is 18 / 28.07 = <b>0.641 g/t</b>.</p>
+      <p>The second line in the result is for rock that has to be dug out of the pit anyway. Its mining cost is already spent, so only processing and overhead count: 15 / 28.07 = 0.534 g/t. The <a href="https://mrmr.cim.org/media/1146/cim-mrmr-bp-guidelines_2019_may2022.pdf" rel="noopener">CIM guidelines</a> call this the open pit discard cut-off grade. A <a href="https://www.mdpi.com/2075-163X/12/4/495" rel="noopener">2022 paper in Minerals</a> uses a close relative, the internal cut-off: it takes off only what it would have cost to move the rock as waste.</p>
+
+      <h2>What a break-even cut-off leaves out</h2>
+      <ul>
+        <li><b>It is a first estimate.</b> CIM describes it that way, for early planning. The same guidelines name other cut-offs, set for best value or for one part of the mine life.</li>
+        <li><b>Recovery is not fixed.</b> It can change with grade, and CIM lists that link as a critical input. Use the recovery expected near the cut-off, not the plant average.</li>
+        <li><b>No dilution.</b> Waste that gets mixed in lowers the grade that reaches the plant.</li>
+        <li><b>No building cost, tax, interest or stripping.</b> Add what applies to your case.</li>
+        <li><b>The price is a choice.</b> With everything else the same and no selling cost, a price 10% lower lifts the cut-off by 11%.</li>
+      </ul>
+      <p>The cut-off for a resource or a reserve, and the prices behind it, are decisions for the Qualified Person. For picking intervals in a single hole, use the <a href="/blog/drill-intercept-calculator/">drill intercept calculator</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>Is ppm the same as g/t for water samples? {{icon:plus}}</summary><div class="faq__a"><p>No. Water results are usually given per litre. For dilute water, 1 mg/L is close to 1 ppm by mass, but g/t is a unit for rock.</p></div></details>
+<details class="faq"><summary>How many ppb is 1 g/t of gold? {{icon:plus}}</summary><div class="faq__a"><p>1,000 ppb. So 250 ppb is 0.25 g/t, and a detection limit of 5 ppb is 0.005 g/t.</p></div></details>
+<details class="faq"><summary>Should I convert my whole database to one unit? {{icon:plus}}</summary><div class="faq__a"><p>Use one unit per metal in the table people work from, and keep the number and unit from the certificate beside it. Then anyone can check the factor later.</p></div></details>
+<details class="faq"><summary>Can I add silver to gold with a fixed ratio, such as 80 to 1? {{icon:plus}}</summary><div class="faq__a"><p>Only if you say where the ratio comes from. It hides a silver price, a gold price and both recoveries. When one of them changes, the ratio is wrong.</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Old assays in mixed units?</h2>
+      <p>We go back to the certificates and reports, find the unit behind every number, and give you one clean table with the original beside it.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/historic-data-recovery/">See historic data recovery {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/drill-intercept-calculator/">Next: intercept calculator</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/grade-tools.js}}" defer></script>
