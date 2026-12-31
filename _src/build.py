@@ -156,8 +156,8 @@ def jsonld(page: dict, crumbs: list[tuple[str, str]], content_html: str) -> str:
         "url": f"{SITE}/",
         "logo": f"{SITE}/assets/images/logo-512.png",
         "foundingDate": "2025-01-29",
-        "description": "Geoscience data and AI practice: drill database health checks, QA/QC management, "
-                       "historic data recovery, mineral prospectivity mapping and AI setup for exploration teams.",
+        "description": "Geoscience data and AI practice: mineral prospectivity mapping with machine learning, drill "
+                       "database health checks, QA/QC management, historic data recovery and AI setup.",
         "founder": {"@id": f"{SITE}/about/#rami-haider"},
     }
     person = {
@@ -166,14 +166,16 @@ def jsonld(page: dict, crumbs: list[tuple[str, str]], content_html: str) -> str:
         "name": "Rami Haider",
         "alternateName": "Rami Abou-Shamalah",   # the name on the PGO register
         "honorificSuffix": "P.Geo.",
-        "jobTitle": "Founder",
+        "jobTitle": "Founder, geologist and data scientist",
+        "knowsAbout": ["Mineral prospectivity mapping", "Machine learning", "Data science", "Economic geology",
+                       "Drill hole databases", "QA/QC", "Geophysics"],
         "worksFor": {"@id": f"{SITE}/#organization"},
         "url": f"{SITE}/about/",
         "sameAs": ["https://www.linkedin.com/in/ramihaider/", "https://ramihaider.me"],
     }
     canonical = SITE + page["url"]
     graph: list[dict] = [org]
-    if page["url"] in ("/", "/about/"):
+    if page["url"] in ("/", "/about/", "/services/mineral-prospectivity-mapping/"):
         graph.append(person)
     if page["url"] == "/":
         graph.append({"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": SITE_NAME,

@@ -3,9 +3,9 @@
 """
 Static data for the Quebec prospectivity demo (no database needed).
 
-Reads the model's fused prediction grid (output_fused.csv: one row per 1 km
-lattice point in EPSG:32198, with a 0/1/2 prediction and a probability for
-AU, AG, CU, CO, NI) and writes everything the map page loads:
+Reads the model's grid (map2026_fused.csv: one row per 1 km lattice point in
+EPSG:32198, with a rank from 0 to 1 among all cells in {metal}_prob, and in
+{metal}_pred 0, 1 = best 10% or 2 = best 2%, for AU, AG, CU, CO, NI) and writes everything the map page loads:
 
   assets/MPM/grid/b{bx}_{by}.bin               64 x 64 cell blocks for "analyse an area"
   js/prospectivity-data.js                     the module that reads those blocks
@@ -44,9 +44,9 @@ Image.MAX_IMAGE_PIXELS = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.abspath(os.path.join(HERE, "..", ".."))
-# The model repository sits beside the site repository.
+# Made by final_train2.py and merge2.py in GeoMind-outreach. The old output_fused.csv holds probabilities, not ranks: do not use it.
 DEFAULT_CSV = os.path.abspath(os.path.join(
-    SITE, "..", "Mineral-Predictions-Local", "Modeling", "data", "output", "output_fused.csv"))
+    SITE, "..", "GeoMind-outreach", "mpm-retest", "map2026", "map2026_fused.csv"))
 
 METALS = ["AU", "AG", "CU", "CO", "NI"]
 CELL = 1000.0            # lattice spacing in metres
@@ -55,7 +55,7 @@ PLANE = BLOCK * BLOCK    # cells per block
 BLOCK_BYTES = 7 * PLANE  # 2 flag planes + 5 probability planes
 
 OVERLAY_WIDTH = 2048     # probability overlays
-OVERLAY_LEVELS = 64      # colour steps in the probability overlays (a power of two up to 256)
+OVERLAY_LEVELS = 128     # colour steps in the probability overlays (a power of two up to 256)
 OVERVIEW_WIDTHS = (1024, 512)   # smaller copies for the zoomed-out map (highest value per pixel)
 CONTEXT_WIDTH = 3072     # geology
 FAULT_TOLERANCE_M = 120.0   # fault traces are thinned to this (Douglas-Peucker) for the browser
@@ -64,19 +64,19 @@ TEASER_METAL = "NI"      # nickel: the Raglan belt and the Labrador Trough stand
 TEASER_BG = (12, 17, 19)
 TEASER_FOOTPRINT = (30, 41, 46)
 
-# Colour ramp of the probability overlays: (probability, R, G, B, alpha).
+# Colour ramp of the overlays: (rank of the cell in Quebec, R, G, B, alpha).
 # Linear between stops, constant above the last one. The same stops are used
 # for all five metals so the maps can be compared with each other.
-# Below 0.20 the layer is a faint slate wash that only shows where the model
-# has an answer; colour starts above that, so the top few percent stand out
-# for every metal (silver's typical probability is about 0.2, gold's 0.08).
+# The lower half is a faint slate wash that only shows where the model has an
+# answer. Strong colour starts at the best 10%.
 STOPS = [
     (0.00, 148, 163, 184, 40),
-    (0.20, 236, 226, 180, 70),
-    (0.35, 251, 191, 36, 165),
-    (0.45, 239, 108, 35, 210),
-    (0.55, 200, 30, 45, 232),
-    (0.75, 120, 10, 90, 242),
+    (0.50, 148, 163, 184, 40),
+    (0.80, 236, 226, 180, 80),
+    (0.90, 251, 191, 36, 165),
+    (0.95, 239, 108, 35, 210),
+    (0.98, 200, 30, 45, 232),
+    (1.00, 120, 10, 90, 242),
 ]
 
 
@@ -184,6 +184,8 @@ class Grid:
                 sys.exit(metal + "_pred holds values other than 0, 1, 2")
             if prob.min() < 0.0 or prob.max() > 1.0:
                 sys.exit(metal + "_prob is outside 0..1")
+            if abs((pred >= 1).mean() - 0.1) > 0.005:
+                sys.exit(metal + "_pred does not mark the best 10%: this is not the ranked file")
             self.pred[k, row, col] = pred
             self.prob8[k, row, col] = np.floor(prob * 255.0 + 0.5).astype(np.uint8)
         self.total = len(df)
@@ -466,8 +468,8 @@ JS_TEMPLATE = r'''/*!
  *       planes 0-1  flags, low byte then high byte (uint16)
  *                   bit 15     the cell has a prediction
  *                   bits 0-9   two bits per metal in the order AU, AG, CU, CO, NI:
- *                              0 = neither model positive, 1 = one model, 2 = both
- *       planes 2-6  fused probability x 255 (uint8) for AU, AG, CU, CO, NI
+ *                              0 = below the best 10%, 1 = best 10%, 2 = best 2%
+ *       planes 2-6  rank of the cell in Quebec, 0 to 1, x 255 (uint8) for AU, AG, CU, CO, NI
  *     cell index inside a plane = localRow * 64 + localCol. Rows run south to
  *     north, columns west to east:
  *       col = round((E - e0) / 1000),  row = round((N - n0) / 1000)
@@ -600,8 +602,8 @@ JS_TEMPLATE = r'''/*!
    *   totalCells: sizeKm * sizeKm
    *   metals:     {AU: {flagged, both, maxProb, meanProb}, AG: ..., CU, CO, NI}
    * }
-   * flagged = cells where at least one model is positive, both = cells where
-   * both are; maxProb and meanProb are 0..1 over the cells with a prediction
+   * flagged = cells in the best 10%, both = cells in the best 2%;
+   * maxProb and meanProb are 0..1 over the cells with a prediction
    * (0 when there are none).
    */
   async function query(lat, lng, sizeKm) {
@@ -747,7 +749,7 @@ def meta_to_js(meta):
         "    totalCells: %d,         // cells that have a prediction" % meta["totalCells"],
         "    // Extent of those cells (outer edges), degrees",
         "    bounds: { south: %r, west: %r, north: %r, east: %r }," % (b["south"], b["west"], b["north"], b["east"]),
-        "    // Whole grid: cells where at least one model (flagged) or both models are positive",
+        "    // Whole grid: cells in the best 10% (flagged) and in the best 2% (both)",
         "    counts: {",
         counts,
         "    },",
@@ -759,9 +761,9 @@ def meta_to_js(meta):
         "      contextWidth: %d, contextHeight: %d,   // geology.webp"
         % (o["contextWidth"], o["contextHeight"]),
         "      // Smaller copies for the zoomed-out map, {metal}-{width}.webp: [width, height].",
-        "      // Each pixel shows the highest probability of the cells inside it.",
+        "      // Each pixel shows the highest rank of the cells inside it.",
         "      overviews: [%s]," % ", ".join("[%d, %d]" % (w, h) for w, h in o["overviews"]),
-        "      // Colour ramp of the metal overlays: [probability, R, G, B, alpha 0-255],",
+        "      // Colour ramp of the metal overlays: [rank, R, G, B, alpha 0-255],",
         "      // linear between stops, constant above the last one",
         "      stops: [",
         stops,
@@ -1133,7 +1135,7 @@ def write_test_cases(grid, path, seed=7):
 
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
-        json.dump({"source": "output_fused.csv rows filtered by Easting/Northing", "cases": cases}, fh)
+        json.dump({"source": "map2026_fused.csv rows filtered by Easting/Northing", "cases": cases}, fh)
     kinds = {}
     for c in cases:
         kinds[c["kind"]] = kinds.get(c["kind"], 0) + 1
@@ -1158,7 +1160,7 @@ def report_statistics(grid):
 def main():
     steps = ["validate", "blocks", "js", "overlays", "overviews", "context", "teaser"]
     ap = argparse.ArgumentParser(description="Static data for the Quebec prospectivity demo.")
-    ap.add_argument("csv", nargs="?", default=DEFAULT_CSV, help="output_fused.csv (default: %(default)s)")
+    ap.add_argument("csv", nargs="?", default=DEFAULT_CSV, help="map2026_fused.csv (default: %(default)s)")
     ap.add_argument("--site", default=SITE, help="root of the website repository")
     ap.add_argument("--only", default="all", help="comma list of steps (%s), 'all' or 'none'" % ", ".join(steps))
     ap.add_argument("--preview-dir", default=None, help="write small JPG previews of the images here")

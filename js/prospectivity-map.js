@@ -5,7 +5,7 @@
  * Everything shown comes from static files under /assets/MPM/: there is no
  * database and nothing about the visitor is sent anywhere.
  *
- *   overlays/{au,ag,cu,co,ni}.webp   the model's probability, one picture per metal
+ *   overlays/{au,ag,cu,co,ni}.webp   the rank of every cell, one picture per metal
  *   overlays/{metal}-{512,1024}.webp smaller copies for the zoomed-out map
  *   overlays/geology.webp            bedrock geology, fetched only when ticked
  *   overlays/faults.txt              fault traces as lines, fetched only when ticked
@@ -72,7 +72,8 @@
   }
   function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
-  function percent(p) { return Math.round(p * 100) + '%'; }
+  // The rank of a cell: how many in a hundred cells of the province score lower. Never 100.
+  function rank(p) { return String(Math.min(99, Math.floor(p * 100))); }
   function coordinates(lat, lng) {
     return Math.abs(lat).toFixed(3) + '\u00b0 ' + (lat >= 0 ? 'N' : 'S') + ', ' +
       Math.abs(lng).toFixed(3) + '\u00b0 ' + (lng >= 0 ? 'E' : 'W');
@@ -128,7 +129,7 @@
 
   // The full picture has about one pixel per grid cell. Zoomed out, the browser would
   // average cells away, so smaller copies are used there: each of their pixels holds the
-  // highest probability inside it. Pick the smallest copy that is stretched by 20% at most.
+  // highest rank inside it. Pick the smallest copy that is stretched by 20% at most.
   var fullWidth = meta.overlay.width;
   var widths = (meta.overlay.overviews || []).map(function (o) { return o[0]; }).concat([fullWidth])
     .sort(function (a, b) { return a - b; });
@@ -223,12 +224,12 @@
     var name = METALS[state.metal].name;
     var text;
     if (m.flagged === 0) {
-      text = name + ': no cells flagged here.';
+      text = name + ': none of the ' + result.cells + ' cells here is in the best 10% of Quebec.';
     } else {
-      text = name + ': ' + m.flagged + ' of ' + result.cells + ' cells flagged';
-      text += m.both > 0 ? ', ' + m.both + ' by both models.' : '.';
+      text = name + ': ' + m.flagged + ' of ' + result.cells + ' cells are in the best 10% of Quebec';
+      text += m.both > 0 ? ', ' + m.both + ' of them in the best 2%.' : '.';
     }
-    return text + ' Highest probability ' + percent(m.maxProb) + '.';
+    return text + ' The best cell scores ' + rank(m.maxProb) + ' out of 100.';
   }
 
   function renderResult() {
@@ -251,13 +252,14 @@
 
     resultEl.appendChild(el('p', 'result__lead', leadSentence(result)));
 
-    // If another metal is flagged far more here, offer to show it.
+    // If another metal ranks higher here, offer to show it.
     var strongest = order.reduce(function (best, code) {
-      return result.metals[code].flagged > result.metals[best].flagged ? code : best;
+      var a = result.metals[code], b = result.metals[best];
+      return (a.flagged - b.flagged || a.both - b.both || a.meanProb - b.meanProb) > 0 ? code : best;
     }, state.metal);
     if (strongest !== state.metal && result.metals[strongest].flagged >= 10) {
-      var more = el('p', 'result__more', 'Most flagged here: ' + METALS[strongest].name.toLowerCase() +
-        ', ' + result.metals[strongest].flagged + ' cells. ');
+      var more = el('p', 'result__more', 'Strongest here: ' + METALS[strongest].name.toLowerCase() +
+        ', ' + result.metals[strongest].flagged + ' cells in the best 10%. ');
       var show = el('button', '', 'Show ' + METALS[strongest].name.toLowerCase());
       show.type = 'button';
       show.addEventListener('click', function () { setMetal(strongest); });
@@ -267,7 +269,7 @@
 
     var table = el('table');
     var headRow = el('tr');
-    ['Metal', 'Flagged', 'Both', 'Highest', 'Average'].forEach(function (label) {
+    ['Metal', 'Best 10%', 'Best 2%', 'Top score', 'Average'].forEach(function (label) {
       var th = el('th', '', label);
       th.scope = 'col';
       headRow.appendChild(th);
@@ -285,8 +287,8 @@
       row.appendChild(name);
       row.appendChild(el('td', m.flagged ? 'is-hot' : 'is-zero', String(m.flagged)));
       row.appendChild(el('td', m.both ? 'is-hot' : 'is-zero', String(m.both)));
-      row.appendChild(el('td', '', percent(m.maxProb)));
-      row.appendChild(el('td', '', percent(m.meanProb)));
+      row.appendChild(el('td', '', rank(m.maxProb)));
+      row.appendChild(el('td', '', rank(m.meanProb)));
       tbody.appendChild(row);
     });
     table.appendChild(tbody);
@@ -295,7 +297,7 @@
     var note = result.cells < result.totalCells
       ? 'Only ' + result.cells + ' of the ' + result.totalCells + ' cells here have predictions; the rest are outside the model\u2019s coverage.'
       : 'Counts are 1 km cells out of the ' + result.cells + ' in this square.';
-    resultEl.appendChild(el('p', 'result__note', note + ' Flagged means at least one of the two models predicts an anomaly.'));
+    resultEl.appendChild(el('p', 'result__note', note + ' A score of 90 means the cell ranks above 90% of Quebec for that metal.'));
   }
 
   function analyse(lat, lng) {
@@ -346,7 +348,7 @@
       button.setAttribute('aria-pressed', String(button.getAttribute('data-metal') === code));
     });
     refreshPrediction();
-    mapEl.setAttribute('aria-label', 'Map of Quebec showing the model\u2019s probability for ' + METALS[code].name.toLowerCase());
+    mapEl.setAttribute('aria-label', 'Map of Quebec showing how the model ranks the ground for ' + METALS[code].name.toLowerCase());
     renderResult();
   }
   each(metalButtons, function (button) {
@@ -464,16 +466,14 @@
     var ticks = document.getElementById('legend-ticks');
     var stops = meta.overlay.stops;
     if (!bar || !ticks || !stops || !stops.length) { return; }
-    var top = stops[stops.length - 1][0];
-    var parts = stops.map(function (s) {
-      return 'rgba(' + s[1] + ',' + s[2] + ',' + s[3] + ',' + (s[4] / 255).toFixed(3) + ') ' + (100 * s[0] / top).toFixed(1) + '%';
+    // The best 10% carries the colour, so the stops are spaced evenly and labelled with their rank.
+    var parts = stops.map(function (s, i) {
+      return 'rgba(' + s[1] + ',' + s[2] + ',' + s[3] + ',' + (s[4] / 255).toFixed(3) + ') ' + (100 * i / (stops.length - 1)).toFixed(1) + '%';
     });
     // The light colour underneath stands in for the base map the layer sits on.
     bar.style.background = 'linear-gradient(90deg, ' + parts.join(', ') + '), #e4e9ea';
     clear(ticks);
-    for (var i = 0; i <= 3; i++) {
-      ticks.appendChild(el('span', '', percent(top * i / 3) + (i === 3 ? '+' : '')));
-    }
+    stops.forEach(function (s) { ticks.appendChild(el('span', '', String(Math.round(100 * s[0])))); });
   })();
 
   // ---------- shortcuts to well-known camps ----------

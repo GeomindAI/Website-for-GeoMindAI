@@ -29,6 +29,7 @@ next: quebec-prospectivity-model,ai-in-mineral-exploration,python-for-geologists
       <p>Mineral prospectivity mapping using machine learning divides an area into cells, describes each cell with map data, and lets an algorithm learn what sets known deposits or anomalous samples apart from other ground. It then scores every cell by how much it looks like them. You get a ranked map of where to look first. You do not get tonnes, grade or a drill hole position.</p>
       <p>The hard part is knowing how far to trust the map. On samples picked at random, our Quebec gold model scored 0.86, where 1.0 is perfect and 0.5 is a coin toss. On blocks of ground it had never seen, the same method scored 0.57. This guide shows how to build a map, and how not to fool yourself with it.</p>
       <p>If someone shows you a map with a score above 0.9, ask two questions first. How far were the test points from the training points? And how much of the ground must I visit to catch most of the deposits? Good answers to both are worth more than the score.</p>
+      <p>This guide is for people who want to do it themselves. If you would rather have it done, we sell <a href="/services/mineral-prospectivity-mapping/">mineral prospectivity mapping as a service</a>.</p>
 
       <h2>Knowledge-driven, data-driven or both?</h2>
       <ul>
@@ -83,7 +84,7 @@ next: quebec-prospectivity-model,ai-in-mineral-exploration,python-for-geologists
           <tr><th>Weights of evidence</th><td>You have few layers and want to explain every step</td><td><a href="https://researchonline.jcu.edu.au/37203/" rel="noopener">12 copper prospects</a>, where random forest did better</td><td>Two layers that say the same thing count twice, and <a href="https://www.gov.nl.ca/em/files/mines-geoscience-publications-currentresearch-2006-honarvar.pdf" rel="noopener">the probability comes out too high</a></td></tr>
           <tr><th>Logistic regression</th><td>You need a simple base to beat</td><td><a href="https://link.springer.com/article/10.1007/s10618-018-00607-x" rel="noopener">27 deposits</a> in Finland, where simple linear models beat random forest</td><td>It misses effects that are not a straight line, unless you prepare the layers</td></tr>
           <tr><th>Random forest</th><td>You have many layers or gaps in the data. With few examples, compare it with logistic regression first</td><td>12 (same study as above), <a href="https://link.springer.com/article/10.1007/s11053-015-9268-x" rel="noopener">17</a> and 40 (Tasmania)</td><td>It can memorise neighbourhoods, and a random test hides that</td></tr>
-          <tr><th>Gradient boosting</th><td>You have a hundred examples or more, and time to tune it</td><td>11,700 samples above the gold limit (our Quebec model)</td><td>The same, and it can overfit small sets</td></tr>
+          <tr><th>Gradient boosting</th><td>You have a hundred examples or more, and time to tune it</td><td>11,252 samples above the gold limit (our Quebec model)</td><td>The same, and it can overfit small sets</td></tr>
           <tr><th>Neural network</th><td>You have many examples, or images such as magnetic maps</td><td>Said to <a href="https://researchonline.jcu.edu.au/37203/" rel="noopener">need a large number</a></td><td>Slow to train, hard to explain, needs gaps filled first</td></tr>
           <tr><th>Positive-unlabelled learning</th><td>You trust the "yes" but have no real "no"</td><td><a href="https://doi.org/10.3390/min16090886" rel="noopener">Gold and silver in Nevada</a>, 2026</td><td>Many versions need a guess of how many deposits hide in the unknown ground, and the result depends on it</td></tr>
         </tbody>
@@ -92,7 +93,7 @@ next: quebec-prospectivity-model,ai-in-mineral-exploration,python-for-geologists
     <div class="prose" style="margin-top:2.6rem">
       <h2>Step 5: how do I test the map honestly?</h2>
       <p>Hold back whole blocks of ground, not random points. Here is why, on our own map.</p>
-      <p>Our <a href="/products/mineral-prospectivity/">free Quebec map</a> mixes two models: gradient-boosted trees (30%) and a neural network (70%). Here we test the trees only. In 2025 they were tested on a random fifth of the rock samples. On December 30, 2026 we tested the method again for five metals, each time on the samples analysed for that metal (194,771 for gold). "Anomalous" means above 100 ppb gold, 1 ppm silver, 500 ppm copper, 100 ppm cobalt or 300 ppm nickel. We used scikit-learn's HistGradientBoostingClassifier with settings close to the published trees. The inputs were rock type, rock unit, distance to a fault, distance to a contact, and the coordinates. First we split the samples at random into five parts. Then we cut Quebec into 50 km blocks, shared them among five groups, and held back one group at a time. For gold, 495 blocks hold samples.</p>
+      <p>Our <a href="/products/mineral-prospectivity/">free Quebec map</a> is made with gradient-boosted trees. (Until December 2026 it also used a neural network, which scored lower.) In 2025 the trees were tested on a random fifth of the rock samples. On December 30, 2026 we tested the method again for five metals, each time on the samples analysed for that metal (194,771 for gold). "Anomalous" means above 100 ppb gold, 1 ppm silver, 500 ppm copper, 100 ppm cobalt or 300 ppm nickel. We used scikit-learn's HistGradientBoostingClassifier with settings close to the published trees. The inputs were rock type, rock unit, distance to a fault, distance to a contact, and the coordinates. First we split the samples at random into five parts. Then we cut Quebec into 50 km blocks, shared them among five groups, and held back one group at a time. For gold, 495 blocks hold samples.</p>
       <p>The score is the AUC: the chance that the model ranks an anomalous sample above an ordinary one.</p>
     </div>
     <figure style="margin:1.8rem 0 2rem; max-width:25rem">
@@ -111,11 +112,11 @@ next: quebec-prospectivity-model,ai-in-mineral-exploration,python-for-geologists
       <figcaption class="caption" style="margin-top:.7rem">AUC per metal, average of five tests, on samples analysed for that metal. Every metal loses when whole blocks are held back. Data: SIG&Eacute;OM, &copy; Gouvernement du Qu&eacute;bec.</figcaption>
     </figure>
     <div class="prose">
-      <p>The best-scored 10% of samples tells the same story. On the random test it held 56% of the anomalous gold samples. On blocks it held 15%. A blind pick would hold 10%. Nickel went from 69% to 45%, which is still useful. A likely reason is that high nickel belongs to a few rock types that the geological map already names. Gold can sit in many.</p>
+      <p>The best-scored 10% of samples tells the same story. On the random test it held 56% of the anomalous gold samples. On blocks it held 15%. A blind pick would hold 10%. Nickel went from 69% to 45%, which is still useful. These figures come from one shuffle of a single model. The <a href="/products/mineral-prospectivity/#test">map page</a> shows five shuffles of the final method, so its numbers differ a little. A likely reason is that high nickel belongs to a few rock types that the geological map already names. Gold can sit in many.</p>
       <p>With the exact settings of the published trees, gold fell from 0.86 to 0.55 on average. The five block tests ranged from 0.36 to 0.69. One average hides that spread. If we leave in the samples that nobody analysed for gold, our two tests give 0.91 and 0.65. Those scores look better partly because the model also learns where gold was analysed.</p>
 
       <h3>Why is the random test so kind?</h3>
-      <p>In the random test, the typical test sample was <b>14 metres</b> from a sample the model had already seen. The typical cell on our map is <b>5.2 km</b> from the nearest sample analysed for gold. The random test answers a question nobody asks: what is the rock like 14 metres from a known sample?</p>
+      <p>In the random test, the typical test sample was <b>14 metres</b> from a sample the model had already seen. The typical cell on our map is <b>4.8 km</b> from the nearest sample analysed for gold. The random test answers a question nobody asks: what is the rock like 14 metres from a known sample?</p>
       <p>We also gave the model only the coordinates, with no geology at all. It still scored 0.85 for gold on the random test. Geology alone scored 0.83. Both can work like an address, so that test mostly rewards knowing where the sample is. On 50 km blocks, coordinates scored 0.55, geology 0.57, and both together 0.57. Distance to a mapped fault, used alone, scored 0.54. For gold, none of them says much about new ground.</p>
 
       <h3>How big should the blocks be?</h3>
@@ -133,9 +134,9 @@ next: quebec-prospectivity-model,ai-in-mineral-exploration,python-for-geologists
       </table>
     </div>
     <div class="prose" style="margin-top:1.2rem">
-      <p>At 5.2 km, our map falls between the second and third rows. So for gold, a fairer figure for the trees is about 0.6, not 0.86.</p>
+      <p>At 4.8 km, our map falls between the second and third rows. So for gold, a fairer figure for the trees is about 0.6, not 0.86.</p>
       <p>Research agrees on the main point and argues about the detail. A <a href="https://www.biometrie.uni-freiburg.de/mitarbeiter/dormann/roberts-et-al-2017-ecography.pdf" rel="noopener">2017 review</a> found blocks better than random splits in nearly every case where the goal is to predict new ground. In a <a href="https://www.nature.com/articles/s41467-020-18321-y" rel="noopener">forest study in central Africa</a>, the share of variation explained fell from 0.53 to 0.14. But a <a href="https://doi.org/10.1016/j.ecoinf.2022.101665" rel="noopener">2022 paper</a> found that blocks can mislead too. They came closest to the truth only when the samples were strongly clustered and much of the map was far from them. Report the block size and the distance, and let the reader judge.</p>
-      <p>Our block test has limits too. It covers the trees, not the neural network that makes up 70% of our map. It is not a test on undiscovered deposits, and "yes" here means an anomalous rock sample, not a deposit.</p>
+      <p>Our block test has limits too. The map itself averages twelve of these models, each with the coordinates turned to another angle, because trees leave straight edges on a map. On blocks, the average scored about the same as one model. It is not a test on undiscovered deposits, and "yes" here means an anomalous rock sample, not a deposit.</p>
 
       <p>Shuffle the blocks into groups several times, not once. Nine shuffles of our 50 km blocks gave gold scores from 0.53 to 0.57. Score each test alone and average the scores. Pooling all predictions into one score can <a href="https://link.springer.com/article/10.1007/s10618-018-00607-x" rel="noopener">push it too low</a>.</p>
 
@@ -320,7 +321,7 @@ print(len(grid), "cells saved")</code></pre>
     <div class="faqs" style="max-width:52rem;margin-top:1.4rem">
       <details class="faq"><summary>Does a score of 0.8 mean an 80% chance of a deposit? {{icon:plus}}</summary><div class="faq__a"><p>No. Most models give a rank, not a true probability. If the training set had one "no" for each "yes", the scores come out far too high, because real deposits are rare. Use the order of the cells, or correct the scores against held-back ground first (this is called calibration).</p></div></details>
       <details class="faq"><summary>Should I give the model the coordinates? {{icon:plus}}</summary><div class="faq__a"><p>Test it both ways, on blocks. Coordinates let a model memorise neighbourhoods. In our Quebec test on 50 km blocks they made no difference for gold (0.57 with them, 0.57 without). If the map is for ground far from your data, leave them out.</p></div></details>
-      <details class="faq"><summary>Is deep learning better than random forest or boosted trees? {{icon:plus}}</summary><div class="faq__a"><p>Not by default. In our Quebec work the neural network scored lower than the trees on the random test, though we trained it only briefly. We have not tested it on blocks. Try trees first, and keep the network only if it wins on blocks.</p></div></details>
+      <details class="faq"><summary>Is deep learning better than random forest or boosted trees? {{icon:plus}}</summary><div class="faq__a"><p>Not by default. In our Quebec work the neural network scored lower than the trees on the random test, though we trained it only briefly. We never tested it on blocks, and our current map uses the trees alone. Try trees first, and keep the network only if it wins on blocks.</p></div></details>
       <details class="faq"><summary>Is mineral potential mapping the same thing? {{icon:plus}}</summary><div class="faq__a"><p>In practice, yes. Mineral potential mapping, mineral prospectivity mapping and prospectivity modelling are used for the same kind of work. None of them is a resource estimate.</p></div></details>
     </div>
   </div>
@@ -332,7 +333,7 @@ print(len(grid), "cells saved")</code></pre>
       <h2>Want a map for your ground, tested on blocks?</h2>
       <p>Tell us where, which commodities and what data you hold. We will tell you what a model could and could not do there.</p>
       <div class="btn-row">
-        <a class="btn btn--primary" href="/contact/?service=prospectivity">Ask about a map for your ground {{icon:arrow}}</a>
+        <a class="btn btn--primary" href="/services/mineral-prospectivity-mapping/">See our mapping service {{icon:arrow}}</a>
         <a class="btn btn--ghost" href="/products/mineral-prospectivity/">Try the Quebec map</a>
       </div>
     </div>
