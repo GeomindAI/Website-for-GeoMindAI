@@ -5,17 +5,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How We Built a Quebec Mineral Prospectivity Map | GeoMind AI</title>
-<meta name="description" content="How the Quebec prospectivity model was built from public data: 434,850 rock samples, two models, 1.1 million grid cells, and an honest look at its scores.">
+<meta name="description" content="How we built a mineral prospectivity map of Quebec with machine learning: 434,850 public rock samples, two models, and what a harder test did to the scores.">
 <link rel="canonical" href="https://geomindai.com/blog/quebec-prospectivity-model/">
 
 <meta name="theme-color" content="#0b1012">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2025-01-27">
-<meta property="article:modified_time" content="2026-12-25">
+<meta property="article:modified_time" content="2026-12-30">
 <meta property="og:site_name" content="GeoMind AI">
 <meta property="og:title" content="How We Built a Quebec Mineral Prospectivity Map">
-<meta property="og:description" content="How the Quebec prospectivity model was built from public data: 434,850 rock samples, two models, 1.1 million grid cells, and an honest look at its scores.">
+<meta property="og:description" content="How we built a mineral prospectivity map of Quebec with machine learning: 434,850 public rock samples, two models, and what a harder test did to the scores.">
 <meta property="og:url" content="https://geomindai.com/blog/quebec-prospectivity-model/">
 <meta property="og:image" content="https://geomindai.com/assets/images/og-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="/styles/site.css?v=596d8dab">
 <script>document.documentElement.classList.add('js')</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://geomindai.com/#organization","name":"GeoMind AI","legalName":"GEOMINDAI","url":"https://geomindai.com/","logo":"https://geomindai.com/assets/images/logo-512.png","foundingDate":"2025-01-29","description":"Geoscience data and AI practice: drill database health checks, QA/QC management, historic data recovery, mineral prospectivity mapping and AI setup for exploration teams.","founder":{"@id":"https://geomindai.com/about/#rami-haider"}},{"@type":"WebPage","@id":"https://geomindai.com/blog/quebec-prospectivity-model/#webpage","url":"https://geomindai.com/blog/quebec-prospectivity-model/","name":"How We Built a Quebec Mineral Prospectivity Map | GeoMind AI","description":"How the Quebec prospectivity model was built from public data: 434,850 rock samples, two models, 1.1 million grid cells, and an honest look at its scores.","isPartOf":{"@id":"https://geomindai.com/#website"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://geomindai.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://geomindai.com/blog/"},{"@type":"ListItem","position":3,"name":"Quebec prospectivity model","item":"https://geomindai.com/blog/quebec-prospectivity-model/"}]},{"@type":"Person","@id":"https://geomindai.com/about/#rami-haider","name":"Rami Haider","alternateName":"Rami Abou-Shamalah","honorificSuffix":"P.Geo.","jobTitle":"Founder","worksFor":{"@id":"https://geomindai.com/#organization"},"url":"https://geomindai.com/about/","sameAs":["https://www.linkedin.com/in/ramihaider/","https://ramihaider.me"]},{"@type":"BlogPosting","headline":"How We Built a Quebec Mineral Prospectivity Map","description":"How the Quebec prospectivity model was built from public data: 434,850 rock samples, two models, 1.1 million grid cells, and an honest look at its scores.","datePublished":"2025-01-27","dateModified":"2026-12-25","author":{"@id":"https://geomindai.com/about/#rami-haider"},"publisher":{"@id":"https://geomindai.com/#organization"},"mainEntityOfPage":{"@id":"https://geomindai.com/blog/quebec-prospectivity-model/#webpage"},"image":"https://geomindai.com/assets/images/og-card.jpg","inLanguage":"en"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://geomindai.com/#organization","name":"GeoMind AI","legalName":"GEOMINDAI","url":"https://geomindai.com/","logo":"https://geomindai.com/assets/images/logo-512.png","foundingDate":"2025-01-29","description":"Geoscience data and AI practice: drill database health checks, QA/QC management, historic data recovery, mineral prospectivity mapping and AI setup for exploration teams.","founder":{"@id":"https://geomindai.com/about/#rami-haider"}},{"@type":"WebPage","@id":"https://geomindai.com/blog/quebec-prospectivity-model/#webpage","url":"https://geomindai.com/blog/quebec-prospectivity-model/","name":"How We Built a Quebec Mineral Prospectivity Map | GeoMind AI","description":"How we built a mineral prospectivity map of Quebec with machine learning: 434,850 public rock samples, two models, and what a harder test did to the scores.","isPartOf":{"@id":"https://geomindai.com/#website"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://geomindai.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://geomindai.com/blog/"},{"@type":"ListItem","position":3,"name":"Quebec prospectivity model","item":"https://geomindai.com/blog/quebec-prospectivity-model/"}]},{"@type":"Person","@id":"https://geomindai.com/about/#rami-haider","name":"Rami Haider","alternateName":"Rami Abou-Shamalah","honorificSuffix":"P.Geo.","jobTitle":"Founder","worksFor":{"@id":"https://geomindai.com/#organization"},"url":"https://geomindai.com/about/","sameAs":["https://www.linkedin.com/in/ramihaider/","https://ramihaider.me"]},{"@type":"BlogPosting","headline":"How We Built a Quebec Mineral Prospectivity Map","description":"How we built a mineral prospectivity map of Quebec with machine learning: 434,850 public rock samples, two models, and what a harder test did to the scores.","datePublished":"2025-01-27","dateModified":"2026-12-30","author":{"@id":"https://geomindai.com/about/#rami-haider"},"publisher":{"@id":"https://geomindai.com/#organization"},"mainEntityOfPage":{"@id":"https://geomindai.com/blog/quebec-prospectivity-model/#webpage"},"image":"https://geomindai.com/assets/images/og-card.jpg","inLanguage":"en"}]}</script>
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
@@ -102,7 +102,7 @@
     <p class="eyebrow">Machine learning</p>
     <h1>How we built a <em>Quebec prospectivity map</em></h1>
     <p class="lead">Could a model learn from public rock samples where to look next? This is what went in, what came out, and why the simpler model won.</p>
-    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; First published January 27, 2025 &middot; Rewritten December 25, 2026</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; First published January 27, 2025 &middot; Updated December 30, 2026 with a harder test</p>
   </div>
 </section>
 
@@ -114,14 +114,14 @@
 
       <h2>What went in</h2>
       <ul>
-        <li><b>434,850 rock samples</b>, each marked anomalous or not for gold, silver, copper, cobalt and nickel.</li>
+        <li><b>434,850 rock samples</b>, each marked anomalous or not for gold, silver, copper, cobalt and nickel. Many were never analysed for all five. We come back to that below.</li>
         <li><b>Geology at each point:</b> rock type, stratigraphic unit, distance to the nearest fault and to the nearest contact.</li>
         <li><b>A magnetic picture of each point:</b> a 5 km window of the airborne magnetic map around it.</li>
       </ul>
-      <p>"Anomalous" needs a line. We used 100 ppb for gold, 1 ppm for silver, 500 ppm for copper, 100 ppm for cobalt and 300 ppm for nickel. Only 2 to 4% of the samples pass it, depending on the metal, and that makes the problem hard: a model that always says "no" is right most of the time and useless.</p>
+      <p>"Anomalous" needs a line. We used 100 ppb for gold, 1 ppm for silver, 500 ppm for copper, 100 ppm for cobalt and 300 ppm for nickel. Only 2 to 4% of the training samples pass it, depending on the metal, and that makes the problem hard: a model that always says "no" is right most of the time and useless.</p>
 
       <h2>Two models</h2>
-      <p>The first is a neural network that reads the magnetic picture together with the geology. The second is a set of gradient-boosted trees, one per metal, that uses the geology alone.</p>
+      <p>The first is a neural network that reads the magnetic picture together with the geology. The second is a set of gradient-boosted trees, one per metal, that uses the geology and the position of each point.</p>
       <p>Both scored 1,106,972 cells of a 1 km grid. The map combines them, 70% from the network and 30% from the trees. We set those weights before we knew which model was better.</p>
     </div>
     <figure style="margin:2.4rem 0; max-width:34rem">
@@ -134,7 +134,25 @@
       <p>That is a fair result with an unfair cause. The network was trained for one full pass over the data, on a laptop, at about three hours a pass. It may have improved with more. But the lesson holds: <b>try the simple model first</b>. If we built the map again, the trees would carry more of the weight.</p>
 
       <h2>Why the scores flatter the model</h2>
-      <p>The held-back samples were picked at random, so many of them sit close to samples the model had already seen. Neighbouring rocks look alike, which makes the test easier than real exploration. A stricter test holds back whole blocks of ground. We did not do that here, and we would for a paid map.</p>
+      <p>The held-back samples were picked at random, so many of them sit close to samples the model had already seen. Neighbouring rocks look alike, which makes the test easier than real exploration. A stricter test holds back whole blocks of ground, so we ran one.</p>
+      <h2>The harder test</h2>
+      <p>In December 2026 we first repaired a mistake. In Quebec's shapefiles, a 0 means that <a href="https://gq.mines.gouv.qc.ca/documentation_en/additional_information/geochemistry/" rel="noopener">nobody analysed that element</a>. In 2025 we read it as a low result. For gold, 55% of our "no" samples had never been analysed for gold. The table uses only samples that were.</p>
+      <p>Then we cut Quebec into squares of 50 km and split the squares that hold samples into five groups. The trees learned from four groups and were scored on the fifth, five times over. The settings were close to those of the published model.</p>
+      <div class="table-wrap">
+        <table class="table table--fit table--article">
+          <thead><tr><th>Metal</th><th>AUC, random test</th><th>AUC, whole 50 km blocks</th></tr></thead>
+          <tbody>
+            <tr><th>Gold</th><td class="num">0.86</td><td class="num">0.57</td></tr>
+            <tr><th>Silver</th><td class="num">0.80</td><td class="num">0.61</td></tr>
+            <tr><th>Copper</th><td class="num">0.84</td><td class="num">0.70</td></tr>
+            <tr><th>Cobalt</th><td class="num">0.90</td><td class="num">0.82</td></tr>
+            <tr><th>Nickel</th><td class="num">0.93</td><td class="num">0.83</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1.2rem">Same data, same method, a very different answer. The model learned something real about nickel and cobalt, which follow certain rock types across the province. For gold, most of the high score came from knowing where the samples were: the coordinates alone, with no geology at all, scored 0.85 on the random test. On new ground, gold is close to a coin toss.</p>
+      <p>The map on this site still comes from the 2025 training, and it is 70% neural network, which we have not tested on blocks. Read its nickel and cobalt layers with some trust, and its gold and silver layers with little.</p>
+      <p>The full method, the numbers for other block sizes, and a data file with code to repeat it are in <a href="/blog/mineral-prospectivity-mapping-machine-learning/">our guide to mineral prospectivity mapping using machine learning</a>.</p>
       <p>Samples also follow people. They cluster along roads, on claims and around known showings, so the model knows explored belts best.</p>
 
       <h2>What it is good for</h2>
@@ -155,7 +173,7 @@
     </div>
   </div>
 </section>
-<section class="section section--tight"><div class="wrap"><h2 class="posts__head">Read next</h2><div class="posts"><a class="post" href="/blog/ai-core-logging/"><div><h3>AI Core Logging: What It Does, How to Test It</h3><p>What software can log today, how it scored on new core, and how to test it on yours.</p></div><div class="post__meta"><span>Dec 28, 2026</span></div></a><a class="post" href="/blog/ai-in-geology/"><div><h3>AI in Geology: What It Really Does Today</h3><p>What it really does today, field by field, with a published example for each.</p></div><div class="post__meta"><span>Dec 26, 2026</span></div></a><a class="post" href="/blog/ai-in-mineral-exploration/"><div><h3>AI in Mineral Exploration: What Is Proven?</h3><p>What is proven, what is a claim, and ten questions to ask before you pay.</p></div><div class="post__meta"><span>Dec 26, 2026</span></div></a></div></div></section>
+<section class="section section--tight"><div class="wrap"><h2 class="posts__head">Read next</h2><div class="posts"><a class="post" href="/blog/ai-consultants-mineral-exploration/"><div><h3>AI Consultants in Mineral Exploration: 24 Compared</h3><p>Six kinds of help, 24 firms, the printed prices, and what to put in the contract.</p></div><div class="post__meta"><span>Dec 30, 2026</span></div></a><a class="post" href="/blog/ai-core-logging/"><div><h3>AI Core Logging: What It Does, How to Test It</h3><p>What software can log today, how it scored on new core, and how to test it on yours.</p></div><div class="post__meta"><span>Dec 28, 2026</span></div></a><a class="post" href="/blog/ai-in-geology/"><div><h3>AI in Geology: What It Really Does Today</h3><p>What it really does today, field by field, with a published example for each.</p></div><div class="post__meta"><span>Dec 26, 2026</span></div></a></div></div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
