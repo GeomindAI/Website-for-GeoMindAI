@@ -1,20 +1,20 @@
 ---
 url: /for/geophysics-contractors/
-title: Geophysics Contractor Software: QC, Grids, Reports | GeoMind AI
-description: Daily field checks, survey reports, old grids and databases brought together, and exports in the format your client asks for. Small tools your firm owns.
+title: Geophysical Survey Software: QC, Grids, Reports | GeoMind AI
+description: Geophysical survey software built on your files: daily QC, survey reports, old grids merged, client export formats. Free SEG-Y and GRD viewers. Source code included.
 crumb: Geophysics contractors
 nav: services
 schema: service
 service_name: Data tools for geophysics contractors
 service_type: Custom software and data services for geophysical surveys
-guides: grd-file-converter,oasis-montaj-price,python-for-geologists,nad27-to-nad83
+guides: segy-viewer,grd-file-converter,oasis-montaj-price,python-for-geologists,nad27-to-nad83
 ---
 <section class="page-hero">
   <div class="wrap">
     {{breadcrumb}}
     <p class="eyebrow">For geophysics contractors</p>
-    <h1>The survey is done. <em>Why is the report still open?</em></h1>
-    <p class="lead">Your client pays for readings, maps and a report, and wants them soon. Much of the work between the last line and the final file is the same on every job. We build the tools that do that part, on your files, your way.</p>
+    <h1>Geophysical survey software, <em>built on your own files</em></h1>
+    <p class="lead">The survey is done. Why is the report still open? Your client pays for readings, maps and a report, and wants them soon. Much of the work between the last line and the final file is the same on every job. We build the tools that do that part, on your files, your way.</p>
     <ul class="keyfacts">
       <li>{{icon:clock}} The daily check in minutes</li>
       <li>{{icon:layers}} Works beside the software you have</li>
@@ -28,18 +28,46 @@ guides: grd-file-converter,oasis-montaj-price,python-for-geologists,nad27-to-nad
   </div>
 </section>
 
-<section class="section" id="free">
+<section class="section">
+  <div class="wrap split split--top">
+    <div class="reveal">
+      <p class="eyebrow">In short</p>
+      <h2>What do we do for <em>geophysics contractors?</em></h2>
+      <p class="lead" style="margin-top:1.1rem">We write small programs that check, sort, draw and export survey data, for a fixed price. They work beside the processing software you already have. A former survey geophysicist builds them, and your firm owns the code.</p>
+      <h3 style="margin:2rem 0 .8rem">Processing software does the science. The rest is done by hand.</h3>
+      <p>Big programs grid, filter and invert. They do not know your block, your line numbers, your report layout or what this client wants in column seven. So somebody copies, renames and checks by eye, on every survey, often in the evening.</p>
+    </div>
+    <ul class="ticks reveal">
+      <li>{{icon:check}}<span><b>Field data checked late.</b> A bad line is found after the crew has left the block.</span></li>
+      <li>{{icon:check}}<span><b>Reports built from the last report.</b> Old numbers and an old client name stay in by mistake.</span></li>
+      <li>{{icon:check}}<span><b>Old surveys nobody can combine.</b> Three contractors, two datums, and grids without a note about either.</span></li>
+      <li>{{icon:check}}<span><b>An export made by hand.</b> Column names, units and null values changed line by line before each delivery.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--alt" id="free">
   <div class="wrap">
     <div class="section__head reveal">
       <p class="eyebrow">Free, today</p>
       <h2>Tools that open <em>the files you live in</em></h2>
-      <p class="lead">The first two run in your browser. No account, and nothing is uploaded, so client data stays on your computer.</p>
+      <p class="lead">All but the NAD27 guide run in your browser. No account, and nothing is uploaded, so client data stays on your computer.</p>
     </div>
     <div class="grid grid--3">
       <a class="card reveal" href="/blog/grd-file-converter/">
         <span class="card__icon">{{icon:map}}</span>
         <h3>GRD file converter</h3>
         <p>A .grd can be a Geosoft, a Surfer or a GMT grid. This page says which one it is. It shows Geosoft, Surfer and older GMT grids, and saves them as GeoTIFF for QGIS or ArcGIS.</p>
+      </a>
+      <a class="card reveal" href="/blog/segy-viewer/">
+        <span class="card__icon">{{icon:chart}}</span>
+        <h3>SEG-Y viewer</h3>
+        <p>Open a .sgy or .segy file. See the section and every header, find what is wrong with it, and save the track line and the trace headers as CSV.</p>
+      </a>
+      <a class="card reveal" href="/blog/las-file-viewer/">
+        <span class="card__icon">{{icon:layers}}</span>
+        <h3>LAS file viewer</h3>
+        <p>Borehole logs by depth, wells side by side, mistakes in the file listed. Save a PDF, an Excel file or a clean LAS 2.0.</p>
       </a>
       <a class="card reveal" href="/blog/3d-drill-hole-viewer/">
         <span class="card__icon">{{icon:target}}</span>
@@ -51,11 +79,16 @@ guides: grd-file-converter,oasis-montaj-price,python-for-geologists,nad27-to-nad
         <h3>NAD27 to NAD83</h3>
         <p>Why two maps of the same survey can sit 200 metres apart in Canada, and how to convert old coordinates without making it worse.</p>
       </a>
+      <a class="card reveal" href="/blog/geology-file-types/">
+        <span class="card__icon">{{icon:file}}</span>
+        <h3>What is this file?</h3>
+        <p>Drop in a file with an ending nobody knows, such as .dt1, .sg2 or .grd. The page says what it probably is and which programs open it.</p>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="section section--alt" id="jobs">
+<section class="section" id="jobs">
   <div class="wrap">
     <div class="section__head reveal">
       <p class="eyebrow">What we build</p>
@@ -83,10 +116,24 @@ guides: grd-file-converter,oasis-montaj-price,python-for-geologists,nad27-to-nad
         <p>Governments and large clients each have their own template. You send it to us once. After that, the export and its check run by themselves, and nobody renames columns the night before the deadline.</p>
       </div>
     </div>
+    <div class="table-wrap reveal" style="margin-top:2.5rem">
+      <table class="table table--wide">
+        <thead><tr><th>Free tool</th><th>What it does today</th><th>A version for your firm could be</th></tr></thead>
+        <tbody>
+          <tr><th><a href="/blog/segy-viewer/">SEG-Y viewer</a></th><td>Opens one file, lists wrong headers, draws the section</td><td>A check of a whole folder, with one page of problems for each day</td></tr>
+          <tr><th><a href="/blog/grd-file-converter/">GRD file converter</a></th><td>Shows one Geosoft, Surfer or older GMT grid and saves GeoTIFF</td><td>A run over the whole archive: every grid listed, with its projection and unit</td></tr>
+          <tr><th><a href="/blog/3d-drill-hole-viewer/">3D drill hole viewer</a></th><td>Shows holes in 3D, coloured by any reading, in one file for the client</td><td>A viewer with your logo and the layers you deliver</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note reveal" style="margin-top:2rem; max-width:50rem">
+      <h3>When we would say no</h3>
+      <p>A finished product already does the job: see <a href="/blog/free-geology-software/">free geology software</a> and the <a href="/blog/oasis-montaj-price/">Oasis montaj guide</a>. You need inversion, or an opinion on an anomaly: that is work for a geophysicist, and not for our tools. Or the job comes back once a year and takes an hour.</p>
+    </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section section--alt">
   <div class="wrap">
     <div class="section__head reveal">
       <p class="eyebrow">How it goes</p>
@@ -105,13 +152,50 @@ guides: grd-file-converter,oasis-montaj-price,python-for-geologists,nad27-to-nad
   </div>
 </section>
 
+<section class="section" id="who">
+  <div class="wrap split split--wide-right split--top">
+    <div class="reveal">
+      <div class="founder__photo">
+        <img src="/assets/images/rami-haider.webp" alt="Rami Haider, P.Geo., founder of GeoMind AI" width="704" height="774" loading="lazy">
+        <div class="founder__tag"><b>Rami Haider, P.Geo.</b><span>Geologist and data scientist</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Who does the work</p>
+      <h2>A developer who has <em>processed survey data</em></h2>
+      <p class="lead" style="margin-top:1.1rem">GeoMind AI is a one-person firm. The person who hears your problem is the person who writes the tool.</p>
+      <ul class="creds">
+        <li>{{icon:chart}}<span><b>Airborne geophysics</b><span>Two years as a geophysicist at Sander Geophysics, processing and quality-controlling airborne survey data.</span></span></li>
+        <li>{{icon:code}}<span><b>Software that went into use</b><span>Built a machine-learning tool at Sander Geophysics that went into production processing. He has also worked as a senior computer-vision developer at an AI start-up.</span></span></li>
+        <li>{{icon:database}}<span><b>Drill databases</b><span>Drill databases and their QA/QC are his daily work. Earlier he supported exploration companies using MX Deposit and Imago at Seequent.</span></span></li>
+        <li>{{icon:compass}}<span><b>Field geology</b><span>Mapping, prospecting, core logging and sample QA/QC on gold projects in northern Ontario.</span></span></li>
+        <li>{{icon:cap}}<span><b>Education</b><span>Master of Applied Data Science, University of Michigan (finished December 2026). BSc in Geology with a minor in Applied Mathematics, Western University.</span></span></li>
+        <li>{{icon:award}}<span><b>Professional geoscientist</b><span>P.Geo., Professional Geoscientists Ontario. Listed on the PGO register as Rami Abou-Shamalah.</span></span></li>
+      </ul>
+      <div class="btn-row"><a class="btn btn--ghost" href="/about/">More about Rami {{icon:arrow}}</a></div>
+    </div>
+  </div>
+</section>
+
 <section class="section section--alt">
   <div class="wrap">
     <div class="section__head reveal">
       <p class="eyebrow">Questions</p>
-      <h2>Common questions</h2>
+      <h2>Before you ask for a quote</h2>
     </div>
     <div class="faqs reveal">
+      <details class="faq">
+        <summary>What does a tool like this cost? {{icon:plus}}</summary>
+        <div class="faq__a"><p>It depends on how many kinds of files go in, what comes out, and how many people use it. We write one page of scope and one fixed price before any work starts.</p></div>
+      </details>
+      <details class="faq">
+        <summary>What do you need from us to start? {{icon:plus}}</summary>
+        <div class="faq__a"><p>The files of one survey you already finished, the result you delivered, and the name of the person who does the job today. If the data is confidential, the agreement comes first.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Which survey methods do the tools cover? {{icon:plus}}</summary>
+        <div class="faq__a"><p>The checks work on lines, stations, times and positions, so the method matters less than the file. Rami's own processing work was in airborne surveys. For other methods, your geophysicist tells us which limits count, and we test against a survey you trust.</p></div>
+      </details>
       <details class="faq">
         <summary>We use Oasis montaj. Do we have to change? {{icon:plus}}</summary>
         <div class="faq__a"><p>No. The tools read and write the files you already exchange, such as grids, XYZ and CSV. What the program costs, and which parts of the work free tools can do, is in our <a href="/blog/oasis-montaj-price/">Oasis montaj guide</a>. GeoMind is independent of its maker, Seequent, where Rami has <a href="/about/">worked</a>.</p></div>
@@ -127,6 +211,10 @@ guides: grd-file-converter,oasis-montaj-price,python-for-geologists,nad27-to-nad
       <details class="faq">
         <summary>Our data belongs to our client. {{icon:plus}}</summary>
         <div class="faq__a"><p>Then we agree in writing who may see it before anything is sent. Often a survey that is already public, or an old one with the client's consent, is enough to build and test the tool.</p></div>
+      </details>
+      <details class="faq">
+        <summary>What happens if it breaks after hand-over? {{icon:plus}}</summary>
+        <div class="faq__a"><p>We fix faults in what we built. The warranty period is written into the scope. For changes, you can come back to us, or have your own person make them, which the guide and the source code allow.</p></div>
       </details>
     </div>
   </div>

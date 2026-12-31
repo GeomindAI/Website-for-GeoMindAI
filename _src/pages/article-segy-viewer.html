@@ -1,0 +1,157 @@
+---
+url: /blog/segy-viewer/
+title: SEG-Y Viewer Online: Open SGY Files Free | GeoMind AI
+description: Free SEG-Y viewer online. Open a .sgy or .segy file in your browser, see the section and every header, find problems, and save CSV and PNG. No upload.
+crumb: SEG-Y viewer
+nav: blog
+schema: article
+topic: tools
+order: 13
+card: Free SEG-Y Viewer
+short: Open a .sgy file. See the section, the headers and what is wrong.
+next: grd-file-converter,las-file-viewer,geology-file-types
+published: 2026-12-31
+updated: 2026-12-31
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Free tool</p>
+    <h1>SEG-Y viewer online: <em>open a .sgy file in your browser</em></h1>
+    <p class="lead">This SEG-Y viewer opens .sgy and .segy files without a program and without an upload. See the section, read every header, find what is wrong, and save the headers, the track line and the picture.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 31, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc calc--wide" id="sy">
+      <h2>Open a SEG-Y file</h2>
+      <div class="dc__drop" id="sy-drop">
+        <input type="file" id="sy-input" aria-label="Choose a SEG-Y file"><label class="btn btn--primary" for="sy-input">Choose a file</label>
+        <p>or drop a .sgy or .segy file here. It stays on your computer.</p>
+        <button class="bv__link" type="button" id="sy-example">Show the made-up example</button>
+      </div>
+      <details class="bv__more" id="sy-opts"><summary><b>Reading options</b>, for files with a wrong header</summary>
+        <div class="bv__bar" style="margin-top:.7rem">
+          <label>Sample format<select id="sy-fmt"><option value="">As the file says</option><option value="1">1: IBM float, 4 bytes</option><option value="5">5: IEEE float, 4 bytes</option><option value="3">3: integer, 2 bytes</option><option value="2">2: integer, 4 bytes</option><option value="8">8: integer, 1 byte</option><option value="7">7: integer, 3 bytes</option><option value="6">6: IEEE float, 8 bytes</option></select></label>
+          <label>Byte order<select id="sy-ord"><option value="">Find it</option><option value="big">Big-endian</option><option value="little">Little-endian</option></select></label>
+        </div>
+      </details>
+      <div class="calc__out" id="sy-msg" aria-live="polite"></div>
+      <div class="calc__out" id="sy-app" hidden>
+        <p id="sy-what" style="overflow-wrap:anywhere"></p>
+        <div class="dc__stats bv__stats" id="sy-stats"></div>
+        <h3>What to check in this file</h3>
+        <ul class="lv__checks" id="sy-checks"></ul>
+        <h3 style="margin-top:1.6rem">Section</h3>
+        <div class="bv__bar" style="margin-top:.8rem">
+          <label>First trace<input id="sy-from" type="number" min="1" inputmode="numeric"></label>
+          <label>Last trace<input id="sy-to" type="number" min="1" inputmode="numeric"></label>
+          <label>Colours<select id="sy-pal"><option value="grey">Grey</option><option value="red">Red, white, blue</option></select></label>
+          <label>Contrast<select id="sy-clip"><option value="99">Normal</option><option value="96">Strong</option><option value="90">Very strong</option><option value="100">None, full range</option></select></label>
+        </div>
+        <p class="bv__ticks"><label><input type="checkbox" id="sy-bal"> Make all traces equally strong (picture only)</label></p>
+        <div id="sy-fig" style="position:relative;margin-top:.8rem"><canvas id="sy-cv" role="img" aria-label="Picture of the seismic traces" style="display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius-sm);cursor:crosshair"></canvas><div id="sy-mk" hidden style="position:absolute;width:0;border-left:2px solid #f2c462;pointer-events:none"></div></div>
+        <p class="caption" id="sy-cap" aria-live="polite"></p>
+        <h3 style="margin-top:1.6rem">Headers of one trace</h3>
+        <div class="bv__nav"><label>Trace <input id="sy-tr" type="number" min="1" inputmode="numeric" style="width:7.5rem;min-height:2.6rem;padding:.4rem .6rem;border:1px solid var(--line-2);border-radius:8px;background:#131c20;color:var(--text);font-family:inherit"></label><button class="bv__link" type="button" id="sy-prev">Previous</button><button class="bv__link" type="button" id="sy-nxt">Next</button><label><input type="checkbox" id="sy-all"> Show empty fields too</label></div>
+        <p id="sy-tx" aria-live="polite"></p>
+        <div class="bv__scroll" id="sy-th" tabindex="0" role="region" aria-label="Trace header"></div>
+        <details class="bv__more"><summary><b>Text header</b>, the 40 lines at the start</summary><pre class="code" style="max-height:30rem;overflow:auto"><code id="sy-text"></code></pre></details>
+        <details class="bv__more"><summary><b>Binary file header</b></summary><div class="bv__scroll" id="sy-bin" tabindex="0" role="region" aria-label="Binary file header"></div></details>
+        <div class="bv__save">
+          <h3>Save</h3>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="button" id="sy-png">Section as PNG</button>
+            <button class="btn btn--ghost" type="button" id="sy-hcsv">Trace headers as CSV</button>
+            <button class="btn btn--ghost" type="button" id="sy-smp">Samples as CSV</button>
+            <button class="btn btn--ghost" type="button" id="sy-tsav">Text header as TXT</button>
+          </div>
+          <div class="bv__bar" style="margin-top:1.1rem;max-width:30rem;align-items:end"><label>Track line from<select id="sy-xy"><option value="73">Source, bytes 73 and 77</option><option value="81">Receiver, bytes 81 and 85</option><option value="181">CDP, bytes 181 and 185</option></select></label><button class="btn btn--ghost" type="button" id="sy-ncsv">Track line as CSV</button></div>
+          <p id="sy-done" aria-live="polite"></p>
+        </div>
+        <div class="note bv__next" id="sy-next" hidden>
+          <h3>One line opened, a hard drive to go?</h3>
+          <p>We build tools that read a whole folder of survey files, list what is in each one, and write them out the way your client wants them.</p>
+          <p><a class="link-arrow" href="/for/geophysics-contractors/">See how it works</a> &nbsp; <a class="link-arrow" href="/contact/?service=custom">Ask about your files</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="caption">The line shown is made up and describes no real place. Your file is read by your own browser, piece by piece, and nothing is sent to us. This is a viewer: it does not process or interpret the data.</p>
+
+      <h2>The short answer</h2>
+      <p>A .sgy or .segy file holds seismic, sub-bottom or radar traces in SEG-Y, the exchange format of the Society of Exploration Geophysicists. It is not a text file, so Notepad shows noise. To look at one, drop it on the viewer above. To interpret it, use a full program such as <a href="https://dgbes.com/software/opendtect" rel="noopener">OpendTect</a>, or <a href="https://plugins.qgis.org/plugins/SeisPlotPy/" rel="noopener">SeisPlotPy</a> inside QGIS for 2D lines. To work with many files, use Python with <a href="https://github.com/equinor/segyio" rel="noopener">segyio</a> or <a href="https://docs.obspy.org/packages/obspy.io.segy.html" rel="noopener">ObsPy</a>.</p>
+
+      <h2>What is inside a SEG-Y file?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Part</th><th>What it holds</th></tr></thead>
+        <tbody>
+          <tr><th>Text header<br><small class="muted">3,200 bytes</small></th><td>40 lines of 80 characters for people to read: client, line, area, processing. Often in EBCDIC, an old IBM code</td></tr>
+          <tr><th>Binary header<br><small class="muted">400 bytes</small></th><td>The numbers a program needs: sample interval, samples per trace, sample format</td></tr>
+          <tr><th>Extra text headers<br><small class="muted">3,200 bytes each</small></th><td>Optional since revision 1. The place for the coordinate system and the processing history</td></tr>
+          <tr><th>Trace header<br><small class="muted">240 bytes, before each trace</small></th><td>Trace number, shot, date, coordinates and dozens of other fields. Many are left at zero</td></tr>
+          <tr><th>Trace data</th><td>The samples, one after the other, in the format the binary header names</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <p>The layout is public. The first version is from 1975, <a href="https://web.archive.org/web/2020/https://seg.org/Portals/0/SEG/News%20and%20Resources/Technical%20Standards/seg_y_rev1.pdf" rel="noopener">revision 1</a> is from 2002 and <a href="https://web.archive.org/web/2024/https://library.seg.org/pb-assets/technical-standards/seg_y_rev2_0-mar2017-1686080998003.pdf" rel="noopener">revision 2</a> is from 2017. The viewer reads all three.</p>
+
+      <h2>Where are the coordinates?</h2>
+      <p>Look in bytes 73 to 80 of the trace header for the source, 81 to 88 for the receiver, and 181 to 188 for the CDP. Then read bytes 71 and 72, the <b>scalar</b>. It tells you what to do with the number: a positive scalar multiplies, a negative one divides, and 0 counts as 1.</p>
+      <p>In the made-up line, trace 1 has 5000000 in Source X and a scalar of -10. The position is therefore 500000.0. People who miss the scalar put the line ten or a hundred times too far away. "Track line as CSV" applies the scalar for you, and changes seconds of arc and degrees, minutes and seconds into decimal degrees. You can then open the file in QGIS as a layer of points.</p>
+      <p>No trace header field names the datum or the zone. Look in the text header, and if it is silent, ask the contractor. Old Canadian lines may be in <a href="/blog/nad27-to-nad83/">NAD27</a>.</p>
+
+      <h2>Why does my SEG-Y file not open?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:52rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>What you see</th><th>Likely cause, and what to try</th></tr></thead>
+        <tbody>
+          <tr><th>The program refuses the file</th><td>The bytes are in little-endian order, which only revision 2 allows. The viewer finds the order by itself and tells you</td></tr>
+          <tr><th>The section is pure noise</th><td>Wrong sample format: the header says IBM float and the data is IEEE, or the reverse. Try both under "Reading options"</td></tr>
+          <tr><th>The picture is sheared, or breaks after some traces</th><td>A wrong number of samples, or traces of different length</td></tr>
+          <tr><th>Bytes are left at the end</th><td>The copy was cut off. Compare the file size with the original</td></tr>
+          <tr><th>The text header is unreadable</th><td>The program expects EBCDIC and the text is ASCII, or the reverse. The file is fine. The viewer reads both</td></tr>
+          <tr><th>Every position is zero</th><td>The navigation is in other bytes or in a separate file. The text header sometimes says where</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <h2>What the picture does and does not show</h2>
+      <p>Each column is a trace and each row is a moment. When there are more traces or samples than the picture has room for, the page draws every second, third or tenth trace, and keeps the strongest sample in each row. The line under the picture says when it does this. Choose a shorter range of traces to see all of them.</p>
+      <p>"Contrast" cuts off the strongest values so that weak layers become visible. "Make all traces equally strong" divides each trace by its own average strength. Both change the picture only, never the numbers you save. The vertical scale is time as recorded, not depth. For depth you need a velocity, and that is a decision for your geophysicist.</p>
+
+      <h2>How did we test it?</h2>
+      <p>We compared the viewer with segyio, a separate open-source reader. The files were three boomer lines from Florida lakes, published by the US Geological Survey (<a href="https://pubs.usgs.gov/ds/100/" rel="noopener">Data Series 100</a> and <a href="https://pubs.usgs.gov/ds/582/" rel="noopener">582</a>), and the test files of the segyio project. Those cover both byte orders and most sample formats. The headers and samples agree. Where segyio cannot read a format, we compared with the same data saved in another one.</p>
+      <p>Not read: SEG-D and SEG-2 field files, the raw radar formats of the instrument makers, and the old format code 4, for which you see the headers only. Is your file one of those? Our page on <a href="/blog/geology-file-types/">geology file types</a> names programs that open them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>How large can the file be? {{icon:plus}}</summary><div class="faq__a"><p>The page reads only the parts it needs, so a file larger than your computer's memory can still be opened. The section starts with the first 20,000 traces. The header table holds up to 200,000 traces, and the sample table up to a million values at a time.</p></div></details>
+<details class="faq"><summary>Is my data uploaded? {{icon:plus}}</summary><div class="faq__a"><p>No. You can load this page, disconnect from the internet and then open the file. It still works.</p></div></details>
+<details class="faq"><summary>Can I open a SEG-Y file on a Mac or a phone? {{icon:plus}}</summary><div class="faq__a"><p>Yes. It runs in the browser, so there is nothing to install. On a phone the picture is small, and a computer is better for real work.</p></div></details>
+<details class="faq"><summary>Can I open ground penetrating radar in it? {{icon:plus}}</summary><div class="faq__a"><p>Yes, if it was exported as SEG-Y. The standard writes the sample interval in millionths of a second, which is far too coarse for radar, so radar programs put another unit there. Ask the maker which one, and do not trust the time scale on the picture before you know.</p></div></details>
+<details class="faq"><summary>Can it repair a file? {{icon:plus}}</summary><div class="faq__a"><p>No, it only reads. A wrong header is a small job for a script, as long as somebody knows the right value. Keep the original file, and write the correction into the text header of the copy.</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>A folder of lines and no list?</h2>
+      <p>We build the tool that reads all of them, reports the bad headers and draws the track lines on one map. Your geophysicist does the interpretation.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/for/geophysics-contractors/">For geophysics contractors {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/grd-file-converter/">Next: open a GRD grid</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/segy-view.js}}" defer></script>
