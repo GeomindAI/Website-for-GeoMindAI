@@ -71,7 +71,7 @@ next: mineral-assessment-reports-canada,historic-drill-holes,nad27-to-nad83
       <ol>
         <li><b>Find how the location was made.</b> In Ontario, the COORD_SRC field says so: a detailed company map, a sketch map, GPS and so on. In Quebec, the precision code is "undetermined" for 27% of holes.</li>
         <li><b>Read the datum.</b> Many Ontario holes have UTM coordinates in NAD27, the older Canadian reference. Read as NAD83, they land about 220 m too far south. In Newfoundland and Labrador, the original UTM columns are mixed, so read the Datum field for each hole. See <a href="/blog/nad27-to-nad83/">how to convert NAD27 to NAD83</a>.</li>
-        <li><b>Look for false zeros.</b> Ontario's manual says that a hole drilled due north is written as 360, and that an empty azimuth means a vertical hole. In the shapefile, those empty values can show as 0. Alberta writes missing values as -9999, and Quebec uses a dip of 99 for unknown.</li>
+        <li><b>Look for false zeros.</b> Ontario's manual says that a hole drilled due north is written as 360, and that an empty azimuth means a vertical hole. In the <a href="/blog/geojson-shapefile-geopackage/">shapefile</a>, those empty values can show as 0. Alberta writes missing values as -9999, and Quebec uses a dip of 99 for unknown.</li>
         <li><b>Open the source report</b> and compare the hole number, coordinates, azimuth, dip and length with the log.</li>
         <li><b>Plot it</b> on an air photo and on the old claim map. A collar in a lake is possible (winter drilling), but it needs a reason.</li>
         <li><b>Look for doubles.</b> One hole can appear in two reports under slightly different names.</li>

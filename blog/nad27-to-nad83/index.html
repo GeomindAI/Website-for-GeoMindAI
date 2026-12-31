@@ -213,7 +213,7 @@ B [475607.3, 5369328.0]</code></pre>
         <li><b>Look at the date.</b> A UTM map from before 1990 is very likely NAD27. After that, it can be either.</li>
         <li><b>Test it.</b> Pick three fixed points: a road crossing, a small island, an old shaft. Read their UTM on the map, and compare with a modern map in NAD83. If the old northings are all lower by the amount in the table for your district (about 220 to 230 m in Ontario and Quebec), the map is NAD27.</li>
         <li><b>Use a collar.</b> One casing found and measured by GPS can settle it for a whole program.</li>
-        <li><b>Check that it is UTM at all.</b> A mine grid (such as 10+00E) has no datum. It needs points known in both systems.</li>
+        <li><b>Check that it is UTM at all.</b> A mine grid (such as 10+00E) has no datum. It needs points known in both systems: use the <a href="/blog/mine-grid-to-utm-converter/">mine grid to UTM converter</a>.</li>
       </ol>
       <p>Write the answer in the database: original coordinates, original datum and zone, method, and who decided. It is one of the first things we look for in a <a href="/blog/drill-hole-database-audit/">drill hole database audit</a>.</p>
     </div>

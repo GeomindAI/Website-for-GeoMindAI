@@ -1,0 +1,156 @@
+---
+url: /blog/mine-grid-to-utm-converter/
+title: Convert Mine Grid to UTM: Free Local Grid Tool | GeoMind AI
+description: Convert mine grid to UTM from two or more known points. See rotation, scale and the error at each point, then convert a list of collars and azimuths to CSV.
+crumb: Mine grid to UTM converter
+nav: blog
+schema: article
+topic: tools
+order: 17
+card: Mine Grid to UTM Converter
+short: Type two or more known points. Get your old collars and azimuths in UTM.
+next: nad27-to-nad83,historic-drill-holes,digitize-drill-logs-ai
+published: 2026-12-31
+updated: 2026-12-31
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Free tool</p>
+    <h1>Convert mine grid to UTM: <em>local coordinates, collars and azimuths</em></h1>
+    <p class="lead">To convert a mine grid to UTM you need at least two points known in both systems, and three or more to check the answer. Type them below, then paste your old collars.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 31, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc calc--wide" id="mg">
+      <h2>Local grid to UTM converter</h2>
+      <div class="field" style="margin-bottom:1.1rem"><label for="mg-known">1. Known points <span>(name, mine east, mine north, UTM east, UTM north)</span></label><textarea id="mg-known" spellcheck="false" wrap="off">Shaft, 1000, 2000, 433021.7, 5563095.7
+Post 4, 2200, 1900, 434033.1, 5562444.8
+Hole 12, 2350, 2900, 434635.7, 5563257.4
+Hole 31, 1150, 3050, 433646.3, 5563952.1</textarea></div>
+      <div class="form__two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))">
+        <div class="field"><label for="mg-kind">Method</label><select id="mg-kind"><option value="scale">Shift, rotation, scale</option><option value="rigid">Scale held at 1</option><option value="affine">Affine (3+ points)</option></select></div>
+        <div class="field"><label for="mg-unit">Mine grid unit</label><select id="mg-unit"><option value="m">Metres</option><option value="ft">Feet</option></select></div>
+        <div class="field"><label for="mg-order">Mine columns</label><select id="mg-order"><option value="en">East, north</option><option value="ne">North, east</option></select></div>
+      </div>
+      <div class="calc__out" id="mg-fit" aria-live="polite" style="margin-bottom:1.6rem"></div>
+      <div class="field" style="margin-bottom:1.1rem"><label for="mg-collars">2. Collars <span>(name, mine east, mine north; more columns with a heading line)</span></label><textarea id="mg-collars" spellcheck="false" wrap="off">hole, east, north, elev, azimuth
+OLD-1, 1200, 2150, 312, 0
+OLD-2, 1500, 2400, 315, 90
+OLD-3, 18+00E, 22+50N, 311, 270
+OLD-4, 2100, 2650, 309, 345
+OLD-5, 3900, 2500, 318, 180</textarea></div>
+      <div class="form__two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))">
+        <div class="field"><label for="mg-file">Or open a CSV file</label><input id="mg-file" type="file" accept=".csv,.txt,.tsv"></div>
+        <div class="field"><label for="mg-az">Azimuths in the list are from</label><select id="mg-az"><option value="grid">Mine grid north</option><option value="keep">Another north: leave them</option></select></div>
+      </div>
+      <div id="mg-plan" class="dc__map" style="margin-top:1.3rem"></div>
+      <div class="calc__out" id="mg-out" aria-live="polite"></div>
+      <div class="btn-row dc__save" id="mg-save" hidden>
+        <button class="btn btn--primary" type="button" id="mg-csv">Save as CSV</button>
+        <button class="btn btn--ghost" type="button" id="mg-svg">Save the plan as SVG</button>
+      </div>
+      <div class="note bv__next" id="mg-next" hidden>
+        <h3>No known points, or points that do not agree?</h3>
+        <p>We look for them in the old maps, logs and reports, place the grid, and write down how good the result is for every hole.</p>
+        <p><a class="link-arrow" href="/services/historic-data-recovery/">See historic data recovery</a> &nbsp; <a class="link-arrow" href="/contact/?service=historic">Ask about your grid</a></p>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="caption">The points and holes shown are made up and describe no real mine. Everything runs in your browser, and nothing you type or open is sent to us.</p>
+
+      <h2>How do I convert mine grid to UTM?</h2>
+      <ol>
+        <li><b>Find points that exist in both systems.</b> A shaft, a survey post, a claim post, or an old casing that someone can still measure with GPS. Two is the minimum. Four, spread around the property, is a good target.</li>
+        <li><b>Fit.</b> The tool finds the shift, the rotation and the scale that bring the two lists as close together as possible (least squares).</li>
+        <li><b>Read the misses</b> before you trust the fit. See below.</li>
+        <li><b>Convert the collars</b>, and turn the azimuths by the same rotation.</li>
+      </ol>
+      <p>The result is in the zone and datum of your UTM points. If those are NAD27, so are the new collars. Our page on <a href="/blog/nad27-to-nad83/">NAD27 to NAD83</a> covers the next step. If your list is already in UTM or MTM, use the <a href="/blog/utm-to-lat-long-batch-converter/">UTM, MTM and lat long converter</a>.</p>
+
+      <h2>Which method should I choose?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:56rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Method</th><th>Use it when</th><th>Points to fit, and to check</th></tr></thead>
+        <tbody>
+          <tr><th>Shift, rotation, scale</th><td>Normal choice. The scale also tells you if a unit or a digit is wrong</td><td>2, and 3 to check</td></tr>
+          <tr><th>Scale held at 1</th><td>The mine was surveyed in good metres or feet, and your known points are poor or close together</td><td>2, and 3 to check</td></tr>
+          <tr><th>Affine</th><td>Coordinates were read from a paper map that shrank or stretched more one way than the other</td><td>3, and 4 to check</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <p>The first method is called a similarity transformation. It keeps shapes and right angles. An affine fit can also stretch and skew, so it may bend to agree with a wrong point. A small miss with an affine fit is not proof that the points are good.</p>
+
+      <h2>How do I read the errors?</h2>
+      <ul>
+        <li><b>Miss</b> (the residual) is the distance between a known point and where the fit puts it.</li>
+        <li><b>RMS</b> is the root mean square of the misses: square them, average them, take the root.</li>
+        <li><b>Miss if left out</b> is the more honest number. The fit is made again without that point, and then has to predict it. This is closest to what will happen to your collars.</li>
+      </ul>
+      <p>In the example the RMS is 0.48 m. Left out in turn, the points miss by 0.40 to 1.28 m.</p>
+      <p>Now try it: change the UTM east of Hole 12 from 434635.7 to 434665.7, a 30 m typing mistake. The RMS jumps to 10.92 m, and every point near it looks bad too, because the mistake is shared among them. The tool then tries the fit without each point. Without Hole 12 the RMS falls to 0.23 m, so that is the line to check. Type <code>#</code> in front of a line to leave it out. The tool still shows how far it misses.</p>
+
+      <h2>What can go wrong with a local grid?</h2>
+    </div>
+    <div class="table-wrap" style="max-width:56rem">
+      <table class="table table--fit table--article">
+        <thead><tr><th>Problem</th><th>What you see</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><th>Only two points</th><td>A perfect fit, always, even when one is wrong</td><td>Compare the rotation with the north arrow on the old map. Find a third point</td></tr>
+          <tr><th>One bad point</th><td>All misses grow</td><td>With four or more points, it can be named. With three, it cannot</td></tr>
+          <tr><th>Points close together</th><td>A good RMS that means little</td><td>A 1 m error over 100 m turns the grid by 0.6 degrees, which is 10 m at a distance of 1 km</td></tr>
+          <tr><th>Points on one line</th><td>A mirrored grid looks correct</td><td>Add a point to the side</td></tr>
+          <tr><th>East and north swapped, or a grid that counts west as positive</th><td>The lists fit only as mirror images</td><td>Change the column order, or type W and S, or a minus sign</td></tr>
+          <tr><th>Feet against metres</th><td>A scale near 0.3048 or 3.28</td><td>Choose the right unit, so that the scale comes back to 1</td></tr>
+          <tr><th>Collars outside the known points</th><td>A small error in rotation grows with distance</td><td>Read the line "If every known point may be 1 m off", and find a point on that side</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <h2>Why is the scale not exactly 1?</h2>
+      <p>UTM is a flat map of a curved Earth, so its distances are a little short in the middle of a zone and a little long near the edges. At the <a href="https://geonova.novascotia.ca/sites/default/files/resource-library/NSCRS%20Technical%20Support%200004%20Projections%2029Feb2016.pdf" rel="noopener">central meridian the scale factor is 0.9996</a>: 1,000 m on the ground is 999.6 m in UTM. So a scale from about 0.999 to 1.001 is normal. A scale of 1.01 is not. It means 10 m in every kilometre, and points to a wrong digit, a stretched copy or a wrong unit.</p>
+
+      <h2>Do drill hole azimuths change too?</h2>
+      <p>Yes. An azimuth measured from mine grid north has to be turned by the angle between the two norths. In the example, mine north points to 27.99 degrees in UTM, so a hole drilled to mine grid 345 goes to 12.99 in UTM. Dips do not change.</p>
+      <p>First find out which north the log used. A log can give azimuths from mine north, true north or magnetic north, sometimes in the same program. Turn only the ones from mine north. For the others, choose "leave them" and correct them separately.</p>
+
+      <h2>How are old grid coordinates written?</h2>
+      <p>Old logs often use line and station: <code>10+00E, 5+50N</code> means ten hundreds east and five and a half hundreds north, so 1000 and 550. The tool reads this form. Letters W and S make the number negative. A plus sign with three digits, such as <code>1+250</code>, is read as thousands: 1250. The unit is not in the notation, so it can be feet or metres. The fitted scale will show which.</p>
+
+      <h2>What formula does it use?</h2>
+      <pre class="code"><code>UTM east  = E0 + S x (x cos T + y sin T)
+UTM north = N0 + S x (y cos T - x sin T)</code></pre>
+      <p>Here x and y are the mine coordinates, S is the scale, T is the direction of mine north in UTM, and E0, N0 is the UTM position of the mine grid's zero point. This is the similarity transformation of the <a href="https://cdn.NetBSD.org/pub/pkgsrc/distfiles/epsg-docs-200911/G7-2.pdf" rel="noopener">EPSG guidance note 7, part 2</a> (2009 edition, section 2.3.2.3). We tested the tool with the worked example in that note, a plant grid in Iran, and it gives the same answer to the millimetre. Under the results, "The formula" gives your own numbers for Excel, and the settings for the <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html" rel="noopener">Affine transform tool in QGIS</a>, which scales, then rotates, then shifts. We ran those settings in QGIS 4.2 and got the same points.</p>
+
+      <h2>What to write in the database</h2>
+      <p>Keep the original mine coordinates in their own columns. Beside them, store the UTM values, the zone and datum, the known points used, the RMS, and the date. A collar placed this way should not have the same confidence as one surveyed by GPS, and the next person must be able to see the difference. More on this in <a href="/blog/historic-drill-holes/">using historic drill holes</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>What if I have only one known point? {{icon:plus}}</summary><div class="faq__a"><p>Then the rotation has to come from somewhere else, such as a north arrow or a claim line on the old map. You can make a second point from it: go 1,000 m along mine north on the map and work out its UTM position. Treat the result as approximate.</p></div></details>
+<details class="faq"><summary>Where can I find points known in both systems? {{icon:plus}}</summary><div class="faq__a"><p>Look for old plans that show the mine grid together with claim posts, lot corners, roads or a shaft, and for reports that list a few collars in both systems. In the field, an old casing with a readable tag is the best point of all.</p></div></details>
+<details class="faq"><summary>Does it convert elevations? {{icon:plus}}</summary><div class="faq__a"><p>No. A mine elevation can have its own zero. Find one place with both elevations and apply the difference. Other columns are copied to the CSV unchanged.</p></div></details>
+<details class="faq"><summary>Can the new coordinates be MTM or another metric grid? {{icon:plus}}</summary><div class="faq__a"><p>Yes. Type the MTM coordinates of the known points instead. The method is the same for any flat grid in metres. Only the labels say UTM. Do not use latitude and longitude, because degrees are not a flat grid.</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>A box of logs in an old mine grid?</h2>
+      <p>We turn the logs, maps and assay sheets into tables, place the grid, and keep the source page for every value.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/historic-data-recovery/">See historic data recovery {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/utm-to-lat-long-batch-converter/">UTM to lat long converter</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/coord-tools.js}}" defer></script>

@@ -256,7 +256,7 @@ Kriging: 2.72 variance: 0.69</code></pre>
       </ul>
 
       <h2>Smoothing and declustering</h2>
-      <p><b>Smoothing.</b> Both methods average, so the map is calmer than the ground. High spots come out too low and low spots too high. Using more samples for each block smooths more. If you apply a cut-off grade to a very smooth model, the tonnes and grade above it can be wrong even when the overall average is right.</p>
+      <p><b>Smoothing.</b> Both methods average, so the map is calmer than the ground. High spots come out too low and low spots too high. Using more samples for each block smooths more. If you apply a <a href="/blog/ppm-to-g-t-grade-converter/">cut-off grade</a> to a very smooth model, the tonnes and grade above it can be wrong even when the overall average is right.</p>
       <p><b>Declustering.</b> Kriging handles clusters while it estimates. The plain average of your samples does not. In our example the average is 2.75 g/t. Count the pair A and B as one place and it falls to 2.27 g/t. <a href="https://geostatisticslessons.com/lessons/celldeclustering" rel="noopener">Cell declustering</a> does this for a whole data set. Compare your block model with the declustered average, not with the raw one.</p>
 
       <h2>Kriging vs inverse distance weighting, side by side</h2>
@@ -279,7 +279,7 @@ Kriging: 2.72 variance: 0.69</code></pre>
     <div class="prose" style="margin-top:2.6rem">
       <h2>What neither method can fix</h2>
       <p>Both take your numbers as true. Neither can see a collar in the wrong place, a survey with the wrong north, two samples that overlap, ppb loaded as ppm, or "not assayed" stored as zero. The result will look just as smooth. Neither one knows the geology either: if you mix the vein and the wall rock in one estimate, both will spread the vein grade into the wall.</p>
-      <p>So the order is: clean data, sensible geological domains, equal sample lengths, a decision on the very high grades, then the method. The <a href="https://geostatisticslessons.com/lessons/introkrigingplan" rel="noopener">University of Alberta lesson on kriging plans</a> says the same: these steps matter more than the kriging settings. Our guide to a <a href="/blog/drill-hole-database-audit/">drill hole database audit</a> covers the first one. In a public resource estimate, the Qualified Person (Competent Person under JORC) chooses the method and must be able to defend it.</p>
+      <p>So the order is: clean data, sensible geological domains, equal sample lengths, a decision on the very high grades, then the method. The <a href="https://geostatisticslessons.com/lessons/introkrigingplan" rel="noopener">University of Alberta lesson on kriging plans</a> says the same: these steps matter more than the kriging settings. Our guide to a <a href="/blog/drill-hole-database-audit/">drill hole database audit</a> covers the first one. In a public resource estimate, the Qualified Person (Competent Person under <a href="/blog/jorc-table-1/">JORC</a>) chooses the method and must be able to defend it.</p>
     </div>
   </div>
 </section>

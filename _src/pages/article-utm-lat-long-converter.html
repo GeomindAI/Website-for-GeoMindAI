@@ -1,0 +1,148 @@
+---
+url: /blog/utm-to-lat-long-batch-converter/
+title: UTM to Lat Long Batch Converter, with MTM | GeoMind AI
+description: Free UTM to lat long batch converter for collar lists, both ways, with MTM zones 3 to 17 for Ontario and Quebec, a wrong-zone check, a plan and CSV out.
+crumb: UTM to lat long converter
+nav: blog
+schema: article
+topic: tools
+order: 18
+card: UTM, MTM and Lat Long Batch Converter
+short: Paste a collar list. Convert UTM, MTM, latitude and longitude, and check the zone.
+next: nad27-to-nad83,geojson-shapefile-geopackage,qgis-for-geologists
+published: 2026-12-31
+updated: 2026-12-31
+---
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <p class="eyebrow">Free tool</p>
+    <h1>UTM to lat long batch converter, <em>with MTM for Ontario and Quebec</em></h1>
+    <p class="lead">This UTM to lat long batch converter takes a whole collar list at once, in either direction. It also works as an MTM to UTM converter, and it tells you when the zone looks wrong.</p>
+    <p class="caption">By <a href="/about/">Rami Haider, P.Geo.</a> &middot; December 31, 2026</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="calc calc--wide" id="uc">
+      <h2>Convert a list of coordinates</h2>
+      <div class="form__two">
+        <div class="field"><label for="uc-from">From</label><select id="uc-from"><option value="utm">UTM</option><option value="mtm">MTM</option><option value="ll">Latitude, longitude</option></select></div>
+        <div class="field" id="uc-fz-box"><label for="uc-fz">Zone of your numbers</label><select id="uc-fz"><option value="17">Zone 17</option></select></div>
+        <div class="field" id="uc-fh-box"><label for="uc-fh">Hemisphere</label><select id="uc-fh"><option value="N">North</option><option value="S">South</option></select></div>
+        <div class="field"><label for="uc-datum">Datum</label><select id="uc-datum"><option value="nad83">NAD83</option><option value="wgs84">WGS 84 (GPS)</option><option value="nad27">NAD27</option><option value="?">I do not know</option></select></div>
+      </div>
+      <div class="form__two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))">
+        <div class="field"><label for="uc-to">To</label><select id="uc-to"><option value="ll">Latitude, longitude</option><option value="utm">UTM</option><option value="mtm">MTM</option></select></div>
+        <div class="field" id="uc-tz-box" hidden><label for="uc-tz">Zone of the result</label><select id="uc-tz"><option value="auto">One zone for all, found for me</option></select></div>
+        <div class="field" id="uc-fmt-box"><label for="uc-fmt">Write degrees as</label><select id="uc-fmt"><option value="dec">Decimal: 46.5146</option><option value="dms">Deg, min, sec</option></select></div>
+        <div class="field"><label for="uc-place">A place you know nearby <span>(lat, long)</span></label><input id="uc-place" type="text" value="46.5, -81.0" autocomplete="off"></div>
+      </div>
+      <div class="field" style="margin-bottom:1.1rem"><label for="uc-data">Points <span id="uc-hint">(name, east, north)</span></label><textarea id="uc-data" spellcheck="false" wrap="off" style="min-height:10.5rem">hole, east, north, elev
+EX-01, 512345.68, 5151234.57, 301
+EX-02, 512480.10, 5151310.25, 299
+EX-03, 512610.55, 5151195.40, 304
+EX-04, 512395.20, 5151420.90, 302
+EX-05, 512720.00, 5151402.75, 297</textarea></div>
+      <div class="field"><label for="uc-file">Or open a CSV file</label><input id="uc-file" type="file" accept=".csv,.txt,.tsv"></div>
+      <div class="calc__out" id="uc-out" aria-live="polite"></div>
+      <div id="uc-plan" class="dc__map" style="margin-top:1.3rem"></div>
+      <div class="btn-row dc__save" id="uc-save" hidden>
+        <button class="btn btn--primary" type="button" id="uc-csv">Save as CSV</button>
+        <button class="btn btn--ghost" type="button" id="uc-svg">Save the plan as SVG</button>
+      </div>
+      <div class="note bv__next" id="uc-next" hidden>
+        <h3>Collars in three zones, two datums and an old mine grid?</h3>
+        <p>We put old drill data in one system, keep the original numbers beside the new ones, and say how each collar was placed.</p>
+        <p><a class="link-arrow" href="/services/historic-data-recovery/">See historic data recovery</a> &nbsp; <a class="link-arrow" href="/contact/?service=historic">Ask about your data</a></p>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="caption">The holes shown are made up. Everything runs in your browser: nothing you type or open is sent to us, and the plan loads no map images.</p>
+
+      <h2>How do I convert a list from UTM to lat long?</h2>
+      <ol>
+        <li>Choose what you have, its zone and its datum.</li>
+        <li>Paste the list from Excel, or open a CSV. With a heading line, the columns are found by name (east, north, lat, long, zone). Without one, the order is name, east, north.</li>
+        <li>Type the latitude and longitude of any place near the project, such as a town. This is what makes the zone check work.</li>
+        <li>Read the messages, look at the plan, and save the CSV. Your own columns stay, and the new ones are added at the end.</li>
+      </ol>
+      <p>A line that cannot be read is listed with the reason, never guessed. The CSV also gives the scale factor and the convergence, which is the angle between true north and grid north. Grid azimuth is true azimuth minus the convergence.</p>
+
+      <h2>What does it not do?</h2>
+      <p><b>It never changes the datum.</b> NAD83 in, NAD83 out.</p>
+      <ul>
+        <li><b>NAD27 is refused.</b> The shift from NAD27 to NAD83 is different in every place and is read from an official grid file called NTv2, not from a formula. Use <a href="https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/ntv2.php?locale=en" rel="noopener">Natural Resources Canada's free NTv2 tool</a>, which takes CSV files and also knows the MTM zones. Our guide to <a href="/blog/nad27-to-nad83/">NAD27 to NAD83</a> explains the steps and how to recognise old coordinates.</li>
+        <li><b>NAD83 and WGS 84 are kept apart.</b> They are close, not the same. In Quebec the <a href="https://mrnf.gouv.qc.ca/documents/territory/guide_on_datums.pdf" rel="noopener">horizontal gap is about 1.5 m</a>. That is small for a handheld GPS and large for a surveyed collar.</li>
+        <li><b>Versions of NAD83</b> (Original and CSRS) are not told apart. They differ by less than a metre.</li>
+        <li><b>Mine grids</b> such as 10+00E need known points. Use the <a href="/blog/mine-grid-to-utm-converter/">mine grid to UTM converter</a>.</li>
+      </ul>
+
+      <h2>Why does the zone matter so much?</h2>
+      <p>Because UTM numbers do not contain it. East 500000, north 5150000 exists in every zone. In zone 17 it is near Sudbury, Ontario. In zone 18 it is 460 km further east. No program can see the difference from the numbers alone, and one that says nothing is not telling you that all is well.</p>
+      <p>So this tool compares the points with a place you know. If they land more than 50 km away, it tries all UTM and MTM zones and tells you which one fits. Try it: change the zone of the example to 18.</p>
+      <p>When a project crosses a zone edge, keep everything in one zone. Points a little outside a zone convert correctly, and they can still be plotted and measured together. "One zone for all" does this and tells you which points were moved.</p>
+
+      <h2>What is MTM, and which zone am I in?</h2>
+      <p>MTM is the modified transverse Mercator grid. It works like UTM with zones 3 degrees wide instead of 6, so distances are closer to the ground: the scale factor is 0.9999 in the middle of a zone, against 0.9996 for UTM. The middle of every zone has an easting of 304,800 m, which is 1,000,000 feet. In Quebec it is also called SCoPQ.</p>
+    </div>
+    <div class="table-wrap" style="max-width:56rem">
+      <table class="table table--article table--wide">
+        <thead><tr><th>MTM zone</th><th>Middle</th><th>Longitudes west</th><th>Where</th><th>EPSG (NAD83)</th></tr></thead>
+        <tbody>
+          <tr><th>3</th><td>58&deg;30'</td><td>57&deg; to 60&deg;</td><td>Quebec</td><td class="num">32183</td></tr>
+          <tr><th>4</th><td>61&deg;30'</td><td>60&deg; to 63&deg;</td><td>Quebec</td><td class="num">32184</td></tr>
+          <tr><th>5</th><td>64&deg;30'</td><td>63&deg; to 66&deg;</td><td>Quebec</td><td class="num">32185</td></tr>
+          <tr><th>6</th><td>67&deg;30'</td><td>66&deg; to 69&deg;</td><td>Quebec</td><td class="num">32186</td></tr>
+          <tr><th>7</th><td>70&deg;30'</td><td>69&deg; to 72&deg;</td><td>Quebec</td><td class="num">32187</td></tr>
+          <tr><th>8</th><td>73&deg;30'</td><td>72&deg; to 75&deg;</td><td>Quebec, Ontario</td><td class="num">32188</td></tr>
+          <tr><th>9</th><td>76&deg;30'</td><td>75&deg; to 78&deg;</td><td>Quebec, Ontario</td><td class="num">32189</td></tr>
+          <tr><th>10</th><td>79&deg;30'</td><td>78&deg; to 81&deg;, less in the north</td><td>Quebec, Ontario</td><td class="num">32190</td></tr>
+          <tr><th>11</th><td>82&deg;30'</td><td>81&deg; to 84&deg;</td><td>Ontario, south of 46&deg;</td><td class="num">32191</td></tr>
+          <tr><th>12</th><td>81&deg;</td><td>79&deg;30' to 82&deg;30'</td><td>Ontario, north of 46&deg;</td><td class="num">32192</td></tr>
+          <tr><th>13</th><td>84&deg;</td><td>82&deg;30' to 85&deg;30'</td><td>Ontario, north of 46&deg;</td><td class="num">32193</td></tr>
+          <tr><th>14</th><td>87&deg;</td><td>85&deg;30' to 88&deg;30'</td><td>Ontario</td><td class="num">32194</td></tr>
+          <tr><th>15</th><td>90&deg;</td><td>88&deg;30' to 91&deg;30'</td><td>Ontario</td><td class="num">32195</td></tr>
+          <tr><th>16</th><td>93&deg;</td><td>91&deg;30' to 94&deg;30'</td><td>Ontario</td><td class="num">32196</td></tr>
+          <tr><th>17</th><td>96&deg;</td><td>west of 94&deg;30'</td><td>Ontario</td><td class="num">32197</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose" style="margin-top:2.6rem">
+      <p class="caption">Sources: the reference meridians and limits of zones 8 to 17 are in Ontario's <a href="https://faolex.fao.org/docs/pdf/on96606.pdf" rel="noopener">Regulation 1028</a>. Codes, and the other zones, are from the EPSG register (for example <a href="https://epsg.io/32188" rel="noopener">zone 8</a>) and <a href="https://mrnf.gouv.qc.ca/wp-content/uploads/CO_codes_epsg_quebec.pdf" rel="noopener">Quebec's list of codes</a>.</p>
+      <p><b>The numbers do not simply go west.</b> Zone 12 (81&deg;) is east of zone 11 (82&deg;30'). Southern Ontario uses zones 10 and 11. North of a stepped line, zones 12 and 13 begin. The line follows 79&deg;30' down to latitude 47&deg;, then goes west to 80&deg;15', south to latitude 46&deg;, and west again. So North Bay is in zone 10, and Sudbury is in zone 12.</p>
+      <p><b>NAD83 MTM zone 8</b> is the zone of Montreal and of the eastern tip of Ontario. Its code is EPSG:32188 for the first NAD83 and EPSG:2950 for NAD83(CSRS). For new official data, Quebec now recommends the codes of NAD83(CSRS) version 2, such as 22248 for zone 8.</p>
+
+      <h2>How do I convert MTM to UTM?</h2>
+      <p>Choose MTM on the first line and UTM on the second. The tool goes through latitude and longitude, on the same datum. For example, the first hole above is at 317149.39 E, 5152780.56 N in MTM zone 12 and at 512345.68 E, 5151234.57 N in UTM zone 17. The northings differ by 1.5 km for the same rock, because the two grids have different scale factors. Never mix them in one column.</p>
+      <p><b>Old Ontario MTM can be in feet.</b> The regulation defines the grid in feet on NAD27, with 1,000,000 ft in the middle of each zone. If your eastings are near 1,000,000 and your northings near 17,000,000, that is what you have. It needs feet to metres <b>and</b> NAD27 to NAD83, so the tool stops there.</p>
+
+      <h2>How accurate is it?</h2>
+      <p>The formula is Kr&uuml;ger's series to the sixth order, as given by <a href="https://arxiv.org/abs/1002.1417" rel="noopener">Karney (2011)</a>. We compared 4,405 points with PROJ 9.8.1, the library used by QGIS. They cover all the UTM zones of Canada and MTM zones 3 to 17, with points on the zone edges, outside them, and up to latitude 84. The largest difference was far below a thousandth of a millimetre, in both directions.</p>
+      <p>That is the formula, not your data. A position that was good to 5 m stays good to 5 m, whatever number of decimals is written. Seven decimals of a degree are about 1 cm.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight"><div class="wrap"><div class="prose"><h2>Questions people ask</h2></div><div class="faqs" style="max-width:52rem;margin-top:1.4rem">
+<details class="faq"><summary>How do I know my UTM zone? {{icon:plus}}</summary><div class="faq__a"><p>Add 180 to the longitude (west is negative), divide by 6, drop the decimals and add 1. For 81.5 west: 98.5 / 6 = 16.4, so zone 17. Or type the latitude and longitude above, convert to UTM, and read the zone.</p></div></details>
+<details class="faq"><summary>Why do my points land in Asia? {{icon:plus}}</summary><div class="faq__a"><p>The minus sign of the longitude is missing. In Canada longitudes are west, so they are negative: -81.0, or 81.0 W. The tool warns you when every longitude is positive.</p></div></details>
+<details class="faq"><summary>Can I paste degrees, minutes and seconds? {{icon:plus}}</summary><div class="faq__a"><p>Yes: 46 30 52.4 N, 46&deg;30'52.4"N and 46-30-52.4 are all read, and so are degrees with decimal minutes. Put a comma or a tab between the columns, because spaces are already used inside the angle.</p></div></details>
+<details class="faq"><summary>Does it work for Nova Scotia, New Brunswick or Newfoundland? {{icon:plus}}</summary><div class="faq__a"><p>UTM works everywhere. MTM here is for Ontario and Quebec only. Nova Scotia uses MTM with other eastings, for example 24,500,000 for zone 4, and New Brunswick has its own provincial grid. The Natural Resources Canada tool linked above lists the grids of those provinces.</p></div></details>
+</div></div></section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Old collars that will not line up?</h2>
+      <p>We work out the zone, datum and grid from the old records, convert the holes, and keep the source page and the original numbers. Where the records do not say, we tell you.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services/historic-data-recovery/">See historic data recovery {{icon:arrow}}</a>
+        <a class="btn btn--ghost" href="/blog/mine-grid-to-utm-converter/">Mine grid to UTM converter</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--@scripts-->
+<script src="{{asset:/js/coord-tools.js}}" defer></script>
