@@ -60,10 +60,12 @@
   }
 
   // One line: a result, or a sample name and a result.
-  function split(line) {
+  // comma: true when the heading showed that a comma stands between the columns.
+  function split(line, comma) {
     var clean = function (c) { return c.trim().replace(/^"([^"]*)"$/, '$1').trim(); }, s = line.replace(/[\u00a0\u202f]/g, ' '), p;
     if (/[\t;]/.test(s)) { p = s.split(/[\t;]/).map(clean); while (p.length > 1 && !p[p.length - 1]) { if (p.length === 2) break; p.pop(); } return p.length > 2 ? { error: 'More than two columns. Paste only the sample and one result.' } : p.length === 2 ? { id: p[0], raw: p[1] } : { id: '', raw: p[0] }; }
     s = clean(s);
+    if (comma && /^[^,]*,[^,]*$/.test(s)) { p = s.split(',').map(clean); return { id: p[0], raw: p[1] }; }
     if (/^[<>]?\s*-?\d*[.,]?\d+\.?$/.test(s) || /^[<>]?\s*-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) return { id: '', raw: s };
     if (/^\d{1,3}( \d{3})+([.,]\d+)?$/.test(s)) return { error: 'Not clear if this is one number with spaces or two. Remove the space or use a tab.' };
     if (s.indexOf(',') >= 0) { p = s.split(',').map(clean); return p.length > 2 ? { error: 'More than one comma. Use a tab or ; between sample and result.' } : { id: p[0], raw: p[1] }; }
@@ -74,9 +76,13 @@
   function column(text, from, to, negative) {
     var lines = String(text).replace(/\r\n?/g, '\n').replace(/\s+$/, '').split('\n'), rows = [], heading = '', seen = false, good = 0, limits = 0, bad = 0, top = 0;
     if (lines.length > 100000) return { error: 'More than 100,000 lines. Split the list first.' };
+    var full = lines.filter(function (l) { return l.trim(); }), top1 = (full[0] || '').split(','), named = top1.length === 2 && !/[\t;]/.test(full[0]) && top1.every(function (c) { return /[a-z]/i.test(c) && !/^\s*"?[<>]?-?[.,]?\d/.test(c); }) && !/^[\s"(\[]*(ppb|ppm|g\/t|gpt|%|pct|percent|kg\/t|opt|oz\/t|oz\/ton|oz\/st)[\s")\]]*$/i.test(top1[1]);
+    // Without such a heading, 100234,5 can be a sample number and a result, or one number with a decimal comma. So can 1,5 then 2,12 then 3,480.
+    var pairs = named ? [] : full.map(function (l) { return /^\s*(\d+),(\d+)\s*$/.exec(l); }).filter(Boolean), count = pairs.length > 2 && pairs.every(function (m, i) { return !i || +m[1] === +pairs[i - 1][1] + 1; });
+    if (count || pairs.some(function (m) { return m[1].length > 3; })) return { error: 'A line such as "' + pairs[0][0].trim() + '" can be a sample number and a result, or one number with a decimal comma. For two columns, use a tab or ; between them, or add a heading such as Sample,Au. For one column, use a point as the decimal sign.' };
     lines.forEach(function (line, k) {
       if (!line.trim()) { rows.push({ line: k + 1, id: '', raw: '', out: '', note: seen ? 'empty' : '' }); return; }
-      var c = split(line), r = c.error ? { error: c.error } : convertAssay(c.raw, from, to, negative);
+      var c = split(line, named), r = c.error ? { error: c.error } : convertAssay(c.raw, from, to, negative);
       if (!seen && r.error && /[a-z%]/i.test(line) && !/^(nd|na|n\/a|bdl|tr|trace|nil|nss|nr|is|lnr)$/i.test((c.raw || '').trim()) && !/^[<>]?-?[.,]?\d/.test((c.raw || line).trim())) { heading = line.trim(); seen = true; rows.push({ line: k + 1, id: c.id || '', raw: c.error ? line.trim() : c.raw, out: '', note: 'heading', head: true }); return; }
       seen = true;
       if (r.error) { if (r.error !== 'empty') bad++; rows.push({ line: k + 1, id: c.id || '', raw: c.error ? line.trim() : c.raw, out: '', note: r.error }); return; }
@@ -108,6 +114,7 @@
       if (!(m.grade >= 0) || convert(m.grade, m.unit, 'gt') > 1e6) return { error: m.name + ': the grade must lie between zero and 100%.' };
       if (!(m.price > 0)) return { error: m.name + ': the price must be above zero.' };
       if (!(m.rec > 0 && m.rec <= 100)) return { error: m.name + ': the recovery must be above 0 and not more than 100%.' };
+      if (m.rec <= 1) return { error: m.name + ': a recovery of ' + m.rec + '% is too low to be true. Type 90 for 90%, not 0.9.' };
       worth.push(find(UNITS, m.unit).g * m.price / find(PRICE, m.per).g);      // money in one unit of grade, per tonne, before recovery
     }
     var b = list[0], sum = 0, plain = 0, parts = list.map(function (m, k) {

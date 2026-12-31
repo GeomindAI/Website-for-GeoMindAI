@@ -35,6 +35,7 @@
   function station(s) {
     var v = number(s); if (!isNaN(v)) return v;
     var m = /^([-+]?)L?\s*(\d+(?:[.,]\d+)?)(?:\s*\+\s*(\d{2,3})([.,]\d+)?)?\s*([NSEWO]?)$/i.exec(String(s).trim()); if (!m || (m[3] && /[.,]/.test(m[2]))) return NaN;
+    if (m[1] === '-' && /[SWO]/i.test(m[5])) return NaN;   // -850W: a doubled sign or a double negative, so it is not guessed
     v = m[3] ? +m[2] * (m[3].length === 2 ? 100 : 1000) + +m[3] + (m[4] ? +m[4].replace(',', '.') : 0) : +m[2].replace(',', '.');
     return (m[1] === '-') !== /[SWO]/i.test(m[5]) ? -v : v;
   }
@@ -146,7 +147,7 @@
   function zoneCell(s, sys) {
     var m = /^(?:utm|mtm|zone|fuseau|z|\s)*(\d{1,2})\s*([a-z]?)$/i.exec(String(s || '').trim()); if (!m) return null;
     var z = +m[1], l = m[2].toUpperCase(); if (sys === 'mtm' ? !MTM[z] : z < 1 || z > 60) return null;
-    return { zone: z, south: sys === 'utm' && l && l !== 'S' && l !== 'N' ? l < 'N' : null };
+    return { zone: z, letter: l, south: sys !== 'utm' || !l || l === 'S' ? null : l < 'N' };   // N is north both as a hemisphere and as a band. S is south as a hemisphere and 32 to 40 degrees north as a band
   }
   function crs(sys, zone, south, datum) {
     var d = datum === 'wgs84' ? 'WGS 84' : datum === 'nad83' ? 'NAD83' : 'datum not known', code = '';
@@ -179,6 +180,11 @@
       var z = c.col.zone >= 0 ? zoneCell(r.c[c.col.zone], o.from) : null;
       if (o.fz === 'col') { if (!z) { q.bad = 'the zone cannot be read'; return q; } q.fz = z.zone; q.fs = z.south == null ? o.south : z.south; }
       else { q.fz = +o.fz; q.fs = o.south; if (z && z.zone !== q.fz) q.says = z.zone; }
+      if (z && z.letter === 'S' && o.from === 'utm' && !o.south) {   // read as north it must fall in band S, or the S can only mean south
+        var up = M.inv(q.e, q.n, proj('utm', q.fz, false)).lat; if (up < 31.5 || up > 40.5) z.south = true; else q.twoWays = true;
+        if (z.south && o.fz === 'col') q.fs = true;
+      }
+      if (z && z.south != null && o.from === 'utm' && z.south !== o.south) q.half = z.south;
       var g = M.inv(q.e, q.n, proj(o.from, q.fz, q.fs)); q.lat = g.lat; q.lon = g.lon; return q;
     });
     var good = rows.filter(function (r) { return !r.bad; }), bad = rows.filter(function (r) { return r.bad && !/^left out/.test(r.bad); });
@@ -186,6 +192,9 @@
 
     // is the input in its own zone?
     var said = good.filter(function (r) { return r.says; }); if (said.length) warns.push('Your file has a zone column. On ' + are(said.length, 'line', 'lines') + ' it says zone ' + list(said.map(function (r) { return r.says; }).filter(function (v, i, a) { return a.indexOf(v) === i; })) + ', and you chose zone ' + o.fz + ' above. One of the two is wrong.');
+    var half = good.filter(function (r) { return r.half !== undefined; }), two = good.filter(function (r) { return r.twoWays; });
+    if (half.length) warns.push('On ' + are(half.length, 'line', 'lines') + ' the letter in the zone column means ' + (half[0].half ? 'south' : 'north') + ', and you chose ' + (o.south ? 'South' : 'North') + ' above. ' + (o.fz === 'col' ? 'The letter was used.' : 'Your choice was used. One of the two is wrong.'));
+    if (two.length) warns.push('On ' + are(two.length, 'line', 'lines') + ' the zone ends in S. That can mean the southern hemisphere, or band S, which is 32 to 40 degrees north. It was read as north, because you chose North above. For southern points choose South.');
     if (!ll) {
       var out = good.filter(function (r) { var h = o.from === 'mtm' ? 1.5 : 3, d = Math.abs(((r.lon - proj(o.from, r.fz).lon0 + 540) % 360 + 360) % 360 - 180); r.over = d - h; return d > h + 1e-9 && !(o.from === 'utm' && utmZone(r.lat, r.lon) === r.fz); }), far = out.filter(function (r) { return r.over > 0.5; });
       if (far.length) { warns.push(are(far.length, 'point lies', 'points lie') + ' far outside zone ' + usual(far.map(function (r) { return r.fz; })) + ' (' + list(far.map(function (r) { return r.id; }), 4) + '). Check the zone and the easting.'); far.forEach(function (r) { r.notes.push('far outside its zone'); }); }

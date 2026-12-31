@@ -229,7 +229,7 @@
   function el(tag, at, kids) { var e = document.createElement(tag); for (var k in at || {}) if (k === 'text') e.textContent = at[k]; else if (k === 'on') for (var n in at.on) e.addEventListener(n, at.on[n]); else e.setAttribute(k, at[k]); (kids || []).forEach(function (c) { if (c) e.appendChild(c); }); return e; }
   function sv(tag, at, text) { var e = document.createElementNS(NS, tag); for (var k in at || {}) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; return e; }
   var pen = document.createElement('canvas').getContext('2d'); function wide(s, size, bold) { pen.font = (bold ? '600 ' : '') + size + 'px ' + FONT; return pen.measureText(s).width; }
-  function fit(s, w, size, bold) { s = String(s); if (wide(s, size, bold) <= w) return s; while (s.length > 1 && wide(s + '...', size, bold) > w) s = s.slice(0, -1); return s.trim() + '...'; }
+  function fit(s, w, size, bold) { s = String(s).slice(0, 200); if (wide(s, size, bold) <= w) return s; while (s.length > 1 && wide(s + '...', size, bold) > w) s = s.slice(0, -1); return s.trim() + '...'; }
   function say(v, p) { return v == null ? '' : v.toLocaleString('en-US', { minimumFractionDigits: p || 0, maximumFractionDigits: p || 0 }); }
   var MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; function short(d) { var t = new Date(d * 864e5); return MO[t.getUTCMonth()] + ' ' + t.getUTCDate(); } function full(d) { return short(d) + ', ' + new Date(d * 864e5).getUTCFullYear(); }
   function txt(g, x, y, s, at) { var o = { x: x, y: y, 'font-size': 14, fill: C.mute, 'font-family': FONT }; for (var k in at || {}) o[k] = at[k]; g.appendChild(sv('text', o, s)); }
@@ -280,7 +280,10 @@
   var kept = {};
   function draw() {
     var from = date($('from').value), to = date($('to').value), msg = '', list = $('cards'); hide();
-    if (D.first == null) msg = 'There is nothing to draw yet.'; else if (from == null || to == null || isNaN(from) || isNaN(to)) msg = 'Choose both dates.'; else if (from > to) msg = 'The first date is after the last date.'; else if (to - from > 3700) msg = 'Choose a period of ten years or less.';
+    if (D.first == null) msg = 'There is nothing to draw yet.'; else if (from == null || to == null || isNaN(from) || isNaN(to)) msg = 'Choose both dates.'; else if (from > to) msg = 'The first date is after the last date.'; else if (to - from > 3700) {
+      var who = function (day) { var q = D.shifts.filter(function (s) { return s.day === day; })[0], p = D.samples.filter(function (s) { return s.sent === day || s.back === day; })[0], c = D.qc.filter(function (s) { return s.day === day; })[0]; return q ? 'report ' + String(q.name).slice(0, 40) : p ? 'dispatch ' + String(p.no).slice(0, 40) : c ? 'QC sample ' + String(c.id).slice(0, 40) : ''; }, a1 = who(D.first), b1 = who(D.last);
+      msg = 'Choose a period of ten years or less. Your dates run from ' + iso(D.first) + (a1 ? ' (' + a1 + ')' : '') + ' to ' + iso(D.last) + (b1 ? ' (' + b1 + ')' : '') + '. If that is not right, one of them has a wrong year.';
+    }
     $('msg').textContent = msg; $('msg').hidden = !msg; $('out').hidden = !!msg; ['png', 'csv'].forEach(function (b) { $(b).disabled = !!msg; }); if (msg) { V = null; return; }
     V = view(D, { from: from, to: to, rig: $('rig').value }); var r = { metre: rate('r-metre'), hour: rate('r-hour'), standby: rate('r-standby'), other: rate('r-other') }, wrong = [r.metre, r.hour, r.standby, r.other].some(function (x) { return x != null && isNaN(x); }); K = $('cur').value.trim().slice(0, 8); var c = wrong || !D.has.shifts ? null : cost(V, r);
     $('cost').textContent = wrong ? 'A cost must be a number, zero or more.' : !D.has.shifts ? 'Open a Shifts file first.' : !c ? 'Nothing typed yet, so no cost is shown.' : 'Total: ' + say(c.total, 0) + (K ? ' ' + K : '') + (c.per == null ? '. No metres in this period.' : ', or ' + say(c.per, 2) + ' for each metre.') + (c.miss.length ? ' Not included: ' + c.miss.join(', ') + '.' : ''); $('cost').className = wrong ? 'calc__msg' : '';

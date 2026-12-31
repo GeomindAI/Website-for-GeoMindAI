@@ -148,7 +148,7 @@
     var out = $('woe-out'), g = ground('woe'), L = lines(), notes = []; state = null; $('woe-save').hidden = true;
     if (g.error) { put(out, [msg(g.error)]); overlap(null); return; }
     var clues = L.map(function (r, i) {
-      var v = function (k) { return r.querySelector('[data-k="' + k + '"]').value; }, c = { name: v('name').trim().slice(0, 60) || 'Clue ' + (i + 1), area: number(v('area')), d: number(v('dep')), state: { p: 1, a: 0, u: null }[v('state')] };
+      var v = function (k) { return r.querySelector('[data-k="' + k + '"]').value; }, c = { k: i, name: v('name').trim().slice(0, 60) || 'Clue ' + (i + 1), area: number(v('area')), d: number(v('dep')), state: { p: 1, a: 0, u: null }[v('state')] };
       c.B = c.area / g.unit;
       c.w = isNaN(c.area) ? { error: 'the area is not a number.' } : isNaN(c.d) || c.d % 1 ? { error: 'deposits must be a whole number.' } : weights(g.N, g.D, c.B, c.d);
       if (c.w.error) notes.push(msg(c.name + ': ' + c.w.error + ' It is left out below.')); return c;
@@ -168,12 +168,17 @@
     $('woe-formula').textContent = formula(g.N, g.D, good); $('woe-details').hidden = false; $('woe-save').hidden = false; overlap(good);
   }
 
+  // want: the two clues the reader chose. typed: the two clues the shared numbers were typed for. Both hold line numbers, so a clue that drops out never hands its numbers to another pair.
+  var want = [0, 1], typed = [0, 1];
   function overlap(good) {
     var box = $('woe-pair'), a = $('woe-p1'), b = $('woe-p2'), out = $('woe-pout'); if (!good) $('woe-details').hidden = true;
     box.hidden = !good || good.length < 2; if (box.hidden) return;
-    [a, b].forEach(function (s, k) { var was = s.value, names = good.map(function (c, i) { return i + ':' + c.name; }).join('|'); if (s.getAttribute('data-n') !== names) { s.textContent = ''; good.forEach(function (c, i) { var o = el('option', c.name); o.value = i; s.appendChild(o); }); s.setAttribute('data-n', names); s.value = was !== '' && +was < good.length ? was : k; } });
+    [a, b].forEach(function (s, k) { var names = good.map(function (c, i) { return i + ':' + c.name; }).join('|'); if (s.getAttribute('data-n') !== names) { s.textContent = ''; good.forEach(function (c, i) { var o = el('option', c.name); o.value = i; s.appendChild(o); }); s.setAttribute('data-n', names); } });
+    var at = want.map(function (k) { for (var i = 0; i < good.length; i++) if (good[i].k === k) return i; return -1; });
+    [0, 1].forEach(function (j) { if (at[j] < 0) for (var i = 0; i < good.length; i++) if (at.indexOf(i) < 0) { at[j] = i; break; } }); a.value = at[0]; b.value = at[1];
     if (a.value === b.value) { put(out, [msg('Choose two different clues.')]); return; }
-    var g = state.g, one = good[+a.value], two = good[+b.value], ar = number($('woe-parea').value), d = number($('woe-pdep').value);
+    var g = state.g, one = good[+a.value], two = good[+b.value], same = typed.indexOf(one.k) >= 0 && typed.indexOf(two.k) >= 0, ar = number($('woe-parea').value), d = number($('woe-pdep').value);
+    if (!same) { put(out, [msg('The area and deposits above were typed for another pair. Type them again for ' + one.name + ' and ' + two.name + '.')]); return; }
     if (isNaN(ar) || isNaN(d)) { put(out, [msg('Type the area and the number of deposits where both clues are present.')]); return; }
     var r = pair(g.N, g.D, one, two, ar / g.unit, d); if (r.error) { put(out, [msg(r.error)]); return; }
     var both = r.rows[0], real = both.cells > 0 ? both.deposits / both.cells : 0, t = r.all, high = t.ratio > 1.15 || t.z > 1.645, low = t.ratio < 0.85, dep = r.chi && r.chi.p < 0.05, L = el('p', null, 'calc__line'); L.appendChild(el('b', high ? 'Counted twice: ' : low ? 'Too low: ' : dep ? 'Not independent: ' : 'No clear problem: '));
@@ -186,6 +191,9 @@
 
   $('woe-add').addEventListener('click', function () { var L = lines(); if (L.length >= MAX) return; var n = L[0].cloneNode(true); n.querySelectorAll('input').forEach(function (e) { e.value = ''; }); n.querySelector('select').value = 'u'; list.appendChild(n); link2(); run(); n.querySelector('input').focus(); });
   $('woe-less').addEventListener('click', function () { var L = lines(); if (L.length > 1) L[L.length - 1].remove(); link2(); run(); });
+  var pairOf = function () { return [$('woe-p1'), $('woe-p2')].map(function (s) { var c = state && state.clues[+s.value]; return c ? c.k : -1; }); };
+  ['woe-p1', 'woe-p2'].forEach(function (i) { ['input', 'change'].forEach(function (e) { $(i).addEventListener(e, function () { want = pairOf(); }); }); });
+  ['woe-parea', 'woe-pdep'].forEach(function (i) { $(i).addEventListener('input', function () { want = typed = pairOf(); }); });
   $('woe').addEventListener('input', run); $('woe').addEventListener('change', run);
   $('woe-csv').addEventListener('click', function () {
     if (!state) return; var g = state.g, R = [['study area km2', g.area], ['unit cell km2', g.unit], ['deposits', g.D], ['prior probability', g.D / g.N], [], ['clue', 'area km2', 'deposits on it', 'W+', 's(W+)', 'W-', 's(W-)', 'contrast C', 's(C)', 'C / s(C)']];

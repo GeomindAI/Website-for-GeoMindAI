@@ -41,6 +41,10 @@
   // mode 'pass': percent passing. mode 'mass': dry mass retained on each sieve, total optional.
   function read(text, mode, plain, total) {
     var rows = [], pan = null, bad = [], notes = [], seen = {}, err = null;
+    if (plain !== 'no') {   // 4, 10, 40, 200 without a unit are far more often sieve numbers than millimetres
+      var bare = String(text).split(/\r?\n/).map(cut).filter(Boolean).map(function (c) { return c[0].trim(); }).filter(function (s) { return /^\d+(\.\d+)?$/.test(s); }), has = function (n) { return bare.indexOf(String(n)) >= 0; };
+      if (bare.length > 2 && bare.every(function (s) { return NO[+s]; }) && (has(200) || (has(100) && has(40)))) return { error: 'These look like US sieve numbers (' + bare.slice(0, 4).join(', ') + '), and the page is set to read them as mm. Choose "US sieve number" above. If they really are millimetres, write mm after each one.' };
+    }
     String(text).split(/\r?\n/).forEach(function (l, k) {
       if (!l.trim()) return; var c = cut(l), s = c && sieve(c[0], plain), v = c && number(c[1].replace(/\s*(%|g)$/, ''));
       if (!c || (s.error && !/\d/.test(c[0]))) { if (rows.length || pan !== null || (c && v && !v.error)) bad.push('Line ' + (k + 1) + ' (' + l.trim().slice(0, 28) + ') was not understood: write the sieve, then one number.'); return; }

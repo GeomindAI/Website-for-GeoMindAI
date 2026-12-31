@@ -98,12 +98,13 @@
     var out = [], c = '', q = false; for (var i = 0; i < line.length; i++) { var h = line[i]; if (h === '"') { if (q && line[i + 1] === '"') { c += '"'; i++; } else q = !q; } else if (h === sep && !q) { out.push(c.trim()); c = ''; } else c += h; } out.push(c.trim()); return out;
   }
   var clean = function (s) { return String(s || '').replace(/[\u0000-\u001f\u007f\ufffe\uffff]/g, ' ').replace(/[\ud800-\udbff](?![\udc00-\udfff])|(^|[^\ud800-\udbff])[\udc00-\udfff]/g, '$1').replace(/\s+/g, ' ').trim().slice(0, 40); };
-  // Column headings, when there are any. "azimuth" is not guessed: it can be a strike, a dip direction or a trend.
+  // Column headings, when there are any. "azimuth" can be a strike or a dip direction: parse() takes the order chosen on the page and says so.
   function headings(line) {
     var sep = line.indexOf('\t') >= 0 ? '\t' : line.indexOf(';') >= 0 ? ';' : ',', h = cells(line, sep).map(function (s) { return s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z]/g, ''); }), m = { sep: sep, count: h.length };
     var find = function (re) { for (var i = 0; i < h.length; i++) if (re.test(h[i])) return i; return -1; };
     m.strike = find(/^strike(rhr|azimuth|az|deg|degrees)?$/); m.dipdir = find(/^(dipdir|dipdirection|dipdirn|dipazimuth|dipaz|dipazi|ddr|dipdirectiondeg|dipdirdeg)$/); m.dip = find(/^(dip|dipangle|truedip|dipdeg|dipdegrees)$/);
-    m.trend = find(/^(trend|trenddeg|bearing)$/); m.plunge = find(/^(plunge|plungedeg)$/); m.group = -1;
+    m.trend = find(/^(trend|trenddeg|bearing)$/); m.plunge = find(/^(plunge|plungedeg)$/); m.group = -1; m.azimuth = false;
+    var az = find(/^(azimuth|azimut|azi|azm|az)(deg|degrees)?$/); if (az >= 0 && m.plunge >= 0 && m.trend < 0) m.trend = az; else if (az >= 0 && m.dip >= 0 && m.strike < 0 && m.dipdir < 0) { m.strike = az; m.azimuth = true; }
     ['group', 'set', 'type', 'structure', 'structuretype', 'feature', 'domain', 'unit', 'code'].some(function (k) { m.group = h.indexOf(k); return m.group >= 0; });
     m.planes = m.dip >= 0 && (m.strike >= 0 || m.dipdir >= 0); m.lines = m.trend >= 0 && m.plunge >= 0; return m.planes || m.lines ? m : null;
   }
@@ -123,6 +124,10 @@
     for (var i = 0; i < lines.length; i++) if (lines[i].trim()) { first = i; break; }
     if (first < 0) return res;
     head = headings(lines[first]); if (head && !(kind === 'plane' ? head.planes : head.lines)) head = null;
+    if (head && kind === 'plane' && head.azimuth) {
+      if (form !== 'sd') { head.dipdir = head.strike; head.strike = -1; }
+      res.notes.push('Your heading says azimuth. It was read as ' + (form === 'sd' ? 'the strike (right-hand rule). If it is the dip direction, every plane is 90 degrees wrong: choose an order with dip direction, or name the column dip direction.' : 'the dip direction. If it is the strike, every plane is 90 degrees wrong: choose strike, dip, or name the column strike.'));
+    }
     if (head) res.form = form = kind === 'line' ? 'tp' : head.dipdir >= 0 ? 'dda' : 'sd';
     var names = FORMS[form], D = '([-+]?(?:\\d+(?:[.,]\\d+)?|\\.\\d+))\\s*(?:\\u00b0)?', P = '([-+]?(?:\\d+\\.?\\d*|\\.\\d+))\\s*(?:\\u00b0)?', tail = '(?:(\\s*[\\t;,/|]\\s*|\\s+)(.*))?$', gap = '(?:\\s*[\\t;,/|]\\s*|\\s+)';
     var wide = new RegExp('^\\s*' + D + gap + D + tail), plain = new RegExp('^\\s*' + P + gap + P + tail);
@@ -280,7 +285,7 @@
     var first = String(text).replace(/^\ufeff/, '').split(/\r\n|\r|\n/).filter(function (l) { return l.trim(); })[0] || '', h = headings(first), P, L, bad = 0;
     var list = function (rows, f) { return rows.map(function (r) { var d = r.group === (r.kind === 'plane' ? 'Planes' : 'Lines') ? '' : ', ' + r.group.replace(/,/g, ' '); return f(r) + d; }).join('\n'); }, n = function (v) { return +v.toFixed(2); };
     if (h) {
-      P = h.planes ? parse(text, 'plane', 'sd') : { rows: [], bad: [], notes: [] }; L = h.lines ? parse(text, 'line', 'tp') : { rows: [], bad: [], notes: [] }; bad = P.bad.length + L.bad.length;
+      P = h.planes ? parse(text, 'plane', h.azimuth ? $('sn-pform').value : 'sd') : { rows: [], bad: [], notes: [] }; L = h.lines ? parse(text, 'line', 'tp') : { rows: [], bad: [], notes: [] }; bad = P.bad.length + L.bad.length;
       if (!P.rows.length && !L.rows.length) { fileNote = name + ': the headings were found, but no row has two good numbers under them.'; return; }
       $('sn-pform').value = 'sd'; $('sn-lform').value = 'tp'; $('sn-planes').value = list(P.rows, function (r) { return n(r.strike) + ', ' + n(r.dip); }); $('sn-lines').value = list(L.rows, function (r) { return n(r.trend) + ', ' + n(r.plunge); });
       fileNote = name + ': ' + P.rows.length + (P.rows.length === 1 ? ' plane and ' : ' planes and ') + L.rows.length + (L.rows.length === 1 ? ' line' : ' lines') + ' read from the headings.' + (h.planes ? ' Planes are shown as strike and dip by the right-hand rule.' : '') + (bad ? ' ' + bad + (bad === 1 ? ' row was' : ' rows were') + ' left out: ' + P.bad.concat(L.bad).slice(0, 3).map(function (b) { return 'row ' + b.row + ', ' + b.why; }).join('; ') + '.' : '') + (P.notes.concat(L.notes).length ? ' ' + P.notes.concat(L.notes).join(' ') : '');
